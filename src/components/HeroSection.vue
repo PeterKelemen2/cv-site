@@ -66,8 +66,8 @@ const nameLines = hero.name.split(' ')
              peg 0.25rem in, so a 0.75rem gap puts the peg on the button's edge -->
         <div class="flex flex-wrap items-center gap-x-3 gap-y-3">
           <a href="#projects" class="plate-button plate-button-soft px-3.5 py-3 text-base">
-            <span>{{ hero.projectsButton }}</span>
             <ArrowDown class="size-5" />
+            <span>{{ hero.projectsButton }}</span>
           </a>
           <a :href="`mailto:${email}`" class="tag py-3 pr-5 pl-9 text-lg">
             <Mail class="size-5" />
@@ -108,11 +108,13 @@ const nameLines = hero.name.split(' ')
     </div>
 
     <div class="flex flex-col">
-      <ul class="grid grid-cols-2 gap-x-5 gap-y-11 pt-5 md:gap-x-7">
+      <!-- the rows are spaced by each tile's bottom padding, not a row gap: a row gap would also
+           run between the rows inside each tile's subgrid -->
+      <ul class="grid grid-cols-2 gap-x-5 pt-5 md:gap-x-7">
         <li
           v-for="(project, index) in projects"
           :key="project.slug"
-          class="tool group"
+          class="tool group row-span-3 grid grid-rows-subgrid gap-y-0 pb-11 lg:pb-14"
           @mouseenter="playing[project.slug] = true"
           @mouseleave="playing[project.slug] = false"
           @focusin="playing[project.slug] = true"
@@ -120,7 +122,7 @@ const nameLines = hero.name.split(' ')
         >
           <!-- a click on the screen opens the large preview; the name goes to the card -->
           <div class="outline-slot">
-            <div class="tool-screen aspect-16/10">
+            <div class="tool-screen aspect-16/10 lg:aspect-4/3">
               <ProjectMock
                 :variant="project.slug"
                 :name="project.name"
@@ -131,27 +133,34 @@ const nameLines = hero.name.split(' ')
               />
             </div>
           </div>
-          <a :href="`#${project.slug}`" class="mt-3 flex flex-col gap-1.5 no-underline">
-            <span class="flex items-baseline gap-2.5">
-              <span class="stencil text-lg md:text-2xl">{{
-                String(index + 1).padStart(2, '0')
-              }}</span>
+          <!-- each tile spans three rows of the board (screen, name, tagline) on a subgrid, so
+               the tiles of a row share the name row: a two-line name moves both taglines down,
+               and the number sits in the middle of the name row, beside one line or two -->
+          <a
+            :href="`#${project.slug}`"
+            class="row-span-2 grid grid-rows-subgrid gap-y-0 no-underline"
+          >
+            <span class="mt-3 flex items-center gap-2.5 lg:mt-3.5">
               <span
-                class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
+                class="stencil text-lg leading-none md:text-2xl md:leading-none lg:text-[1.75rem]"
+                >{{ String(index + 1).padStart(2, '0') }}</span
+              >
+              <span
+                class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem] lg:text-[1.05rem]"
                 >{{ project.name }}</span
               >
             </span>
             <!-- what the project is, so the board says what each tool does; it takes the tile's
                  full width, so a narrow phone tile does not break it mid-word -->
             <span
-              class="plate self-start px-2 py-0.5 text-[0.85rem] leading-snug font-semibold text-balance md:text-[0.9rem]"
+              class="plate mt-1.5 self-start justify-self-start px-2 py-0.5 text-[0.85rem] leading-snug font-semibold text-balance md:text-[0.9rem] lg:mt-2 lg:px-2.5 lg:py-1 lg:text-base"
               >{{ project.tagline }}</span
             >
           </a>
         </li>
       </ul>
 
-      <div class="mt-10">
+      <div>
         <span class="stencil block text-[0.8rem]">{{ hero.railTitle }}</span>
         <!-- the rail, with each name hanging from it on a cord -->
         <div class="mt-2.5 flex flex-wrap gap-x-3 gap-y-3 border-t-[3px] border-ink pt-4 pl-3">
