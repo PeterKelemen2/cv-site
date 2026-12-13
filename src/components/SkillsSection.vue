@@ -1,38 +1,27 @@
 <script setup>
-import GradientBorderCard from '@/components/GradientBorderCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { useScrollReveal } from '@/composables/useScrollReveal'
 import { skillsSection } from '@/data/site'
-
-const { revealEl, revealed } = useScrollReveal()
-
-const groups = skillsSection.groups
 </script>
 
 <template>
-  <section id="skills" ref="revealEl" class="reveal" :class="{ 'reveal-in': revealed }">
-    <SectionHeading :kicker="skillsSection.kicker" :title="skillsSection.title" />
-    <div class="grid gap-4 sm:grid-cols-2">
-      <GradientBorderCard
-        v-for="group in groups"
+  <section id="skills" class="scroll-mt-24">
+    <SectionHeading :title="skillsSection.title" />
+    <dl class="plate">
+      <div
+        v-for="group in skillsSection.groups"
         :key="group.title"
-        :border-width="2"
-        :colors="group.colors"
-        class="w-full"
+        class="grid gap-x-8 gap-y-3 border-b border-plate-rule px-6 py-5 last:border-b-0 md:grid-cols-[15rem_1fr] md:px-8 md:py-6"
       >
-        <div class="h-full p-5 flex flex-col gap-3">
-          <h3 class="mono-kicker text-xs text-gray-400">{{ group.title }}</h3>
-          <div class="flex flex-wrap gap-2">
-            <span
-              v-for="item in group.items"
-              :key="item"
-              class="rounded-md border border-gray-700/70 bg-gray-800/50 px-2.5 py-1 text-sm text-gray-200"
-            >
-              {{ item }}
-            </span>
-          </div>
-        </div>
-      </GradientBorderCard>
-    </div>
+        <dt class="stencil pt-1 text-[0.95rem] leading-tight">{{ group.title }}</dt>
+        <dd class="flex flex-wrap content-start items-start gap-x-2 gap-y-2">
+          <span
+            v-for="item in group.items"
+            :key="item"
+            class="bg-board/55 px-2.5 py-1 text-[0.95rem] font-semibold"
+            >{{ item }}</span
+          >
+        </dd>
+      </div>
+    </dl>
   </section>
 </template>

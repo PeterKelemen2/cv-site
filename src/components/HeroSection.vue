@@ -1,122 +1,154 @@
 <script setup>
-import { useTypewriter } from '@/composables/useTypewriter'
-import { useScrollReveal } from '@/composables/useScrollReveal'
-import GradientBorderButton from '@/components/GradientBorderButton.vue'
-import MiniGauge from '@/components/MiniGauge.vue'
-import { Mail, MapPin } from '@/icons'
+import { reactive } from 'vue'
+import ProjectMock from '@/components/ProjectMock.vue'
+import { ArrowDown, GithubMark, Mail, MapPin } from '@/icons'
 import { hero, email, githubUrl } from '@/data/site'
+import { projects, otherProjects } from '@/data/projects'
 
-const { text } = useTypewriter(hero.typedPhrases)
+// The moment of each replica's loop that its thumbnail shows, in seconds.
+const posterAt = { reframe: 4.6, vortexdl: 7.5, bmm: 12.2, dotnetobd: 6.4 }
 
-const { revealEl, revealed } = useScrollReveal({ threshold: 0 })
+// A thumbnail plays its loop while it is hovered or focused.
+const playing = reactive({})
 
-function openEmail() {
-  window.location.href = `mailto:${email}`
-}
-
-function scrollTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-}
+const nameLines = hero.name.split(' ')
 </script>
 
 <template>
   <section
     id="home"
-    ref="revealEl"
-    class="reveal flex flex-col md:flex-row items-center gap-10"
-    :class="{ 'reveal-in': revealed }"
+    class="mx-auto grid max-w-[1120px] grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-16 px-5 pt-10 pb-20 md:px-10 md:pt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:pb-24"
   >
-    <div class="flex flex-col gap-5 md:flex-1">
-      <!-- <div
-        class="inline-flex w-fit items-center gap-2 rounded-full border border-gray-700/70 bg-gray-900/60 px-3 py-1 backdrop-blur-sm"
-      >
-        <span class="relative flex size-2">
-          <span
-            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
-          />
-          <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
+    <div class="flex flex-col">
+      <h1>
+        <span class="stencil block text-[min(5.5rem,14vw)] lg:text-[min(4.25rem,5.3vw)]">
+          <span v-for="line in nameLines" :key="line" class="block">{{ line }}</span>
         </span>
-        <span class="font-mono text-xs text-gray-300">available for work</span>
-      </div> -->
-
-      <h1 class="text-4xl md:text-5xl font-bold leading-tight">
-        {{ hero.greeting }}
-        <span class="bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">{{
-          hero.name
-        }}</span>
       </h1>
 
-      <p class="text-xl text-gray-300 font-mono h-7">
-        {{ hero.typedPrefix }}
-        <span class="text-gray-100">{{ text }}</span><span class="caret">▍</span>
+      <p class="plate mt-7 self-start px-4 py-2.5 text-[1.05rem] leading-snug font-bold md:text-lg">
+        {{ hero.role }}
       </p>
 
-      <p class="text-gray-400 max-w-xl">{{ hero.intro }}</p>
-
-      <div class="flex items-center gap-2 text-sm text-gray-500">
-        <MapPin class="size-4" />
-        <span>{{ hero.location }}</span>
+      <div class="plate mt-4 p-6 md:p-7">
+        <p class="max-w-[60ch] text-[1.0625rem] leading-relaxed">{{ hero.intro }}</p>
+        <p
+          class="mt-5 flex items-center gap-2 border-t border-plate-rule pt-4 text-[0.95rem] font-semibold text-ink-soft"
+        >
+          <MapPin class="size-4" />
+          <span>{{ hero.location }}</span>
+        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <GradientBorderButton @click="openEmail">
+      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <a :href="`mailto:${email}`" class="tag py-3 pr-5 pl-9 text-lg">
           <Mail class="size-5" />
           <span>{{ hero.emailButton }}</span>
-        </GradientBorderButton>
+        </a>
         <a
           :href="githubUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2.5 text-sm text-gray-200 transition-colors hover:border-gray-500 hover:bg-gray-800"
+          class="plate-button px-4 py-3 text-lg"
         >
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
-            alt="GitHub"
-            class="size-5"
-            style="filter: invert(1) brightness(2)"
-          />
+          <GithubMark class="size-5" />
           <span>{{ hero.githubButton }}</span>
         </a>
-        <button
-          class="text-sm text-gray-400 underline-offset-4 hover:text-gray-200 hover:underline"
-          @click="scrollTo('projects')"
+        <a
+          href="#projects"
+          class="plate inline-flex items-center gap-1.5 px-3 py-2 font-semibold no-underline hover:underline"
         >
-          {{ hero.projectsButton }}
-        </button>
+          <span>{{ hero.projectsButton }}</span>
+          <ArrowDown class="size-4" />
+        </a>
       </div>
     </div>
 
-    <div class="w-full md:w-80 shrink-0">
-      <div
-        class="rounded-xl border border-gray-700/60 bg-gray-950/50 p-5 backdrop-blur-sm flex flex-col gap-3"
-      >
-        <div class="flex items-center justify-between">
-          <span class="mono-kicker text-[0.625rem] text-gray-500">{{ hero.sideCard.kicker }}</span>
-          <span class="font-mono text-[0.625rem] text-emerald-500">{{ hero.sideCard.badge }}</span>
+    <div class="flex flex-col">
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-11 pt-5 md:gap-x-7">
+        <li v-for="(project, index) in projects" :key="project.slug">
+          <a
+            :href="`#${project.slug}`"
+            class="tool group block no-underline"
+            @mouseenter="playing[project.slug] = true"
+            @mouseleave="playing[project.slug] = false"
+            @focus="playing[project.slug] = true"
+            @blur="playing[project.slug] = false"
+          >
+            <div class="outline-slot">
+              <div class="tool-screen aspect-16/10">
+                <ProjectMock
+                  :variant="project.slug"
+                  :poster="posterAt[project.slug]"
+                  :playing="!!playing[project.slug]"
+                  compact
+                />
+              </div>
+            </div>
+            <span class="mt-3 flex items-baseline gap-2.5">
+              <span class="stencil text-lg md:text-2xl">{{
+                String(index + 1).padStart(2, '0')
+              }}</span>
+              <span
+                class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
+                >{{ project.name }}</span
+              >
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mt-10">
+        <span class="stencil block text-[0.8rem]">{{ hero.railTitle }}</span>
+        <!-- the rail, with each name hanging from it on a cord -->
+        <div class="mt-2.5 flex flex-wrap gap-x-3 gap-y-3 border-t-[3px] border-ink pt-4 pl-3">
+          <a
+            v-for="item in otherProjects"
+            :key="item.name"
+            href="#smaller"
+            class="rail-tag plate px-2.5 py-1 text-sm font-semibold no-underline hover:underline"
+            >{{ item.name }}</a
+          >
         </div>
-        <MiniGauge :label="hero.sideCard.gaugeLabel" :max="hero.sideCard.gaugeMax" />
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.caret {
-  animation: blink 1.1s step-end infinite;
-  color: #a855f7;
+.rail-tag {
+  position: relative;
 }
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+.rail-tag::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 1rem;
+  margin-left: -1px;
+  background-color: var(--color-ink);
 }
+
+/* The signature move: a hung tool lifts off its pegs and its painted outline shows. */
+.tool-screen {
+  position: relative;
+  transition:
+    transform 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo);
+}
+.tool .outline-slot {
+  background-color: var(--color-board-deep);
+}
+.tool:hover .tool-screen,
+.tool:focus-visible .tool-screen {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-lifted);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .caret {
-    animation: none;
+  .tool-screen {
+    transition: none;
   }
 }
 </style>

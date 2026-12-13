@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T15:17:26+00:00",
+  "title": "Design System: petidev",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Machine Green",
+        "canonical": "oklch(87.5% 0.029 159)",
+        "tonalRamp": [
+          "#070d09",
+          "#1f2923",
+          "#3c4941",
+          "#5a6b61",
+          "#7c8f83",
+          "#a2b3a8",
+          "#c7d5cc",
+          "#e6f2ea"
+        ]
+      },
+      "board-deep": {
+        "role": "neutral",
+        "displayName": "Shadowed Green",
+        "canonical": "oklch(82.5% 0.034 159)",
+        "tonalRamp": [
+          "#060d09",
+          "#1e2a23",
+          "#394940",
+          "#586c60",
+          "#799082",
+          "#a0b4a8",
+          "#c5d6cb",
+          "#e4f3ea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Stencil Ink",
+        "canonical": "oklch(25.0% 0.030 161)",
+        "tonalRamp": [
+          "#060d09",
+          "#1f2924",
+          "#3b4941",
+          "#596b61",
+          "#7b8f84",
+          "#a1b3a9",
+          "#c6d5cd",
+          "#e5f2eb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(42.2% 0.036 161)",
+        "tonalRamp": [
+          "#050d09",
+          "#1d2a23",
+          "#384a40",
+          "#566c60",
+          "#779082",
+          "#9eb4a8",
+          "#c3d6cb",
+          "#e3f3ea"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "Plate Rule",
+        "canonical": "oklch(92.0% 0.011 159)",
+        "tonalRamp": [
+          "#090c0a",
+          "#242725",
+          "#414643",
+          "#626864",
+          "#848b87",
+          "#a9b0ac",
+          "#cdd2cf",
+          "#ebf0ed"
+        ]
+      },
+      "tag": {
+        "role": "primary",
+        "displayName": "Safety Orange",
+        "canonical": "oklch(68.2% 0.211 38)",
+        "tonalRamp": [
+          "#280000",
+          "#550000",
+          "#850a00",
+          "#b92800",
+          "#e94b0b",
+          "#ff8057",
+          "#ffad89",
+          "#ffd1b2"
+        ]
+      },
+      "tag-deep": {
+        "role": "primary",
+        "displayName": "Deep Safety Orange",
+        "canonical": "oklch(62.6% 0.206 37)",
+        "tonalRamp": [
+          "#280000",
+          "#540000",
+          "#840d00",
+          "#b72a00",
+          "#e74d1c",
+          "#ff815c",
+          "#ffae8d",
+          "#ffd1b5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name only, one word per line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings stencilled on the board."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names on card headers and the smaller-projects heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Intro, description and contact plates, about 60-68ch."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Highlight lists on project plates."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field names inside a plate and the tech line on hang tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "0 1px 1px rgb(20 38 29 / 0.16), 0 6px 14px -8px rgb(20 38 29 / 0.32)",
+        "purpose": "Every white label plate at rest."
+      },
+      {
+        "name": "lifted",
+        "value": "0 2px 3px rgb(20 38 29 / 0.18), 0 18px 32px -14px rgb(20 38 29 / 0.45)",
+        "purpose": "A hero tool lifted off its pegs on hover or focus."
+      },
+      {
+        "name": "tag",
+        "value": "drop-shadow(0 1px 1px rgb(20 38 29 / 0.18)) drop-shadow(0 5px 6px rgb(20 38 29 / 0.16))",
+        "purpose": "Filter shadow on the clipped email tag; deepens on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve for every transition."
+      },
+      {
+        "name": "lift",
+        "value": "160ms",
+        "purpose": "Tool lift (7px), tag rise (2px), plate-button and chip inversion."
+      },
+      {
+        "name": "tech-slide",
+        "value": "220ms",
+        "purpose": "Tech panel content slides 28px between technologies."
+      },
+      {
+        "name": "tech-panel",
+        "value": "300ms",
+        "purpose": "Tech panel opens and closes (max-height and opacity)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Email Tag",
+      "kind": "button",
+      "refersTo": "email-tag",
+      "description": "The one safety-orange action: a chamfered hang tag with a punched hole and a cord to a peg. Email only.",
+      "html": "<div class=\"ds-board\"><a class=\"ds-tag\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg><span>Email me</span></a></div>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-board{padding:24px 24px 24px 48px;background:var(--color-board);}.ds-tag{font-family:'Archivo',system-ui,sans-serif;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0.6rem;padding:12px 20px 12px 36px;font-size:1.125rem;font-weight:750;color:var(--color-ink);text-decoration:none;--tag-fill:var(--color-tag);filter:drop-shadow(0 1px 1px rgb(20 38 29/0.18)) drop-shadow(0 5px 6px rgb(20 38 29/0.16));transition:transform 160ms var(--ease-out-expo),filter 160ms var(--ease-out-expo);}.ds-tag::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 0.95rem 50%,var(--color-board) 0 0.26rem,var(--color-ink) 0.26rem 0.4rem,transparent 0.4rem),var(--tag-fill);clip-path:polygon(0.7rem 0,100% 0,100% 100%,0.7rem 100%,0 calc(100% - 0.7rem),0 0.7rem);}.ds-tag::after{content:'';position:absolute;top:50%;right:calc(100% - 0.95rem);width:1.95rem;height:0.5rem;margin-top:-0.25rem;background:radial-gradient(circle at 0.25rem 50%,var(--color-ink) 0 0.25rem,transparent 0.27rem),linear-gradient(var(--color-ink),var(--color-ink)) 0.25rem 50%/100% 2px no-repeat;}.ds-tag:hover{--tag-fill:var(--color-tag-deep);transform:translateY(-2px);filter:drop-shadow(0 2px 2px rgb(20 38 29/0.2)) drop-shadow(0 12px 12px rgb(20 38 29/0.22));}.ds-tag:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Plate Button",
+      "kind": "button",
+      "refersTo": "plate-button",
+      "description": "Secondary action (GitHub): white plate with a 2px inset ink outline that inverts on hover.",
+      "html": "<button class=\"ds-plate-btn\">GitHub</button>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-plate-btn{font-family:'Archivo',system-ui,sans-serif;display:inline-flex;align-items:center;gap:0.5rem;padding:12px 16px;font-size:1.125rem;font-weight:650;background:var(--color-plate);color:var(--color-ink);border:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--color-ink);cursor:pointer;transition:background-color 160ms var(--ease-out-expo),color 160ms var(--ease-out-expo);}.ds-plate-btn:hover{background:var(--color-ink);color:var(--color-plate);}.ds-plate-btn:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Tech Chip",
+      "kind": "chip",
+      "refersTo": "tech-chip",
+      "description": "Toggle for a technology on a project plate; pressed opens the tech panel.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-chip-tile\"></span>Python</button><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-chip-tile\"></span>Vue</button></div>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-row{display:flex;gap:8px;padding:16px;background:var(--color-plate);}.ds-chip{font-family:'Archivo',system-ui,sans-serif;display:flex;align-items:center;gap:0.5rem;padding:6px 10px;font-size:0.9rem;font-weight:600;background:var(--color-plate);color:var(--color-ink);border:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--color-ink);cursor:pointer;transition:background-color 160ms var(--ease-out-expo),color 160ms var(--ease-out-expo);}.ds-chip-tile{width:20px;height:20px;border-radius:3px;background:var(--color-plate);box-shadow:inset 0 0 0 2px currentColor;}.ds-chip:hover{background:var(--color-board);}.ds-chip[aria-pressed=true]{background:var(--color-ink);color:var(--color-plate);}.ds-chip:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Label Plate",
+      "kind": "card",
+      "refersTo": "label-plate",
+      "description": "The square white plate every piece of reading text sits on, above the pegboard.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-plate\"><h4 class=\"ds-label\">Highlights</h4><p>One Go binary with the Vue front end inside, and one SQLite file.</p></div></div>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-board{padding:32px;background-color:var(--color-board);background-image:radial-gradient(circle at 50% 50%,rgb(20 38 29/0.17) 0 2.25px,transparent 2.75px);background-size:24px 24px;background-position:12px 12px;}.ds-plate{font-family:'Archivo',system-ui,sans-serif;max-width:320px;padding:24px;background:var(--color-plate);color:var(--color-ink);box-shadow:0 1px 1px rgb(20 38 29/0.16),0 6px 14px -8px rgb(20 38 29/0.32);font-size:0.9375rem;line-height:1.375;}.ds-label{margin:0 0 12px;font-size:0.8rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;}.ds-plate p{margin:0;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky board-green bar with a 3px ink rule, a stencil wordmark plate and plate links that invert on hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\">PETIDEV</a><span class=\"ds-links\"><a class=\"ds-link\" href=\"#\">Home</a><a class=\"ds-link\" href=\"#\">Projects</a><a class=\"ds-link\" href=\"#\">Skills</a></span></nav>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-nav{font-family:'Archivo',system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 20px;background:var(--color-board);border-bottom:3px solid var(--color-ink);}.ds-wordmark{padding:6px 10px;background:var(--color-plate);color:var(--color-ink);font-size:0.95rem;font-weight:850;font-stretch:125%;text-transform:uppercase;line-height:1;text-decoration:none;box-shadow:0 1px 1px rgb(20 38 29/0.16),0 6px 14px -8px rgb(20 38 29/0.32);}.ds-links{display:flex;gap:8px;}.ds-link{padding:6px 12px;background:var(--color-plate);color:var(--color-ink);font-size:0.95rem;font-weight:600;text-decoration:none;box-shadow:0 1px 1px rgb(20 38 29/0.16),0 6px 14px -8px rgb(20 38 29/0.32);}.ds-link:hover{background:var(--color-ink);color:var(--color-plate);}.ds-link:focus-visible,.ds-wordmark:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Outline Slot",
+      "kind": "custom",
+      "refersTo": "outline-slot",
+      "description": "Signature: a painted ink outline with two pegs; the hung tool lifts 7px off it in 160ms on hover or focus.",
+      "html": "<div class=\"ds-board\"><a class=\"ds-tool\" href=\"#\"><div class=\"ds-slot\"><div class=\"ds-screen\"></div></div><span class=\"ds-num\">01</span><span class=\"ds-name\">REFRAME</span></a></div>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-board{padding:40px 32px 24px;background:var(--color-board);}.ds-tool{font-family:'Archivo',system-ui,sans-serif;display:block;width:260px;color:var(--color-ink);text-decoration:none;}.ds-slot{position:relative;border:3px solid var(--color-ink);border-radius:7px;padding:9px;background:var(--color-board-deep);}.ds-slot::before,.ds-slot::after{content:'';position:absolute;top:-17px;width:9px;height:17px;border:3px solid var(--color-ink);border-bottom:0;border-radius:6px 6px 0 0;}.ds-slot::before{left:26%;}.ds-slot::after{right:26%;}.ds-screen{aspect-ratio:16/10;border-radius:3px;background:#0e1013;transition:transform 160ms var(--ease-out-expo),box-shadow 160ms var(--ease-out-expo);}.ds-tool:hover .ds-screen,.ds-tool:focus-visible .ds-screen{transform:translateY(-7px);box-shadow:0 2px 3px rgb(20 38 29/0.18),0 18px 32px -14px rgb(20 38 29/0.45);}.ds-tool:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}.ds-num,.ds-name{font-weight:850;font-stretch:125%;text-transform:uppercase;line-height:0.92;}.ds-num{display:inline-block;margin:12px 10px 0 0;font-size:1.5rem;}.ds-name{font-size:0.95rem;}"
+    },
+    {
+      "name": "Hang Tag",
+      "kind": "custom",
+      "refersTo": "label-plate",
+      "description": "A smaller project: a white plate hanging from a 3px rail on a cord through a punched hole.",
+      "html": "<div class=\"ds-rail\"><a class=\"ds-hang\" href=\"#\"><strong>Excavator</strong><span>A Minecraft server plugin with tools that mine 2x2, 3x3 or 5x5 areas.</span><em>JAVA · PAPER</em></a></div>",
+      "css": ":host{--color-board:#c7dccf;--color-board-deep:#b4cdbe;--color-ink:#14261d;--color-ink-soft:#3c5447;--color-plate:#ffffff;--color-plate-rule:#dfe7e2;--color-tag:#ff5a1f;--color-tag-deep:#e9480f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-rail{font-family:'Archivo',system-ui,sans-serif;padding:28px 24px 24px;background:var(--color-board);border-top:3px solid var(--color-ink);}.ds-hang{position:relative;display:flex;flex-direction:column;gap:10px;width:260px;padding:28px 20px 20px;background:var(--color-plate);color:var(--color-ink);text-decoration:none;box-shadow:0 1px 1px rgb(20 38 29/0.16),0 6px 14px -8px rgb(20 38 29/0.32);}.ds-hang::before{content:'';position:absolute;top:0.7rem;left:50%;width:0.6rem;height:0.6rem;margin-left:-0.3rem;border-radius:9999px;background:var(--color-board);box-shadow:inset 0 0 0 2px var(--color-ink);}.ds-hang::after{content:'';position:absolute;bottom:calc(100% - 0.95rem);left:50%;width:2px;height:2.7rem;margin-left:-1px;background:var(--color-ink);}.ds-hang strong{font-size:1.125rem;font-weight:800;}.ds-hang:hover strong{text-decoration:underline;}.ds-hang em{font-style:normal;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;color:var(--color-ink-soft);}.ds-hang:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shadow Board",
+    "overview": "The page is a workshop shadow board. A machine-green pegboard is the ground of the whole page, and every project is a tool that hangs on it inside its own painted outline. Black-green stencil ink draws the outlines, the numbers and the wide display capitals. Reading text never sits on the board: it sits on flat white label plates that are screwed above it. One safety-orange hang tag carries the email action, and nothing else on the page is orange.\n\nThe board is still. Only the project replicas move, and the one physical gesture is a lift: a hung tool comes 7 px off its pegs in 160 ms when it is hovered or focused, and its outline shows behind it. Density is calm and workshop-plain: big stencil names, square white plates, generous gaps between tools.\n\nThe system rejects the dark, gradient-glow developer portfolio and the centred headline over a grid of rounded glass cards. The owner does not want a dark site or a flashy one.",
+    "keyCharacteristics": [
+      "Pegboard ground: one 2.25 px hole every 24 px, in ink at 17% opacity, across the whole page.",
+      "Wide stencil capitals (Archivo at width 125, weight 850, uppercase) for names, headings and tool numbers.",
+      "Square white label plates under every piece of reading text.",
+      "One accent, safety orange, used only on the email tag.",
+      "Painted 3 px ink outlines with two pegs for hung tools; 3 px ink rules for rails and card headers.",
+      "Still board, moving replicas, one 160 ms lift."
+    ],
+    "rules": [
+      {
+        "name": "The One Tag Rule",
+        "body": "Safety orange marks the email action and nothing else. A second orange element on any surface breaks the system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Stays On The Board Rule",
+        "body": "The page has no colour gradients, tints or glows. Green, ink, white and the one orange are the whole palette; the board and its holes carry all the colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Replica Exception",
+        "body": "The project UI replicas inside their window frames keep each project's own dark UI colours (the frame is #0e1013 with a #1a1d22 title bar and #3a3f47 dots). They are content, not page tokens; never use those colours outside a mock frame.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stencil Is Paint Rule",
+        "body": "Wide stencil caps are painted on the board or on a plate as a name or number. They are never used for sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plate Holds The Reading Rule",
+        "body": "Any text longer than a name sits on a white plate. Nothing is read off the pegboard texture.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "The board is still. The only depth change is a 160 ms lift (tool up 7 px, tag up 2 px) on hover or focus, and it stops under reduced motion.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every piece of reading text on a white plate with the Plate shadow.",
+      "Do use the wide stencil (width 125, weight 850, uppercase, 0.92 line height) for names, headings and numbers, and pad tool numbers to two digits (01–04).",
+      "Do keep safety orange on the email tag only.",
+      "Do draw outlines, rails and header rules in solid ink at 3 px, and button and chip outlines at 2 px inset.",
+      "Do keep motion to the 160 ms expo-out lift and the replicas' own loops, and stop both under `prefers-reduced-motion`.",
+      "Do keep the project replicas' own dark colours inside their window frames."
+    ],
+    "donts": [
+      "Don't set text directly on the pegboard texture, except stencil names and headings.",
+      "Don't use colour gradients, glows, or a dark page theme; radial gradients appear only to draw holes, pegs and cords.",
+      "Don't use rounded glass or blurred cards; plates are square and opaque.",
+      "Don't add a second accent colour or a second orange element.",
+      "Don't animate the board itself (no parallax, scroll reveals or ambient motion)."
+    ]
+  }
+}

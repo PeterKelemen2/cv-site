@@ -4,7 +4,13 @@ Personal portfolio site for petidev.hu. Vue 3, Vite and Tailwind CSS 4, one page
 (`src/views/HomeView.vue`). Deployed as a Docker image (see `.github/workflows/deploy.yaml`).
 
 Tailwind runs through `@tailwindcss/vite`. There is no `tailwind.config.js`: theme values
-(fonts) live in the `@theme` block in `src/style.css`.
+(colours, fonts, shadows) live in the `@theme` block in `src/style.css`, with the shared
+component classes (`stencil`, `plate`, `tag`, `plate-button`, `outline-slot`). The font is
+Archivo, self-hosted from `src/assets/fonts/` with its weight and width axes.
+
+The visual system is described in `DESIGN.md` and the product in `PRODUCT.md`. The page is a
+workshop shadow board: a green pegboard, black-green stencil ink, white plates for all reading
+text, and safety orange for the email action only.
 
 ## CONTENT.md is the source of truth for text
 
@@ -32,8 +38,7 @@ Where the text lives in the code:
 Keep text out of the components. A new string goes into `src/data/` and into `CONTENT.md`,
 and the component reads it from there.
 
-Not in `CONTENT.md`: colors (`cardColors`, tech `colors`, skill group `colors`), layout and
-animation. Those belong to the code.
+Not in `CONTENT.md`: colours, layout and animation. Those belong to the code.
 
 ## Writing the text
 
@@ -57,8 +62,8 @@ The smaller projects (plasma-snow, Excavator, FarmAssist) exist only on GitHub.
 
 Every project card follows the same shape, so the cards look alike and have the same height.
 Use these limits whenever you write or revise a project. Count characters with spaces. The
-line counts are at desktop width (1280 px viewport, 908 px card body, 287 px highlights
-column), measured in the browser.
+line counts are at desktop width (1280 px viewport, 1040 px card body, 261 px highlights
+text column), measured in the browser.
 
 | Part | Count | Length | On screen |
 | --- | --- | --- | --- |
@@ -68,9 +73,10 @@ column), measured in the browser.
 | Technologies | 2–4 | 30–50 words each, 2–4 sentences | panel on click |
 
 Why these numbers: the highlights column sets the height of the card, and the mockup
-stretches to match it. Five highlights of two lines each give every card the same height.
-A highlight over about 72 characters wraps to a third line, and a sixth highlight makes the
-card about 200 px taller than the others.
+stretches to match it. Five highlights of two lines each give every card the same height
+(the chip area keeps room for two rows of technologies for the same reason). A highlight
+over about 70 characters wraps to a third line, and a sixth highlight makes the card about
+50 px taller than the others.
 
 What each part says:
 
@@ -100,8 +106,13 @@ map it to an existing one.
 Each project card shows a motion mockup of the project's UI. `ProjectMock.vue` draws the
 window frame and picks the mockup by the project's slug from `src/components/mocks/`, one
 file per project (`ReframeMock.vue`, `VortexdlMock.vue`, `BmmMock.vue`, `DotnetobdMock.vue`).
-To add one, create the file and add it to the `mocks` map in `ProjectMock.vue`. A mockup
-fills its parent and must stop its animation under `prefers-reduced-motion`.
+To add one, create the file and add it to the `mocks` map in `ProjectMock.vue`, and give it
+a poster time in `posterAt` in `HeroSection.vue`. A mockup fills its parent and must stop its
+animation under `prefers-reduced-motion`.
+
+The hero board shows each mockup as a still thumbnail: `ProjectMock` with `poster` (seconds
+into the loop) provides `MOCK_POSTER`, and `useMockStage` then renders that one frame and
+plays the loop only while `playing` is true (hover or focus).
 
 Every mockup is a replica of the project's real UI and uses `mocks/useMockStage.js`: it lays the stage
 out at a fixed design width and scales it to fit, runs the loop only while the mock is on

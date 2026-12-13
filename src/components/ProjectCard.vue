@@ -1,8 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
-import GradientBorderCard from '@/components/GradientBorderCard.vue'
 import ProjectMock from '@/components/ProjectMock.vue'
-import { useScrollReveal } from '@/composables/useScrollReveal'
+import { GithubMark } from '@/icons'
 import pythonIcon from '@/assets/tech/python.svg'
 import vueIcon from '@/assets/tech/vue.svg'
 import dockerIcon from '@/assets/tech/docker.svg'
@@ -16,6 +15,8 @@ import { projectCardLabels as labels } from '@/data/site'
 
 const props = defineProps({
   project: { type: Object, required: true },
+  // Its place on the board, from 1.
+  number: { type: Number, required: true },
   // Puts the visual on the right and the key points on the left.
   reverse: { type: Boolean, default: false },
 })
@@ -34,9 +35,10 @@ const techIcons = {
   Tauri: tauriIcon,
 }
 
-const { revealEl, revealed } = useScrollReveal()
+// Logos drawn as white marks on a coloured square.
+const squareIcons = new Set(['.NET', 'ASP.NET', 'WPF'])
 
-const slug = computed(() => `~/projects/${props.project.slug ?? props.project.name.toLowerCase()}`)
+const numberLabel = computed(() => String(props.number).padStart(2, '0'))
 
 const selectedTech = ref(null)
 const slideDirection = ref('right')
@@ -52,191 +54,157 @@ function selectTech(techName) {
   selectedTech.value = techName
 }
 
-function gradient(colors, direction = 'to right') {
-  return `linear-gradient(${direction}, ${colors[0]}, ${colors[colors.length - 1]})`
-}
+const currentTech = computed(
+  () => props.project.technologies.find((t) => t.name === selectedTech.value) ?? null,
+)
 
-function gradientText(colors) {
-  return {
-    background: gradient(colors),
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-    backgroundClip: 'text',
-  }
-}
-
-function getSelectedTech() {
-  return props.project.technologies.find((t) => t.name === selectedTech.value) ?? null
-}
+const panelId = computed(() => `${props.project.slug}-tech`)
 </script>
 
 <template>
-  <div ref="revealEl" class="reveal" :class="{ 'reveal-in': revealed }">
-    <GradientBorderCard :border-width="2" :colors="project.cardColors" class="w-full">
-      <div class="relative h-full p-6 flex flex-col gap-6 overflow-hidden">
-        <!-- decorative corner glow, on the text side -->
-        <div
-          class="pointer-events-none absolute -top-16 size-48 rounded-full blur-3xl opacity-20"
-          :class="reverse ? '-left-16' : '-right-16'"
-          :style="{
-            background: `radial-gradient(circle, ${project.cardColors[0]}, transparent 70%)`,
-          }"
-        />
-
-        <div class="relative flex items-start justify-between gap-4">
-          <div class="flex flex-col gap-1.5">
-            <span class="mono-kicker text-[0.625rem] text-gray-500">{{ slug }}</span>
-            <h3 class="text-3xl font-bold leading-tight">
-              <span class="project-title" :style="gradientText(project.cardColors)">{{
-                project.name
-              }}</span>
-            </h3>
-            <p class="text-sm text-gray-400">{{ project.tagline }}</p>
-          </div>
-          <a
-            :href="project.githubUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center shrink-0 rounded-md border border-gray-700 px-3 py-1.5 text-sm text-gray-200 transition-colors hover:border-gray-500 hover:bg-gray-800"
-            ><img
-              src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
-              alt="GitHub"
-              class="w-4 h-4 mr-2"
-              style="filter: invert(1) brightness(2)"
-            />
-            <span>{{ labels.github }}</span>
-            <span class="ml-1 transition-transform group-hover:translate-x-0.5">→</span></a
-          >
+  <article :id="project.slug" class="scroll-mt-24">
+    <header
+      class="mb-9 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-[3px] border-ink pb-4"
+    >
+      <div class="flex items-end gap-4 md:gap-5">
+        <span class="stencil text-[clamp(2.25rem,4vw,2.875rem)] text-ink-soft" aria-hidden="true">{{
+          numberLabel
+        }}</span>
+        <div class="flex flex-col gap-1.5 pb-0.5">
+          <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)]">{{ project.name }}</h3>
+          <p class="plate self-start px-2.5 py-1 text-[1.05rem] font-semibold">
+            {{ project.tagline }}
+          </p>
         </div>
+      </div>
+      <a
+        :href="project.githubUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="plate-button px-3.5 py-2 text-[0.95rem]"
+      >
+        <GithubMark class="size-4" />
+        <span>{{ labels.github }}</span>
+        <span class="sr-only">: {{ project.name }}</span>
+      </a>
+    </header>
 
-        <!-- visual (2/3) and key points (1/3); the sides swap on alternate cards -->
-        <div class="relative grid gap-6 md:grid-cols-3">
-          <div
-            class="relative aspect-4/3 sm:aspect-16/10 md:col-span-2 md:aspect-auto md:min-h-80"
-            :class="{ 'md:order-2': reverse }"
-          >
+    <!-- visual (2/3) and key points (1/3); the sides swap on alternate cards -->
+    <div class="grid gap-x-8 gap-y-10 md:grid-cols-3">
+      <div class="md:col-span-2" :class="{ 'md:order-2': reverse }">
+        <div class="outline-slot h-full">
+          <div class="relative aspect-4/3 sm:aspect-16/10 md:aspect-auto md:h-full md:min-h-80">
             <ProjectMock class="absolute inset-0 md:static" :variant="project.slug" />
           </div>
+        </div>
+      </div>
 
-          <div class="flex flex-col gap-5">
-            <div class="flex flex-col gap-2">
-              <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.highlights }}</span>
-              <ul class="flex flex-col gap-2 text-sm text-gray-300">
-                <li
-                  v-for="feature in project.features"
-                  :key="feature"
-                  class="flex items-start gap-2"
-                >
-                  <span
-                    class="mt-0.5 font-mono text-xs bg-clip-text text-transparent"
-                    :style="{ backgroundImage: gradient(project.cardColors) }"
-                    >▹</span
-                  >
-                  <span>{{ feature }}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="mt-auto flex flex-col gap-2">
-              <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.tech }}</span>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="tech in project.technologies"
-                  :key="tech.name"
-                  type="button"
-                  :aria-pressed="selectedTech === tech.name"
-                  class="tech-chip relative flex items-center gap-2 overflow-hidden rounded-md border px-2.5 py-1.5 text-sm transition-all duration-200"
-                  :class="
-                    selectedTech === tech.name
-                      ? 'border-transparent bg-gray-800 text-gray-100'
-                      : 'border-gray-700 text-gray-300 hover:border-gray-500 hover:text-gray-100'
-                  "
-                  :style="
-                    selectedTech === tech.name
-                      ? {
-                          boxShadow: `inset 0 0 0 1px ${tech.colors[0]}, 0 0 12px ${tech.colors[0]}40`,
-                        }
-                      : {}
-                  "
-                  @click="selectTech(tech.name)"
-                >
-                  <img
-                    v-if="techIcons[tech.name]"
-                    :src="techIcons[tech.name]"
-                    alt=""
-                    aria-hidden="true"
-                    class="size-4 object-contain"
-                  />
-                  <span>{{ tech.name }}</span>
-                  <span
-                    class="absolute inset-x-0 bottom-0 h-0.5 transition-opacity duration-200"
-                    :class="selectedTech === tech.name ? 'opacity-100' : 'opacity-0'"
-                    :style="{ background: gradient(tech.colors) }"
-                  />
-                </button>
-              </div>
-            </div>
-          </div>
+      <div class="plate flex flex-col gap-6 p-6">
+        <div class="flex flex-col gap-3">
+          <h4 class="text-[0.8rem] font-extrabold tracking-[0.06em] uppercase">
+            {{ labels.highlights }}
+          </h4>
+          <ul class="flex flex-col gap-2.5 text-[0.9375rem] leading-snug">
+            <li v-for="feature in project.features" :key="feature" class="flex items-start gap-2.5">
+              <span class="mt-[0.45em] size-1.5 shrink-0 bg-ink" aria-hidden="true" />
+              <span>{{ feature }}</span>
+            </li>
+          </ul>
         </div>
 
-        <Transition name="panel">
-          <div v-if="getSelectedTech()" class="relative">
-            <div class="rounded-md border border-gray-800 bg-gray-950/40 p-4 overflow-hidden">
-              <Transition :name="'slide-' + slideDirection" mode="out-in">
-                <div :key="selectedTech" class="flex gap-3">
-                  <span
-                    class="mt-1 w-1 shrink-0 self-stretch rounded-full"
-                    :style="{ background: gradient(getSelectedTech().colors, 'to bottom') }"
-                  />
-                  <div class="flex flex-col gap-1.5">
-                    <div class="flex items-center gap-2">
-                      <img
-                        v-if="techIcons[getSelectedTech().name]"
-                        :src="techIcons[getSelectedTech().name]"
-                        alt=""
-                        aria-hidden="true"
-                        class="size-4 object-contain"
-                      />
-                      <h4
-                        class="mono-kicker text-sm font-semibold"
-                        :style="gradientText(getSelectedTech().colors)"
-                      >
-                        {{ getSelectedTech().name }}
-                      </h4>
-                      <span class="font-mono text-[0.625rem] text-gray-600">{{
-                        labels.techRole
-                      }}</span>
-                    </div>
-                    <p class="text-sm text-gray-300 leading-relaxed">
-                      {{ getSelectedTech().techDescription }}
-                    </p>
-                  </div>
-                </div>
-              </Transition>
-            </div>
+        <div class="mt-auto flex flex-col gap-3 border-t border-plate-rule pt-5">
+          <h4 class="text-[0.8rem] font-extrabold tracking-[0.06em] uppercase">
+            {{ labels.tech }}
+          </h4>
+          <!-- room for two rows of chips, so every card has the same height -->
+          <div class="flex flex-wrap content-start gap-2 md:min-h-[4.5rem]">
+            <button
+              v-for="tech in project.technologies"
+              :key="tech.name"
+              type="button"
+              :aria-pressed="selectedTech === tech.name"
+              :aria-controls="panelId"
+              class="chip flex items-center gap-2 px-2.5 py-1.5 text-[0.9375rem] font-semibold"
+              @click="selectTech(tech.name)"
+            >
+              <span class="chip-icon grid size-5 place-items-center rounded-[3px] bg-plate">
+                <img
+                  v-if="techIcons[tech.name]"
+                  :src="techIcons[tech.name]"
+                  alt=""
+                  class="tech-icon size-4 object-contain"
+                  :class="{ 'on-square': squareIcons.has(tech.name) }"
+                />
+              </span>
+              <span>{{ tech.name }}</span>
+            </button>
           </div>
-        </Transition>
-
-        <!-- the description, under both columns -->
-        <p class="relative border-t border-gray-800 pt-5 text-gray-300 leading-relaxed">
-          {{ project.description }}
-        </p>
+        </div>
       </div>
-    </GradientBorderCard>
-  </div>
+    </div>
+
+    <div :id="panelId" aria-live="polite">
+      <Transition name="panel">
+        <div v-if="currentTech" class="plate mt-6 overflow-hidden">
+          <Transition :name="'slide-' + slideDirection" mode="out-in">
+            <div :key="selectedTech" class="flex flex-col gap-2 p-6 md:flex-row md:gap-8">
+              <div class="flex shrink-0 items-center gap-2.5 md:w-48 md:flex-col md:items-start">
+                <img
+                  v-if="techIcons[currentTech.name]"
+                  :src="techIcons[currentTech.name]"
+                  alt=""
+                  class="tech-icon size-6 object-contain"
+                  :class="{ 'on-square': squareIcons.has(currentTech.name) }"
+                />
+                <h5 class="stencil text-xl">{{ currentTech.name }}</h5>
+                <span class="text-[0.8rem] font-bold tracking-[0.06em] text-ink-soft uppercase">{{
+                  labels.techRole
+                }}</span>
+              </div>
+              <p class="max-w-[68ch] leading-relaxed">{{ currentTech.techDescription }}</p>
+            </div>
+          </Transition>
+        </div>
+      </Transition>
+    </div>
+
+    <!-- the description, under both columns -->
+    <p class="plate mt-6 p-6 leading-relaxed md:px-8 md:text-[1.0625rem] lg:text-base">
+      <span class="block">{{ project.description }}</span>
+    </p>
+  </article>
 </template>
 
 <style scoped>
-.project-title {
-  filter: brightness(1.5) saturate(1.2) drop-shadow(0 0 0px currentColor);
+.chip {
+  background-color: var(--color-plate);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  transition:
+    background-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo);
 }
+/* Tech logos in ink, so the plates stay black on white. A logo drawn as white marks on a
+   coloured square (.NET) keeps its white marks: grey it and push the square to black. */
+.tech-icon {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(17%) saturate(1200%) hue-rotate(95deg);
+}
+.tech-icon.on-square {
+  filter: grayscale(1) contrast(4);
+}
+.chip:hover {
+  background-color: var(--color-board);
+}
+.chip[aria-pressed='true'] {
+  background-color: var(--color-ink);
+  color: var(--color-plate);
+}
+
 /* Panel appear / disappear with height animation */
 .panel-enter-active,
 .panel-leave-active {
   transition:
-    max-height 0.3s ease,
-    opacity 0.3s ease;
-  overflow: hidden;
+    max-height 0.3s var(--ease-out-expo),
+    opacity 0.3s var(--ease-out-expo);
 }
 .panel-enter-from,
 .panel-leave-to {
@@ -245,39 +213,37 @@ function getSelectedTech() {
 }
 .panel-enter-to,
 .panel-leave-from {
-  max-height: 20rem;
+  max-height: 24rem;
   opacity: 1;
 }
 
-/* Slide right — new chip is to the right of the previous one */
 .slide-right-enter-active,
-.slide-right-leave-active {
-  transition:
-    transform 0.22s ease,
-    opacity 0.22s ease;
-}
-.slide-right-enter-from {
-  transform: translateX(32px);
-  opacity: 0;
-}
-.slide-right-leave-to {
-  transform: translateX(-32px);
-  opacity: 0;
-}
-
-/* Slide left — new chip is to the left of the previous one */
+.slide-right-leave-active,
 .slide-left-enter-active,
 .slide-left-leave-active {
   transition:
-    transform 0.22s ease,
-    opacity 0.22s ease;
+    transform 0.22s var(--ease-out-expo),
+    opacity 0.22s var(--ease-out-expo);
 }
-.slide-left-enter-from {
-  transform: translateX(-32px);
-  opacity: 0;
-}
+.slide-right-enter-from,
 .slide-left-leave-to {
-  transform: translateX(32px);
+  transform: translateX(28px);
   opacity: 0;
+}
+.slide-right-leave-to,
+.slide-left-enter-from {
+  transform: translateX(-28px);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter-active,
+  .panel-leave-active,
+  .slide-right-enter-active,
+  .slide-right-leave-active,
+  .slide-left-enter-active,
+  .slide-left-leave-active {
+    transition: none;
+  }
 }
 </style>

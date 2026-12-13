@@ -1,64 +1,97 @@
 <script setup>
-import AmbientBackground from '@/components/AmbientBackground.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
+import { ArrowUpRight } from '@/icons'
 import { projects, otherProjects } from '@/data/projects'
 import { projectsSection } from '@/data/site'
 </script>
 
 <template>
-  <div class="relative bg-gray-900 min-h-full">
-    <AmbientBackground />
-    <div
-      class="relative z-10 mx-auto w-full max-w-5xl px-4 md:px-8 py-12 md:py-20 flex flex-col gap-24"
-    >
-      <HeroSection />
+  <HeroSection />
 
-      <section id="projects">
-        <SectionHeading :kicker="projectsSection.kicker" :title="projectsSection.title" />
-        <div class="flex flex-col gap-16">
-          <ProjectCard
-            v-for="(project, index) in projects"
-            :key="project.name"
-            :project="project"
-            :reverse="index % 2 === 1"
-          />
-        </div>
+  <div class="mx-auto flex max-w-[1120px] flex-col gap-28 px-5 pb-16 md:gap-36 md:px-10">
+    <section id="projects" class="scroll-mt-24">
+      <SectionHeading :title="projectsSection.title" />
+      <div class="flex flex-col gap-24 md:gap-32">
+        <ProjectCard
+          v-for="(project, index) in projects"
+          :key="project.slug"
+          :project="project"
+          :number="index + 1"
+          :reverse="index % 2 === 1"
+        />
+      </div>
 
-        <div class="mt-16 flex flex-col gap-4">
-          <div class="flex flex-col gap-1">
-            <h3 class="text-xl font-semibold text-gray-100">{{ projectsSection.otherTitle }}</h3>
-            <p class="text-sm text-gray-400">{{ projectsSection.otherIntro }}</p>
-          </div>
-          <div class="grid gap-3 sm:grid-cols-3">
+      <div id="smaller" class="mt-24 scroll-mt-24 md:mt-32">
+        <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)]">
+          {{ projectsSection.otherTitle }}
+        </h3>
+        <p class="plate mt-3 inline-block px-2.5 py-1 text-[1.05rem] font-semibold">
+          {{ projectsSection.otherIntro }}
+        </p>
+
+        <!-- the hook rail the smaller projects hang from -->
+        <ul class="rail mt-8 grid gap-5 border-t-[3px] border-ink pt-7 md:grid-cols-3 md:gap-7">
+          <li v-for="item in otherProjects" :key="item.name" class="relative">
             <a
-              v-for="item in otherProjects"
-              :key="item.name"
               :href="item.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex flex-col gap-2 rounded-lg border border-gray-700/70 bg-gray-900/60 p-4 backdrop-blur-sm transition-colors hover:border-gray-500 hover:bg-gray-800/60"
+              class="hang-tag plate group flex h-full flex-col gap-2.5 px-5 pt-7 pb-5 no-underline"
             >
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-gray-100">{{ item.name }}</span>
-                <span
-                  class="text-gray-500 transition-transform group-hover:translate-x-0.5 group-hover:text-gray-300"
-                  >→</span
-                >
-              </div>
-              <p class="text-sm text-gray-400">{{ item.text }}</p>
-              <span class="mt-auto font-mono text-[0.625rem] text-gray-500">{{ item.tech }}</span>
+              <span class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold group-hover:underline">{{ item.name }}</span>
+                <ArrowUpRight
+                  class="size-5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
+              <span class="leading-snug">{{ item.text }}</span>
+              <span
+                class="mt-auto pt-1 text-[0.8rem] font-bold tracking-[0.06em] text-ink-soft uppercase"
+                >{{ item.tech }}</span
+              >
             </a>
-          </div>
-        </div>
-      </section>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <SkillsSection />
+    <SkillsSection />
 
-      <ContactSection />
-    </div>
+    <ContactSection />
   </div>
 </template>
+
+<style scoped>
+/* Each tag hangs from the rail on a string through its punched hole. */
+.hang-tag {
+  position: relative;
+}
+.hang-tag::before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: -0.3rem;
+  border-radius: 9999px;
+  background-color: var(--color-board);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+}
+@media (min-width: 48rem) {
+  .hang-tag::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 0.95rem);
+    left: 50%;
+    width: 2px;
+    height: calc(1.75rem + 0.95rem);
+    margin-left: -1px;
+    background-color: var(--color-ink);
+  }
+}
+</style>

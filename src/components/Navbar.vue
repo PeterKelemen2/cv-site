@@ -1,90 +1,32 @@
 <script setup>
-import { CodeXml, MailSearch } from '@/icons'
-import GradientBorderButton from './GradientBorderButton.vue'
+import { Mail } from '@/icons'
 import { nav, email } from '@/data/site'
-
-const navLinks = nav.links
-
-function scrollToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-function openEmail() {
-  window.location.href = `mailto:${email}`
-}
 </script>
 
 <template>
-  <nav class="sticky top-0 z-50 shadow-md bg-black/95">
-    <svg width="0" height="0" class="absolute">
-      <defs>
-        <linearGradient
-          id="icon-gradient"
-          x1="0"
-          y1="0"
-          x2="20"
-          y2="0"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stop-color="#3b82f6" />
-          <stop offset="100%" stop-color="#a855f7" />
-        </linearGradient>
-      </defs>
-    </svg>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-center h-16 relative">
-        <div class="absolute left-0 top-1/2 -translate-y-1/2 flex items-center">
-          <CodeXml class="size-10 icon-gradient" />
-        </div>
-        <div class="flex items-center space-x-1">
-          <button
-            v-for="link in navLinks"
-            :key="link.id"
-            type="button"
-            class="nav-link relative px-3 py-2 rounded-md font-medium text-gray-400 transition-colors hover:text-white"
-            @click="scrollToSection(link.id)"
+  <header class="sticky top-0 z-50 border-b-[3px] border-ink bg-board">
+    <nav
+      class="mx-auto flex h-16 max-w-[1344px] items-center justify-between gap-4 px-5 md:px-10"
+      aria-label="Main"
+    >
+      <a href="#home" class="stencil plate px-2.5 py-1.5 text-[0.95rem] leading-none">{{
+        nav.wordmark
+      }}</a>
+
+      <ul class="hidden items-center gap-2 md:flex">
+        <li v-for="link in nav.links" :key="link.id">
+          <a
+            :href="`#${link.id}`"
+            class="plate block px-3 py-1.5 text-[0.95rem] font-semibold no-underline hover:bg-ink hover:text-plate"
+            >{{ link.label }}</a
           >
-            {{ link.label }}
-          </button>
-        </div>
-        <div class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center">
-          <GradientBorderButton @click="openEmail">
-            <MailSearch class="size-5 md:hidden" />
-            <span class="hidden md:inline">{{ nav.button }}</span>
-          </GradientBorderButton>
-        </div>
-      </div>
-    </div>
-  </nav>
+        </li>
+      </ul>
+
+      <a :href="`mailto:${email}`" class="tag py-2 pr-3.5 pl-8 text-[0.95rem]">
+        <Mail class="size-4" />
+        <span>{{ nav.button }}</span>
+      </a>
+    </nav>
+  </header>
 </template>
-
-<style scoped>
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.nav-link:hover::after {
-  opacity: 1;
-
-  background: linear-gradient(135deg, rgb(79, 135, 255) 0%, rgba(139, 92, 246, 1) 100%);
-
-  box-shadow:
-    -2px -2px 6px rgba(79, 135, 255, 0.45),
-    2px 2px 8px rgba(139, 92, 246, 0.45),
-    0 0 10px rgba(139, 92, 246, 0.25);
-}
-
-:deep(.icon-gradient) {
-  stroke: url(#icon-gradient);
-  filter: drop-shadow(0px 0px 6px rgba(183, 154, 250, 0.8));
-}
-</style>

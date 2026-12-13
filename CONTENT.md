@@ -31,27 +31,25 @@ Writing rules for this site:
 - **Description:** Péter Kelemen's projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
 - **Open Graph / Twitter title:** same as the title
 - **Open Graph / Twitter description:** same as the description
-- **Open Graph image:** `/og-image.png` (1200 × 630, the "petidev" logo with a gauge and a code window)
+- **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
 - **Favicon:** `/favicon.svg`, `/favicon-32x32.png`
 
 ---
 
 ## Navbar
 
+- **Wordmark:** petidev → scrolls to `#home`
 - **Links:** Home (`#home`), Projects (`#projects`), Skills (`#skills`), Contact (`#contact`)
 - **Button:** Email me → `mailto:peter.kelemen456@gmail.com`
+- On phones the links are hidden; the wordmark and the button stay.
 
 ---
 
 ## Hero (`#home`)
 
-- **Heading:** Hi, I'm **Péter Kelemen**
-- **Typed line:** "I build" followed by these phrases, in a loop:
-  1. desktop apps
-  2. self-hosted tools
-  3. web apps
-  4. mod tools for old games
-  5. car dashboards
+- **Heading:** Péter Kelemen
+- **Role line:** I build desktop apps, self-hosted tools, web apps, mod tools for old games and
+  car dashboards.
 - **Intro:**
   > I'm a software developer. Most of what I build starts as a tool I want for myself: a
   > video converter for my media server, a downloader for my home network, a mod manager for
@@ -60,23 +58,25 @@ Writing rules for this site:
 - **Buttons:**
   - Email me → `mailto:peter.kelemen456@gmail.com`
   - GitHub → `https://github.com/PeterKelemen2`
-  - See projects ↓ → scrolls to `#projects`
-- **Side card:** kicker "// dotnetobd", badge "● demo", an RPM gauge (max 8000) that moves on
-  its own
+  - See projects (with a down arrow icon) → scrolls to `#projects`
+- **The board:** the four projects hang beside the text as still previews of their UI, each
+  with its number and name (01 Reframe, 02 VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd).
+  Each one links to its card (`#reframe`, `#vortexdl`, `#bmm`, `#dotnetobd`).
+- **Rail:** "Smaller projects", then the three names (plasma-snow, Excavator, FarmAssist).
+  Each one links to the smaller projects list (`#smaller`).
 
 ---
 
 ## Projects (`#projects`)
 
-- **Kicker:** work
 - **Title:** Projects
 
-Each project card shows, in order: the path label (`~/projects/<slug>`), the name, the
-tagline and a GitHub link. Under them are two columns: an animated mockup of the project's
-UI (two thirds of the width) and, next to it, the highlights (under "// highlights") and the
-technologies (under "// built with"). The mockup is on the left on the 1st and 3rd card and
-on the right on the 2nd and 4th. A click on a technology shows its text (labelled
-"// role in project") under the columns. Under both columns: the description.
+Each project card has the address `#<slug>` and shows, in order: its number (01–04), the
+name, the tagline and a GitHub link. Under them are two columns: an animated mockup of the
+project's UI (two thirds of the width) and, next to it, the highlights (under "Highlights")
+and the technologies (under "Built with"). The mockup is on the left on the 1st and 3rd card
+and on the right on the 2nd and 4th. A click on a technology shows its text (labelled
+"Role in project") under the columns. Under both columns: the description.
 
 ### 1. Reframe
 
@@ -215,7 +215,7 @@ on the right on the 2nd and 4th. A click on a technology shows its text (labelle
 
 ## Smaller projects
 
-Shown under the project cards, as a short list.
+Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Heading:** Smaller projects
 - **Intro:** Weekend projects. The code is on GitHub.
@@ -230,7 +230,6 @@ Shown under the project cards, as a short list.
 
 ## Skills (`#skills`)
 
-- **Kicker:** stack
 - **Title:** Tools I use
 - **Groups:**
   - **Languages:** C#, Python, Go, TypeScript, JavaScript, Java, SQL
@@ -242,7 +241,6 @@ Shown under the project cards, as a short list.
 
 ## Contact (`#contact`)
 
-- **Kicker:** contact
 - **Title:** Get in touch
 - **Text:**
   > Email is the best way to reach me. All my public code is on GitHub, including the

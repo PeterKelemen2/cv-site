@@ -1,6 +1,5 @@
 // Project data for the home view. CONTENT.md is the source of truth for every
 // string here: change it first, then mirror the change in this file.
-// cardColors and tech colors are styling (conic-gradient border stops) and are not in CONTENT.md.
 // The card's motion mockup (ProjectMock.vue) is picked by slug.
 
 export const projects = [
@@ -18,29 +17,24 @@ export const projects = [
       'A queue that survives restarts and is shared with the command line',
     ],
     githubUrl: 'https://github.com/PeterKelemen2/reframe',
-    cardColors: ['#14b8a6', '#3b82f6', '#a855f7'],
     technologies: [
       {
         name: 'Python',
-        colors: ['#3672a4', '#ffd248'],
         techDescription:
           'The core and the server are Python 3.13. The core reads the source files, plans each job and builds the FFmpeg command. The server is FastAPI, with a WebSocket for queue progress. The reframe command line uses the same core.',
       },
       {
         name: 'Vue',
-        colors: ['#41b883', '#35495e'],
         techDescription:
           'The UI is Vue 3 with TypeScript, Pinia and PrimeVue. The same build runs in the browser and in the desktop app. Playwright runs every flow in Chromium, Firefox and WebKit, with accessibility checks.',
       },
       {
         name: 'Tauri',
-        colors: ['#24c8db', '#ffc131'],
         techDescription:
           'The desktop app is a Tauri 2 shell around the web UI, with the Python server as a sidecar. It adds native file dialogs, drag and drop, a tray icon, notifications and an updater. Builds: AppImage, deb and rpm for Linux, MSI and NSIS installers for Windows.',
       },
       {
         name: 'Docker',
-        colors: ['#1d63ed', '#2496ed'],
         techDescription:
           'The Docker image runs the server on a NAS or home server, for amd64 and arm64. A second compose file sets it up for NVIDIA cards. FFmpeg is not in the image: the first start downloads a build you pick.',
       },
@@ -60,23 +54,19 @@ export const projects = [
       'Accounts for a small group, with sessions and an admin audit log',
     ],
     githubUrl: 'https://github.com/PeterKelemen2/VortexDL',
-    cardColors: ['#3b82f6', '#a855f7', '#ec4899', '#f97316'],
     technologies: [
       {
         name: 'Go',
-        colors: ['#00add8', '#5dc9e2'],
         techDescription:
           'The server is one Go binary: the HTTP API, sessions with argon2id password hashes, the job workers that run yt-dlp, and the yt-dlp version manager. It replaced a FastAPI, nginx and supervisord stack. The database migrates in place, so an old Python install upgrades with its data.',
       },
       {
         name: 'Vue',
-        colors: ['#41b883', '#35495e'],
         techDescription:
           'The frontend is Vue 3 with Pinia and Tailwind CSS 4, built with Vite and embedded in the Go binary. It follows jobs over a Server-Sent Events stream. It loads no remote images: the server re-encodes the thumbnails and serves them itself.',
       },
       {
         name: 'Docker',
-        colors: ['#1d63ed', '#2496ed'],
         techDescription:
           'The image is distroless, with a small static ffmpeg that I build for it. It runs read-only, as a non-root user, with all capabilities dropped. 48 MB, about 25 times smaller than the Python image.',
       },
@@ -96,17 +86,14 @@ export const projects = [
       'Self-updating Windows installer, and it runs under Wine on Linux',
     ],
     githubUrl: 'https://github.com/PeterKelemen2/BlackBoxModManager',
-    cardColors: ['#f59e0b', '#ef4444', '#a855f7'],
     technologies: [
       {
         name: '.NET',
-        colors: ['#512bd4', '#9b4dca'],
         techDescription:
           "The core is a .NET 10 library: game detection, the vanilla record, the staging copy and the three install engines. Binary mods run through Nikki and Endscript, which I forked and moved to current .NET. A second route runs the user's own Binary 2.8.3 instead.",
       },
       {
         name: 'WPF',
-        colors: ['#512bd4', '#1ba1e2'],
         techDescription:
           'The UI is WPF with the MVVM Toolkit: the mod list, the load order, the options of each mod and the profiles. Velopack builds the releases: a Setup.exe that updates itself, and a portable zip.',
       },
@@ -126,23 +113,19 @@ export const projects = [
       'Simulation mode, so I can work on it without the car',
     ],
     githubUrl: 'https://github.com/PeterKelemen2/DotNetObd',
-    cardColors: ['#512bd4', '#7b2fbe', '#1ba1e2'],
     technologies: [
       {
         name: '.NET',
-        colors: ['#512bd4', '#9b4dca'],
         techDescription:
           'The core is a .NET 10 library with no dependencies. It handles the ELM327 serial link, typed PIDs (RPM, speed, coolant, MAF, fuel use) and a schedule that groups PIDs by poll interval. A Roslyn analyzer warns when a schedule misses a PID that a calculated value needs.',
       },
       {
         name: 'ASP.NET',
-        colors: ['#512bd4', '#1ba1e2'],
         techDescription:
           'A minimal API serves the latest values over REST and a Server-Sent Events stream. A background service runs the poll loop and reconnects when the adapter drops. A simulator replays recorded data for development.',
       },
       {
         name: 'Vue',
-        colors: ['#41b883', '#35495e'],
         techDescription:
           'The dashboard is Vue 3 with Vite. One composable follows the SSE stream, and the gauges are animated SVG. Other views edit the poll schedule and the serial port settings.',
       },

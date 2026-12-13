@@ -1,4 +1,4 @@
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, inject, watch, onMounted, onBeforeUnmount } from 'vue'
 
 // Shared engine for the UI replicas in this folder.
 //
@@ -20,6 +20,12 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 //   minHeight    shortest stage height that shows the whole replica, in design px. From md
 //                up the root is never shorter than that, scaled, and the card grows to fit:
 //                bind `rootStyle` on the root and give it the `md:pt-(--mock-min-h)` class.
+//
+// Poster mode: a parent that provides MOCK_POSTER ({ at, playing }) gets a still frame at
+// `at` seconds into the cycle instead of the loop. The loop runs only while the `playing`
+// ref is true (the hero board plays a thumbnail while it is hovered or focused).
+
+export const MOCK_POSTER = Symbol('mockPoster')
 
 const FADE = 0.6
 const CLICK = 0.4
@@ -39,6 +45,8 @@ export function useMockStage(options) {
     fade = true,
     minHeight,
   } = options
+
+  const poster = inject(MOCK_POSTER, null)
 
   const rootEl = ref(null)
   const stageEl = ref(null)
@@ -111,6 +119,7 @@ export function useMockStage(options) {
   let clock = 0
   let resizeObserver
   let visibilityObserver
+  let stopPosterWatch
 
   function frame(now) {
     clock += last ? Math.min((now - last) / 1000, 0.1) : 0
@@ -153,6 +162,17 @@ export function useMockStage(options) {
       still?.(stageEl.value)
       return
     }
+    if (poster) {
+      clock = poster.at
+      // The first render sets the replica's state; the second places the pointer on the
+      // targets that state shows.
+      requestAnimationFrame(() => {
+        render(clock)
+        requestAnimationFrame(() => render(clock))
+      })
+      stopPosterWatch = watch(poster.playing, (on) => (on ? start() : stop()))
+      return
+    }
     visibilityObserver = new IntersectionObserver(([entry]) =>
       entry.isIntersecting ? start() : stop(),
     )
@@ -163,6 +183,7 @@ export function useMockStage(options) {
     stop()
     resizeObserver?.disconnect()
     visibilityObserver?.disconnect()
+    stopPosterWatch?.()
   })
 
   // Padding in % is a share of the root's width, so this keeps the stage at least
