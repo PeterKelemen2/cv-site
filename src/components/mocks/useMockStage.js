@@ -1,0 +1,177 @@
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+
+// Shared engine for the UI replicas in this folder.
+//
+// The stage is laid out at a fixed design width and scaled to fit its parent, like a
+// screenshot. A loop runs only while the mock is on screen and calls `apply(t, clock,
+// stage)` every frame, with `t` the time in the current cycle. The pointer moves between
+// named targets: elements bound with `:ref="target('name')"`, or fixed points in `rests`.
+// The last 0.6 s of each cycle fade the stage out, so the loop restarts unseen.
+//
+// options:
+//   designWidth  width the stage is laid out at, in px
+//   cycle        loop length, in seconds
+//   moves        [[start, end, targetName], ...] pointer moves, in cycle seconds
+//   clicks       [time, ...] when the pointer clicks
+//   rests        { name: (width, height) => ({ x, y }) }, `rest` is where the pointer starts
+//   apply        (t, clock, stageEl) => void, writes the state for time t
+//   still        (stageEl) => void, sets the still frame under prefers-reduced-motion
+//   fade         false for a loop that ends where it starts and needs no fade (default true)
+
+const FADE = 0.6
+const CLICK = 0.4
+
+export const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
+export const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)
+
+export function useMockStage(options) {
+  const {
+    designWidth,
+    cycle,
+    moves = [],
+    clicks = [],
+    rests = {},
+    apply,
+    still,
+    fade = true,
+  } = options
+
+  const rootEl = ref(null)
+  const stageEl = ref(null)
+  const cursorEl = ref(null)
+  const scale = ref(0.6)
+  const stageH = ref(600)
+  const animated = ref(true)
+  const fading = ref(false)
+
+  const targetEls = {}
+  const lastPos = {}
+
+  function target(name) {
+    return (el) => {
+      targetEls[name] = el?.$el ?? el
+    }
+  }
+
+  function targetPos(name) {
+    if (rests[name]) return rests[name](designWidth, stageH.value)
+    const el = targetEls[name]
+    const root = stageEl.value
+    if (el && root && el.isConnected) {
+      const r = el.getBoundingClientRect()
+      const s = root.getBoundingClientRect()
+      lastPos[name] = {
+        x: (r.left + r.width / 2 - s.left) / scale.value,
+        y: (r.top + r.height / 2 - s.top) / scale.value,
+      }
+    }
+    return lastPos[name] ?? targetPos('rest')
+  }
+  if (!rests.rest) rests.rest = (w, h) => ({ x: w / 2, y: h / 2 })
+
+  function cursorAt(t) {
+    let prev = 'rest'
+    for (const [from, to, name] of moves) {
+      if (t < from) return targetPos(prev)
+      if (t < to) {
+        const a = targetPos(prev)
+        const b = targetPos(name)
+        const p = ease((t - from) / (to - from))
+        return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p }
+      }
+      prev = name
+    }
+    return targetPos(prev)
+  }
+
+  function render(clock) {
+    const t = clock % cycle
+    const stage = stageEl.value
+    if (!stage) return
+    const nextFading = fade && t >= cycle - FADE
+    if (fading.value !== nextFading) fading.value = nextFading
+    apply(t, clock, stage)
+
+    const cursor = cursorEl.value?.$el ?? cursorEl.value
+    if (cursor) {
+      const pos = cursorAt(t)
+      let click = 0
+      for (const c of clicks) if (t >= c && t - c < CLICK) click = 1 - (t - c) / CLICK
+      cursor.style.transform = `translate(${pos.x}px, ${pos.y}px)`
+      cursor.style.setProperty('--click', click.toFixed(3))
+    }
+  }
+
+  let raf = 0
+  let last = 0
+  let clock = 0
+  let resizeObserver
+  let visibilityObserver
+
+  function frame(now) {
+    clock += last ? Math.min((now - last) / 1000, 0.1) : 0
+    last = now
+    render(clock)
+    raf = requestAnimationFrame(frame)
+  }
+
+  function start() {
+    if (raf || !animated.value) return
+    last = 0
+    raf = requestAnimationFrame(frame)
+  }
+
+  function stop() {
+    cancelAnimationFrame(raf)
+    raf = 0
+  }
+
+  // Shows the frame at time t of the cycle (for checking a moment by hand).
+  function seek(t) {
+    clock = t
+    render(t)
+  }
+
+  function fit() {
+    const el = rootEl.value
+    if (!el) return
+    scale.value = el.clientWidth / designWidth
+    stageH.value = el.clientHeight / scale.value
+  }
+
+  onMounted(() => {
+    fit()
+    resizeObserver = new ResizeObserver(fit)
+    resizeObserver.observe(rootEl.value)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      animated.value = false
+      still?.(stageEl.value)
+      return
+    }
+    visibilityObserver = new IntersectionObserver(([entry]) =>
+      entry.isIntersecting ? start() : stop(),
+    )
+    visibilityObserver.observe(rootEl.value)
+  })
+
+  onBeforeUnmount(() => {
+    stop()
+    resizeObserver?.disconnect()
+    visibilityObserver?.disconnect()
+  })
+
+  const stageStyle = computed(() => ({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: `${designWidth}px`,
+    height: `${stageH.value}px`,
+    transform: `scale(${scale.value})`,
+    transformOrigin: '0 0',
+    opacity: fading.value ? 0 : 1,
+    transition: 'opacity 0.5s ease',
+  }))
+
+  return { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, seek }
+}

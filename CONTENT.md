@@ -97,8 +97,11 @@ architecture line (shown after a `$` prompt) and four stats.
   - Crop preview with an edge magnifier and a check across many frames
   - x264, x265, SVT-AV1, NVENC, QSV, AMF and VAAPI, with the FFmpeg command always visible
   - A queue that survives restarts and is shared with the `reframe` command line
-- **Preview:** placeholder mockup with no text: a season list that lights up row by row, a
-  video frame with an animated crop box and magnifier, a track list, and encode progress bars
+- **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
+  bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
+  snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
+  the Queue badge counts to 12), then opens the queue and starts it. The programme playhead
+  sweeps the coloured lanes the whole time. The loop takes 16 seconds.
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -137,8 +140,12 @@ architecture line (shown after a `$` prompt) and four stats.
   - Live job progress over Server-Sent Events
   - Installs and updates yt-dlp itself, and checks each release against its signed checksums
   - Accounts for a small group: the admin adds users, everyone sees their sessions, admins get an audit log
-- **Preview:** placeholder mockup: a link being typed, a quality chip being picked, the
-  download progress job (queued → downloading → done), and a list of finished downloads
+- **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
+  skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
+  download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
+  and fills up (the wash is lit up to the progress) until it is ready. Then the pointer
+  clicks Save file and a toast confirms it. Under it, a playlist keeps downloading, next to
+  a job saved to a server folder and a failed one. The loop takes 14.5 seconds.
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -175,8 +182,13 @@ architecture line (shown after a `$` prompt) and four stats.
   - Staged deploy with verification, and one click back to the vanilla game
   - Edits the game files in-process with my forks of the Nikki and Endscript libraries
   - Windows installer that updates itself, and it runs under Wine on Linux
-- **Preview:** placeholder mockup with no text: a mod list where two mods swap places, and
-  a deploy pipeline whose steps light up in turn
+- **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
+  skeleton bars in place of words and Most Wanted's colours glowing from the top-left
+  corner. A pointer drags a Binary mod up the load order (the row it leaves becomes a
+  dashed slot and a copy follows the pointer), switches a mod off, opens the Log tab and
+  clicks Deploy. While the deploy runs, a Cancel button shows, Deploy spins and the log
+  fills; when it ends, the amber "not deployed yet" note goes away. The loop takes 16
+  seconds.
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -208,8 +220,12 @@ architecture line (shown after a `$` prompt) and four stats.
   - A Roslyn analyzer that checks the poll schedule at compile time
   - REST and Server-Sent Events API with a background polling service
   - Simulation mode, so I can work on it without the car
-- **Preview:** placeholder mockup: the RPM gauge (max 8000), three value tiles, a scrolling
-  line chart, and blinking poll groups
+- **Preview:** a scaled replica of the DotNetObd dashboard, with skeleton bars in place of
+  labels (the gauges keep their numbers). It plays a simulated drive: idle, pull away
+  through four gears, cruise, then brake back to idle. The RPM, speed, coolant, intake,
+  MAF and throttle gauges, the throttle and fuel bars and the data panel follow the drive,
+  and the starfield behind them warps with the speed. A neutral pulse emblem fades in on
+  the RPM gauge above 4000 rpm. The loop takes 16 seconds.
 - **Stats:**
   | Label | Value |
   | --- | --- |

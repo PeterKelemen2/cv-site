@@ -59,6 +59,23 @@ The smaller projects (plasma-snow, Excavator, FarmAssist) exist only on GitHub.
 technology without an entry shows an empty tile. When you add a technology, add an icon or
 map it to an existing one.
 
+## Project mockups
+
+Each project card shows a motion mockup of the project's UI. `ProjectMock.vue` draws the
+window frame and picks the mockup by the project's slug from `src/components/mocks/`, one
+file per project (`ReframeMock.vue`, `VortexdlMock.vue`, `BmmMock.vue`, `DotnetobdMock.vue`).
+To add one, create the file and add it to the `mocks` map in `ProjectMock.vue`. A mockup
+fills its parent and must stop its animation under `prefers-reduced-motion`.
+
+Every mockup is a replica of the project's real UI and uses `mocks/useMockStage.js`: it lays the stage
+out at a fixed design width and scales it to fit, runs the loop only while the mock is on
+screen, fades between loops, and moves the pointer (`MockCursor.vue`) between targets bound
+with `:ref="target('name')"`. A replica copies the project's own layout and colour tokens
+(from its `DESIGN.md` and frontend CSS) and draws words as skeleton bars. To check one
+moment of a loop in the browser, call `stop()` and `seek(t)` on the component. DotNetObd's
+gauges live in `mocks/obd/`; its dashboard shows a neutral pulse emblem where the original
+app shows a car brand, and the site keeps it that way (no car-specific branding).
+
 ## Icons and routing
 
 There is no icon or router package. `src/icons/index.js` holds the Lucide icons the site

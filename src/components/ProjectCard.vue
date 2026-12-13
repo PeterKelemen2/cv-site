@@ -116,11 +116,7 @@ function getSelectedTech() {
             class="relative aspect-4/3 sm:aspect-16/10 md:col-span-2 md:aspect-auto md:min-h-80"
             :class="{ 'md:order-2': reverse }"
           >
-            <ProjectMock
-              class="absolute inset-0"
-              :variant="project.slug"
-              :colors="project.cardColors"
-            />
+            <ProjectMock class="absolute inset-0" :variant="project.slug" />
           </div>
 
           <div class="flex flex-col gap-5">
