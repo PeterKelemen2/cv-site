@@ -50,6 +50,8 @@ ${list([
 ])}
 <p>${text(hero.intro)}</p>
 <p>${text(hero.location)}</p>
+<h2>${text(site.workHistory.title)}</h2>
+${list(site.workHistory.items.map((item) => `<strong>${text(item.name)}</strong>, ${text(item.dates)}: ${text(item.text)}`))}
 </section>`
 
   const cards = projects.map(

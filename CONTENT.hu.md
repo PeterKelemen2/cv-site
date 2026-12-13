@@ -38,7 +38,13 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   > webalkalmazásokat fejlesztek és telepítek Google Cloudra, időnként pedig AI-funkciókat is
   > készítek, például chatbotokat és MCP-szervereket. Szabadidőmben saját eszközöket építek a
   > médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.
-- **Location line:** Debrecen (CET), távmunka
+- **Location line:** Debrecen, Magyarország (CET)
+- **Work history:** label: Munka és tanulmányok
+  | Name | Dates | Line |
+  | --- | --- | --- |
+  | Dataexpert Services Kft. | 2025. november óta | Full-stack, DevOps és AI-funkciók |
+  | Jakabnet Szoftverház Kft. | 2025. májustól októberig | Full-stack webalkalmazások C#-ban és ASP.NET Core-ral |
+  | Debreceni Egyetem | 2021-től 2025-ig | BSc, programtervező informatikus |
 - **Preview button label:** Előnézet nagyítása: <projekt neve>
 - **Large preview:** Ugrás a projekthez · Bezárás
 - **Board:** each project's tagline under its name (the taglines below)
@@ -56,7 +62,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 1. Reframe
 
 - **Tagline:** Videókonvertáló sorozatokhoz és filmekhez
-- **Stat:** < 50 ms / Sávjavítás újraírás nélkül
+- **Stat:** 1 beállítás / Egy egész évadot kódol
 - **Started:** 2026. október óta
 - **Description:**
   > A Reframe-et azért készítettem, hogy sorozatok teljes évadait konvertáljam a
@@ -83,9 +89,9 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 - **Started:** 2026. május óta
 - **Description:**
   > Webes alkalmazás az otthoni hálózatomra: a yt-dlp-vel tölt le videókat és lejátszási
-  > listákat. Elég beilleszteni egy linket és kiválasztani a minőséget, és a fájl a böngészőbe
-  > vagy egyenesen a médiatárba kerül. Python-ról Go-ra írtam át, hogy gyakoroljam a Go-t és
-  > kevesebb erőforrást használjon: üresjáratban kb. 20 MB RAM-ot foglal.
+  > listákat. Elég beilleszteni egy linket és minőséget választani, és a fájl a böngészőbe
+  > vagy a médiatárba kerül. Bármilyen linket letölt, ezért úgy védtem, mint egy internetre
+  > kitett szervert. Python-ról Go-ra írtam át, és üresjáratban kb. 20 MB RAM-ot foglal.
 - **Highlights:**
   - A yt-dlp frissítéseinek aláírását ellenőrzi, így módosított build nem fut
   - Újraindításkor nem vész el feladat: a sor egy SQLite-tábla
@@ -100,7 +106,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 3. BlackBox Mod Manager
 
 - **Tagline:** Modkezelő hat Need for Speed játékhoz
-- **Stat:** 46 → 15 s / Textúramentés, saját fork
+- **Stat:** 3 → 1 / Modtípus, egy deploy
 - **Started:** 2026. augusztus óta
 - **Description:**
   > Modkezelő az EA Black Box hat Need for Speed játékához, az Undergroundtól az Undercoverig.
@@ -114,7 +120,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   - Mezőnként ellenőrzi az ütközést, így két mod osztozhat egy fájlon
   - Modszkript nem írhat a játékon kívülre; a kockázatos parancs tiltott
 - **Technologies:**
-  - **.NET:** A mag egy .NET 10 könyvtár: játékfelismerés, az eredeti állapot rögzítése, az átmeneti másolat és a három telepítőmotor. A Binary modok a Nikki és az Endscript könyvtáron futnak, amelyeket forkoltam és átvittem a jelenlegi .NET-re. Egy második út a felhasználó saját Binary 2.8.3-át futtatja helyette.
+  - **.NET:** A mag egy .NET 10 könyvtár: az eredeti állapot rögzítése, az átmeneti másolat és három telepítőmotor. A Binary modok a Nikki és az Endscript saját forkján futnak: átvittem őket a jelenlegi .NET-re, és párhuzamos tömörítéssel egy textúramentés 46 helyett 15 s. Egy második út a felhasználó saját Binary 2.8.3-át futtatja.
   - **WPF:** A felület WPF, MVVM Toolkittel: a modlista, a betöltési sorrend, az egyes modok beállításai és a profilok. A kiadásokat a Velopack készíti: egy magát frissítő Setup.exe és egy hordozható zip.
 
 ### 4. DotNetObd
@@ -165,7 +171,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 
 - **Title:** Kapcsolat
 - **Text:**
-  > E-mailben vagyok a legkönnyebben elérhető. A szakmai múltam az önéletrajzomban és a
+  > E-mailben vagyok a legkönnyebben elérhető. A teljes szakmai múltam az önéletrajzomban és a
   > LinkedInen olvasható, a nyilvános kódom pedig a GitHubon.
 - **Buttons:** peter.kelemen456@gmail.com · Önéletrajz (PDF) · github.com/PeterKelemen2 · LinkedIn
 - **Footer:** Vue-val, Vite-tal és Tailwind CSS-sel készült.

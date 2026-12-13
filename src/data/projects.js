@@ -14,8 +14,8 @@ export const projects = [
       'Videókonvertáló sorozatokhoz és filmekhez',
     ),
     stat: {
-      value: '< 50 ms',
-      label: L('Track edit, no file rewrite', 'Sávjavítás újraírás nélkül'),
+      value: L('1 setup', '1 beállítás'),
+      label: L('Encodes a whole season', 'Egy egész évadot kódol'),
     },
     description: L(
       "I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's presets and adds what HandBrake lacks: set up one episode and apply it to the season, check the crop before you encode, and edit track names and languages. It runs as a desktop app on Linux and Windows, or in Docker.",
@@ -86,8 +86,8 @@ export const projects = [
       label: L('Image, Python to Go', 'Image, Python-ról Go-ra'),
     },
     description: L(
-      'A web app for my home network that downloads videos and playlists with yt-dlp. Paste a link, pick a quality, and the file comes to your browser or goes straight into the media library. I rewrote it from Python to Go to practise Go and cut its resource use: it now idles at about 20 MB of RAM.',
-      'Webes alkalmazás az otthoni hálózatomra: a yt-dlp-vel tölt le videókat és lejátszási listákat. Elég beilleszteni egy linket és kiválasztani a minőséget, és a fájl a böngészőbe vagy egyenesen a médiatárba kerül. Python-ról Go-ra írtam át, hogy gyakoroljam a Go-t és kevesebb erőforrást használjon: üresjáratban kb. 20 MB RAM-ot foglal.',
+      'A web app for my home network that downloads videos and playlists with yt-dlp. Paste a link and pick a quality: the file goes to your browser or the media library. It fetches any link, so it is locked down like an internet-facing server. I rewrote it from Python to Go, and it idles at about 20 MB of RAM.',
+      'Webes alkalmazás az otthoni hálózatomra: a yt-dlp-vel tölt le videókat és lejátszási listákat. Elég beilleszteni egy linket és minőséget választani, és a fájl a böngészőbe vagy a médiatárba kerül. Bármilyen linket letölt, ezért úgy védtem, mint egy internetre kitett szervert. Python-ról Go-ra írtam át, és üresjáratban kb. 20 MB RAM-ot foglal.',
     ),
     features: [
       L(
@@ -143,8 +143,8 @@ export const projects = [
     slug: 'bmm',
     tagline: L('Mod manager for six Need for Speed games', 'Modkezelő hat Need for Speed játékhoz'),
     stat: {
-      value: '46 → 15 s',
-      label: L('Texture saves, my fork', 'Textúramentés, saját fork'),
+      value: '3 → 1',
+      label: L('Mod formats, one deploy', 'Modtípus, egy deploy'),
     },
     description: L(
       'A mod manager for the six Need for Speed games that EA Black Box made, from Underground to Undercover. Their mods come in three formats, and no manager handled all of them. Profiles keep the mods and their order, and Revert puts the game back to vanilla. It runs on Windows and under Wine.',
@@ -179,8 +179,8 @@ export const projects = [
       {
         name: '.NET',
         techDescription: L(
-          "The core is a .NET 10 library: game detection, the vanilla record, the staging copy and the three install engines. Binary mods run through Nikki and Endscript, which I forked and moved to current .NET. A second route runs the user's own Binary 2.8.3 instead.",
-          'A mag egy .NET 10 könyvtár: játékfelismerés, az eredeti állapot rögzítése, az átmeneti másolat és a három telepítőmotor. A Binary modok a Nikki és az Endscript könyvtáron futnak, amelyeket forkoltam és átvittem a jelenlegi .NET-re. Egy második út a felhasználó saját Binary 2.8.3-át futtatja helyette.',
+          "The core is a .NET 10 library: the vanilla record, the staging copy and three install engines. Binary mods use my forks of Nikki and Endscript, moved to current .NET, with parallel compression: a texture save takes 15 s, not 46. A second route runs the user's own Binary 2.8.3.",
+          'A mag egy .NET 10 könyvtár: az eredeti állapot rögzítése, az átmeneti másolat és három telepítőmotor. A Binary modok a Nikki és az Endscript saját forkján futnak: átvittem őket a jelenlegi .NET-re, és párhuzamos tömörítéssel egy textúramentés 46 helyett 15 s. Egy második út a felhasználó saját Binary 2.8.3-át futtatja.',
         ),
       },
       {
@@ -198,7 +198,7 @@ export const projects = [
     tagline: L('Live OBD-II dashboard for my car', 'Élő OBD-II műszerfal az autómhoz'),
     stat: {
       value: '2 s → 200 ms',
-      label: L('Fuel reads when RPM jumps', 'Fogyasztásmérés gyorsításkor'),
+      label: L('Fuel reads as you accelerate', 'Fogyasztásmérés gyorsításkor'),
     },
     description: L(
       'A browser dashboard for live data from my car, read through an ELM327 adapter over Bluetooth or serial. The adapter answers one request at a time, so a schedule decides what to ask for and how often: RPM several times a second, coolant every few seconds. It also works out fuel use while I drive.',

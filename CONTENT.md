@@ -86,7 +86,16 @@ Writing rules for this site:
   > and now and then AI features such as chatbots and MCP servers. In my own time I build the
   > tools I want for my media server, my home network, my car and the racing games I grew up
   > with.
-- **Location line:** Remote, from Debrecen, Hungary (CET)
+- **Location line:** Debrecen, Hungary (CET)
+- **Work history:** a plate under the intro, with the stencil label "Work and education" above
+  it (like the "Smaller projects" rail across from it). One row per entry: the employer or
+  school in bold, the dates at the right, and one line under them. The full history, with the
+  job titles, is in the CV.
+  | Name | Dates | Line |
+  | --- | --- | --- |
+  | Dataexpert Services Kft. | Since Nov 2025 | Full-stack, DevOps and AI features |
+  | Jakabnet Szoftverház Kft. | May to Oct 2025 | Full-stack web apps in C# and ASP.NET Core |
+  | University of Debrecen | 2021 to 2025 | BSc in Computer Science |
 - **The board:** the four projects hang beside the text as still previews of their UI, each
   with its number and name and, on a plate under them, its tagline (01 Reframe, 02
   VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd; the taglines are the cards' own). A preview
@@ -140,8 +149,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
-- **Stat:** < 50 ms / Track edit, no file rewrite (an in-place edit of the MKV header takes
-  1 to 45 ms, Reframe decision 0080)
+- **Stat:** 1 setup / Encodes a whole season
 - **Started:** Since Oct 2026
 - **Description:**
   > I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's
@@ -185,9 +193,9 @@ label ("Enlarge preview: <project name>").
 - **Started:** Since May 2026
 - **Description:**
   > A web app for my home network that downloads videos and playlists with yt-dlp. Paste a
-  > link, pick a quality, and the file comes to your browser or goes straight into the media
-  > library. I rewrote it from Python to Go to practise Go and cut its resource use: it now
-  > idles at about 20 MB of RAM.
+  > link and pick a quality: the file goes to your browser or the media library. It fetches
+  > any link, so it is locked down like an internet-facing server. I rewrote it from Python to
+  > Go, and it idles at about 20 MB of RAM.
 - **Highlights:**
   - yt-dlp updates are signature-checked, so a tampered build never runs
   - A restart loses no jobs: the queue is a SQLite table
@@ -221,7 +229,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** bmm
 - **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Stat:** 46 → 15 s / Texture saves, my fork
+- **Stat:** 3 → 1 / Mod formats, one deploy (loose files, ASI plugins and Binary scripts)
 - **Started:** Since Aug 2026
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
@@ -245,9 +253,10 @@ label ("Enlarge preview: <project name>").
   fills; when it ends, the amber "not deployed yet" note goes away. The loop takes 16
   seconds.
 - **Technologies:**
-  - **.NET:** The core is a .NET 10 library: game detection, the vanilla record, the staging
-    copy and the three install engines. Binary mods run through Nikki and Endscript, which I
-    forked and moved to current .NET. A second route runs the user's own Binary 2.8.3 instead.
+  - **.NET:** The core is a .NET 10 library: the vanilla record, the staging copy and three
+    install engines. Binary mods use my forks of Nikki and Endscript, moved to current .NET,
+    with parallel compression: a texture save takes 15 s, not 46. A second route runs the
+    user's own Binary 2.8.3.
   - **WPF:** The UI is WPF with the MVVM Toolkit: the mod list, the load order, the options of
     each mod and the profiles. Velopack builds the releases: a Setup.exe that updates itself,
     and a portable zip.
@@ -257,7 +266,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Stat:** 2 s → 200 ms / Fuel reads when RPM jumps (the README's schedule: fuel data every
+- **Stat:** 2 s → 200 ms / Fuel reads as you accelerate (the README's schedule: fuel data every
   2 s, moved to the 200 ms group for 3 s when RPM rises sharply)
 - **Started:** Since Mar 2026
 - **Description:**
@@ -326,7 +335,7 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Title:** Get in touch
 - **Text:**
-  > Email is the best way to reach me. My work history is in my CV and on LinkedIn, and all
+  > Email is the best way to reach me. My full work history is in my CV and on LinkedIn, and all
   > my public code is on GitHub.
 - **Buttons** (the email tag on its own row, the other three under it):
   - peter.kelemen456@gmail.com → `mailto:peter.kelemen456@gmail.com`

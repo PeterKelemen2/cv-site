@@ -2,7 +2,7 @@
 import { reactive } from 'vue'
 import ProjectMock from '@/components/ProjectMock.vue'
 import { ArrowDown, FileText, GithubMark, LinkedinMark, Mail, MapPin } from '@/icons'
-import { hero, email, cvUrl, githubUrl, linkedinUrl } from '@/data/site'
+import { hero, workHistory, email, cvUrl, githubUrl, linkedinUrl } from '@/data/site'
 import { projects, otherProjects } from '@/data/projects'
 
 // The moment of each replica's loop that its thumbnail shows, in seconds.
@@ -84,6 +84,26 @@ const nameLines = hero.name.split(' ')
           <MapPin class="size-4" />
           <span>{{ hero.location }}</span>
         </p>
+      </div>
+
+      <!-- the work history, labelled like the "Smaller projects" rail across from it -->
+      <div class="mt-10">
+        <h2 class="stencil block text-[0.8rem]">{{ workHistory.title }}</h2>
+        <ul class="plate mt-2.5">
+          <li
+            v-for="item in workHistory.items"
+            :key="item.name"
+            class="border-b border-plate-rule px-6 py-3.5 last:border-b-0 md:px-7"
+          >
+            <p class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="font-bold">{{ item.name }}</span>
+              <span class="text-[0.9rem] font-semibold text-ink-soft tabular-nums">{{
+                item.dates
+              }}</span>
+            </p>
+            <p class="mt-0.5 text-[0.95rem]">{{ item.text }}</p>
+          </li>
+        </ul>
       </div>
     </div>
 

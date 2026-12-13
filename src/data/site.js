@@ -41,13 +41,38 @@ export const hero = {
     'At work I do full-stack and DevOps: web apps in Python and Vue, deployed to Google Cloud, and now and then AI features such as chatbots and MCP servers. In my own time I build the tools I want for my media server, my home network, my car and the racing games I grew up with.',
     'A munkahelyemen full-stack és DevOps feladatokon dolgozom: Python és Vue alapú webalkalmazásokat fejlesztek és telepítek Google Cloudra, időnként pedig AI-funkciókat is készítek, például chatbotokat és MCP-szervereket. Szabadidőmben saját eszközöket építek a médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.',
   ),
-  location: L('Remote, from Debrecen, Hungary (CET)', 'Debrecen (CET), távmunka'),
+  location: L('Debrecen, Hungary (CET)', 'Debrecen, Magyarország (CET)'),
   emailButton: L('Email me', 'E-mail küldése'),
   cvButton: L('CV (PDF)', 'Önéletrajz (PDF)'),
   githubButton: 'GitHub',
   linkedinButton: 'LinkedIn',
   projectsButton: L('See projects', 'A projektekhez'),
   railTitle: L('Smaller projects', 'Kisebb projektek'),
+}
+
+// The work history plate under the hero intro. The full history, with job titles, is in the CV.
+export const workHistory = {
+  title: L('Work and education', 'Munka és tanulmányok'),
+  items: [
+    {
+      name: 'Dataexpert Services Kft.',
+      dates: L('Since Nov 2025', '2025. november óta'),
+      text: L('Full-stack, DevOps and AI features', 'Full-stack, DevOps és AI-funkciók'),
+    },
+    {
+      name: 'Jakabnet Szoftverház Kft.',
+      dates: L('May to Oct 2025', '2025. májustól októberig'),
+      text: L(
+        'Full-stack web apps in C# and ASP.NET Core',
+        'Full-stack webalkalmazások C#-ban és ASP.NET Core-ral',
+      ),
+    },
+    {
+      name: L('University of Debrecen', 'Debreceni Egyetem'),
+      dates: L('2021 to 2025', '2021-től 2025-ig'),
+      text: L('BSc in Computer Science', 'BSc, programtervező informatikus'),
+    },
+  ],
 }
 
 // The play/pause button in a mockup's title bar (cards and the large preview).
@@ -124,8 +149,8 @@ export const skillsSection = {
 export const contactSection = {
   title: L('Get in touch', 'Kapcsolat'),
   text: L(
-    'Email is the best way to reach me. My work history is in my CV and on LinkedIn, and all my public code is on GitHub.',
-    'E-mailben vagyok a legkönnyebben elérhető. A szakmai múltam az önéletrajzomban és a LinkedInen olvasható, a nyilvános kódom pedig a GitHubon.',
+    'Email is the best way to reach me. My full work history is in my CV and on LinkedIn, and all my public code is on GitHub.',
+    'E-mailben vagyok a legkönnyebben elérhető. A teljes szakmai múltam az önéletrajzomban és a LinkedInen olvasható, a nyilvános kódom pedig a GitHubon.',
   ),
   cvLabel: L('CV (PDF)', 'Önéletrajz (PDF)'),
   githubLabel: 'github.com/PeterKelemen2',
