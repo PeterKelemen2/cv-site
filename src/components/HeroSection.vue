@@ -4,19 +4,14 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import GradientBorderButton from '@/components/GradientBorderButton.vue'
 import MiniGauge from '@/components/MiniGauge.vue'
 import { Mail, MapPin } from 'lucide-vue-next'
+import { hero, email, githubUrl } from '@/data/site'
 
-const { text } = useTypewriter([
-  'full-stack applications',
-  'real-time dashboards',
-  'secure backend systems',
-  'clean Vue interfaces',
-  'low-level device drivers',
-])
+const { text } = useTypewriter(hero.typedPhrases)
 
 const { revealEl, revealed } = useScrollReveal({ threshold: 0 })
 
 function openEmail() {
-  window.location.href = 'mailto:peter.kelemen456@gmail.com'
+  window.location.href = `mailto:${email}`
 }
 
 function scrollTo(id) {
@@ -45,37 +40,32 @@ function scrollTo(id) {
       </div> -->
 
       <h1 class="text-4xl md:text-5xl font-bold leading-tight">
-        Hi, I'm
-        <span class="bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent"
-          >Péter Kelemen</span
-        >
+        {{ hero.greeting }}
+        <span class="bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">{{
+          hero.name
+        }}</span>
       </h1>
 
       <p class="text-xl text-gray-300 font-mono h-7">
-        I build
+        {{ hero.typedPrefix }}
         <span class="text-gray-100">{{ text }}</span
         ><span class="caret">▍</span>
       </p>
 
-      <p class="text-gray-400 max-w-xl">
-        A software developer who enjoys building full-stack applications end to end — from low-level
-        device communication and background services to clean, real-time web interfaces. I work
-        across .NET, Python, and Vue, and care about secure, maintainable systems that ship in
-        production.
-      </p>
+      <p class="text-gray-400 max-w-xl">{{ hero.intro }}</p>
 
       <div class="flex items-center gap-2 text-sm text-gray-500">
         <MapPin class="size-4" />
-        <span>Available remotely</span>
+        <span>{{ hero.location }}</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <GradientBorderButton @click="openEmail">
           <Mail class="size-5" />
-          <span>Get in touch</span>
+          <span>{{ hero.emailButton }}</span>
         </GradientBorderButton>
         <a
-          href="https://github.com/PeterKelemen2"
+          :href="githubUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2.5 text-sm text-gray-200 transition-colors hover:border-gray-500 hover:bg-gray-800"
@@ -86,13 +76,13 @@ function scrollTo(id) {
             class="size-5"
             style="filter: invert(1) brightness(2)"
           />
-          <span>GitHub</span>
+          <span>{{ hero.githubButton }}</span>
         </a>
         <button
           class="text-sm text-gray-400 underline-offset-4 hover:text-gray-200 hover:underline"
           @click="scrollTo('projects')"
         >
-          View projects ↓
+          {{ hero.projectsButton }}
         </button>
       </div>
     </div>
@@ -102,10 +92,10 @@ function scrollTo(id) {
         class="rounded-xl border border-gray-700/60 bg-gray-950/50 p-5 backdrop-blur-sm flex flex-col gap-3"
       >
         <div class="flex items-center justify-between">
-          <span class="mono-kicker text-[0.625rem] text-gray-500">// telemetry</span>
-          <span class="font-mono text-[0.625rem] text-emerald-500">● live</span>
+          <span class="mono-kicker text-[0.625rem] text-gray-500">{{ hero.sideCard.kicker }}</span>
+          <span class="font-mono text-[0.625rem] text-emerald-500">{{ hero.sideCard.badge }}</span>
         </div>
-        <MiniGauge label="RPM" :max="8000" />
+        <MiniGauge :label="hero.sideCard.gaugeLabel" :max="hero.sideCard.gaugeMax" />
       </div>
     </div>
   </section>

@@ -1,20 +1,16 @@
 <script setup>
 import { CodeXml, MailSearch } from 'lucide-vue-next'
 import GradientBorderButton from './GradientBorderButton.vue'
+import { nav, email } from '@/data/site'
 
-const navLinks = [
-  { label: 'Home', id: 'home' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Contact', id: 'contact' },
-]
+const navLinks = nav.links
 
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function openEmail() {
-  window.location.href = 'mailto:peter.kelemen456@gmail.com'
+  window.location.href = `mailto:${email}`
 }
 </script>
 
@@ -54,7 +50,7 @@ function openEmail() {
         <div class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center">
           <GradientBorderButton @click="openEmail">
             <MailSearch class="size-5 md:hidden" />
-            <span class="hidden md:inline">Let's connect</span>
+            <span class="hidden md:inline">{{ nav.button }}</span>
           </GradientBorderButton>
         </div>
       </div>

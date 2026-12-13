@@ -2,44 +2,16 @@
 import GradientBorderCard from '@/components/GradientBorderCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import { skillsSection } from '@/data/site'
 
 const { revealEl, revealed } = useScrollReveal()
 
-const groups = [
-  {
-    title: 'Languages',
-    colors: ['#3b82f6', '#a855f7'],
-    items: ['C# / .NET', 'Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
-  },
-  {
-    title: 'Backend',
-    colors: ['#512bd4', '#1ba1e2'],
-    items: [
-      'ASP.NET',
-      'FastAPI',
-      'PaperMC / Bukkit',
-      'SQLAlchemy',
-      'REST',
-      'Server-Sent Events',
-      'JWT / OAuth 2.0',
-    ],
-  },
-  {
-    title: 'Frontend',
-    colors: ['#41b883', '#35495e'],
-    items: ['Vue 3', 'Vite', 'Tailwind CSS', 'Pinia', 'SVG / Canvas'],
-  },
-  {
-    title: 'Infrastructure',
-    colors: ['#1d63ed', '#2496ed'],
-    items: ['Docker', 'nginx', 'supervisord', 'Gradle', 'SQLite', 'SFTP / SSH'],
-  },
-]
+const groups = skillsSection.groups
 </script>
 
 <template>
   <section id="skills" ref="revealEl" class="reveal" :class="{ 'reveal-in': revealed }">
-    <SectionHeading kicker="stack" title="Skills & Tooling" />
+    <SectionHeading :kicker="skillsSection.kicker" :title="skillsSection.title" />
     <div class="grid gap-4 sm:grid-cols-2">
       <GradientBorderCard
         v-for="group in groups"

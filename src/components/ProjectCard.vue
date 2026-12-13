@@ -12,6 +12,9 @@ import dotnetIcon from '@/assets/tech/dotnet.svg'
 import javaIcon from '@/assets/tech/java.svg'
 import minecraftIcon from '@/assets/tech/minecraft.svg'
 import papermcIcon from '@/assets/tech/papermc.svg'
+import goIcon from '@/assets/tech/go.svg'
+import tauriIcon from '@/assets/tech/tauri.svg'
+import { projectCardLabels as labels } from '@/data/site'
 
 const props = defineProps({
   project: { type: Object, required: true },
@@ -23,16 +26,19 @@ const techIcons = {
   Docker: dockerIcon,
   '.NET': dotnetIcon,
   'ASP.NET': dotnetIcon,
+  WPF: dotnetIcon,
   Java: javaIcon,
   Minecraft: minecraftIcon,
   PaperMC: papermcIcon,
+  Go: goIcon,
+  Tauri: tauriIcon,
 }
 
 const smallSize = 'h-40 max-h-40 md:h-40 md:max-h-40'
 
 const { revealEl, revealed } = useScrollReveal()
 
-const slug = computed(() => `~/projects/${props.project.name.toLowerCase()}`)
+const slug = computed(() => `~/projects/${props.project.slug ?? props.project.name.toLowerCase()}`)
 
 const selectedTech = ref(null)
 const slideDirection = ref('right')
@@ -93,7 +99,7 @@ function getSelectedTech() {
               class="w-4 h-4 mr-2"
               style="filter: invert(1) brightness(2)"
             />
-            <span>GitHub</span>
+            <span>{{ labels.github }}</span>
             <span class="ml-1 transition-transform group-hover:translate-x-0.5">→</span></a
           >
         </div>
@@ -110,7 +116,7 @@ function getSelectedTech() {
           <div class="flex flex-col gap-4 md:flex-1">
             <p class="text-gray-300">{{ project.description }}</p>
             <div class="flex flex-col gap-2">
-              <span class="mono-kicker text-[0.625rem] text-gray-500">// highlights</span>
+              <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.highlights }}</span>
               <ul class="flex flex-col gap-1.5 text-sm text-gray-300">
                 <li
                   v-for="feature in project.features"
@@ -134,7 +140,7 @@ function getSelectedTech() {
             v-if="project.widget"
             class="md:w-56 shrink-0 rounded-lg border border-gray-700/60 bg-gray-950/40 p-4 flex flex-col gap-2"
           >
-            <span class="mono-kicker text-[0.625rem] text-gray-500">// live preview</span>
+            <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.preview }}</span>
             <div class="flex-1 flex items-center justify-center">
               <MiniGauge v-if="project.widget === 'gauge'" label="RPM" :max="8000" />
               <DownloadProgress v-else-if="project.widget === 'progress'" />
@@ -182,9 +188,9 @@ function getSelectedTech() {
                       >
                         {{ getSelectedTech().name }}
                       </h4>
-                      <span class="font-mono text-[0.625rem] text-gray-600"
-                        >// role in project</span
-                      >
+                      <span class="font-mono text-[0.625rem] text-gray-600">{{
+                        labels.techRole
+                      }}</span>
                     </div>
                     <p class="text-sm text-gray-300 leading-relaxed">
                       {{ getSelectedTech().techDescription }}
