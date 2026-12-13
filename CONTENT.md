@@ -72,10 +72,12 @@ Writing rules for this site:
 - **Title:** Projects
 
 Each project card shows, in order: the path label (`~/projects/<slug>`), the name, the
-tagline, a GitHub link, the architecture line (shown after a `$` prompt), the description,
-the highlights (under "// highlights"), an optional animated preview (under "// preview"),
-four stats, and a row of technology tiles. A click on a tile shows its text (labelled
-"// role in project").
+tagline and a GitHub link. Under them are two columns: an animated mockup of the project's
+UI (two thirds of the width) and, next to it, the highlights (under "// highlights") and the
+technologies (under "// built with"). The mockup is on the left on the 1st and 3rd card and
+on the right on the 2nd and 4th. A click on a technology shows its text (labelled
+"// role in project") under the columns. Under both columns: the description, the
+architecture line (shown after a `$` prompt) and four stats.
 
 ### 1. Reframe
 
@@ -95,7 +97,8 @@ four stats, and a row of technology tiles. A click on a tile shows its text (lab
   - Crop preview with an edge magnifier and a check across many frames
   - x264, x265, SVT-AV1, NVENC, QSV, AMF and VAAPI, with the FFmpeg command always visible
   - A queue that survives restarts and is shared with the `reframe` command line
-- **Preview:** none
+- **Preview:** placeholder mockup with no text: a season list that lights up row by row, a
+  video frame with an animated crop box and magnifier, a track list, and encode progress bars
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -134,7 +137,8 @@ four stats, and a row of technology tiles. A click on a tile shows its text (lab
   - Live job progress over Server-Sent Events
   - Installs and updates yt-dlp itself, and checks each release against its signed checksums
   - Accounts for a small group: the admin adds users, everyone sees their sessions, admins get an audit log
-- **Preview:** download progress (an animated job: queued → downloading → done)
+- **Preview:** placeholder mockup: a link being typed, a quality chip being picked, the
+  download progress job (queued → downloading → done), and a list of finished downloads
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -171,7 +175,8 @@ four stats, and a row of technology tiles. A click on a tile shows its text (lab
   - Staged deploy with verification, and one click back to the vanilla game
   - Edits the game files in-process with my forks of the Nikki and Endscript libraries
   - Windows installer that updates itself, and it runs under Wine on Linux
-- **Preview:** none
+- **Preview:** placeholder mockup with no text: a mod list where two mods swap places, and
+  a deploy pipeline whose steps light up in turn
 - **Stats:**
   | Label | Value |
   | --- | --- |
@@ -203,7 +208,8 @@ four stats, and a row of technology tiles. A click on a tile shows its text (lab
   - A Roslyn analyzer that checks the poll schedule at compile time
   - REST and Server-Sent Events API with a background polling service
   - Simulation mode, so I can work on it without the car
-- **Preview:** RPM gauge (max 8000)
+- **Preview:** placeholder mockup: the RPM gauge (max 8000), three value tiles, a scrolling
+  line chart, and blinking poll groups
 - **Stats:**
   | Label | Value |
   | --- | --- |

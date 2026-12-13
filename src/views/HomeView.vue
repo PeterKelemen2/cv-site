@@ -19,8 +19,13 @@ import { projectsSection } from '@/data/site'
 
       <section id="projects">
         <SectionHeading :kicker="projectsSection.kicker" :title="projectsSection.title" />
-        <div class="flex flex-col gap-12">
-          <ProjectCard v-for="project in projects" :key="project.name" :project="project" />
+        <div class="flex flex-col gap-16">
+          <ProjectCard
+            v-for="(project, index) in projects"
+            :key="project.name"
+            :project="project"
+            :reverse="index % 2 === 1"
+          />
         </div>
 
         <div class="mt-16 flex flex-col gap-4">

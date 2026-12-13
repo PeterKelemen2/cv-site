@@ -1,7 +1,7 @@
 // Project data for the home view. CONTENT.md is the source of truth for every
 // string here: change it first, then mirror the change in this file.
 // cardColors and tech colors are styling (conic-gradient border stops) and are not in CONTENT.md.
-// widget: 'progress' | 'gauge' | undefined (the animated preview box on the card).
+// The card's motion mockup (ProjectMock.vue) is picked by slug.
 
 export const projects = [
   {
@@ -69,7 +69,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/VortexDL',
     cardColors: ['#3b82f6', '#a855f7', '#ec4899', '#f97316'],
-    widget: 'progress',
     architecture: 'Vue (embedded) → Go server → job workers → yt-dlp + ffmpeg, SQLite',
     stats: [
       { label: 'image', value: '48 MB' },
@@ -150,7 +149,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/DotNetObd',
     cardColors: ['#512bd4', '#7b2fbe', '#1ba1e2'],
-    widget: 'gauge',
     architecture: 'Vue ↔ ASP.NET API ↔ core library ↔ ELM327 ↔ ECU',
     stats: [
       { label: 'core', value: '0 deps' },

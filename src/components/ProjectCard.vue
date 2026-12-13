@@ -2,8 +2,7 @@
 import { ref, computed } from 'vue'
 import GradientBorderCard from '@/components/GradientBorderCard.vue'
 import StatBadge from '@/components/StatBadge.vue'
-import MiniGauge from '@/components/MiniGauge.vue'
-import DownloadProgress from '@/components/DownloadProgress.vue'
+import ProjectMock from '@/components/ProjectMock.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import pythonIcon from '@/assets/tech/python.svg'
 import vueIcon from '@/assets/tech/vue.svg'
@@ -18,6 +17,8 @@ import { projectCardLabels as labels } from '@/data/site'
 
 const props = defineProps({
   project: { type: Object, required: true },
+  // Puts the visual on the right and the key points on the left.
+  reverse: { type: Boolean, default: false },
 })
 
 const techIcons = {
@@ -33,8 +34,6 @@ const techIcons = {
   Go: goIcon,
   Tauri: tauriIcon,
 }
-
-const smallSize = 'h-40 max-h-40 md:h-40 md:max-h-40'
 
 const { revealEl, revealed } = useScrollReveal()
 
@@ -54,18 +53,32 @@ function selectTech(techName) {
   selectedTech.value = techName
 }
 
+function gradient(colors, direction = 'to right') {
+  return `linear-gradient(${direction}, ${colors[0]}, ${colors[colors.length - 1]})`
+}
+
+function gradientText(colors) {
+  return {
+    background: gradient(colors),
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  }
+}
+
 function getSelectedTech() {
   return props.project.technologies.find((t) => t.name === selectedTech.value) ?? null
 }
 </script>
 
 <template>
-  <div ref="revealEl" class="reveal flex flex-col gap-2" :class="{ 'reveal-in': revealed }">
+  <div ref="revealEl" class="reveal" :class="{ 'reveal-in': revealed }">
     <GradientBorderCard :border-width="2" :colors="project.cardColors" class="w-full">
-      <div class="relative h-full p-6 flex flex-col gap-5 overflow-hidden">
-        <!-- decorative corner glow -->
+      <div class="relative h-full p-6 flex flex-col gap-6 overflow-hidden">
+        <!-- decorative corner glow, on the text side -->
         <div
-          class="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full blur-3xl opacity-20"
+          class="pointer-events-none absolute -top-16 size-48 rounded-full blur-3xl opacity-20"
+          :class="reverse ? '-left-16' : '-right-16'"
           :style="{
             background: `radial-gradient(circle, ${project.cardColors[0]}, transparent 70%)`,
           }"
@@ -75,16 +88,9 @@ function getSelectedTech() {
           <div class="flex flex-col gap-1.5">
             <span class="mono-kicker text-[0.625rem] text-gray-500">{{ slug }}</span>
             <h3 class="text-3xl font-bold leading-tight">
-              <span
-                class="project-title"
-                :style="{
-                  background: `linear-gradient(to right, ${project.cardColors[0]}, ${project.cardColors[project.cardColors.length - 1]})`,
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }"
-                >{{ project.name }}</span
-              >
+              <span class="project-title" :style="gradientText(project.cardColors)">{{
+                project.name
+              }}</span>
             </h3>
             <p class="text-sm text-gray-400">{{ project.tagline }}</p>
           </div>
@@ -104,20 +110,23 @@ function getSelectedTech() {
           >
         </div>
 
-        <!-- architecture as a terminal command line -->
-        <div
-          class="relative flex items-center gap-2 rounded-md border border-gray-800 bg-gray-950/60 px-3 py-2 font-mono text-xs"
-        >
-          <span class="text-emerald-500 select-none">$</span>
-          <span class="text-gray-400">{{ project.architecture }}</span>
-        </div>
+        <!-- visual (2/3) and key points (1/3); the sides swap on alternate cards -->
+        <div class="relative grid gap-6 md:grid-cols-3">
+          <div
+            class="relative aspect-4/3 sm:aspect-16/10 md:col-span-2 md:aspect-auto md:min-h-80"
+            :class="{ 'md:order-2': reverse }"
+          >
+            <ProjectMock
+              class="absolute inset-0"
+              :variant="project.slug"
+              :colors="project.cardColors"
+            />
+          </div>
 
-        <div class="relative flex flex-col gap-5 md:flex-row md:gap-6">
-          <div class="flex flex-col gap-4 md:flex-1">
-            <p class="text-gray-300">{{ project.description }}</p>
+          <div class="flex flex-col gap-5">
             <div class="flex flex-col gap-2">
               <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.highlights }}</span>
-              <ul class="flex flex-col gap-1.5 text-sm text-gray-300">
+              <ul class="flex flex-col gap-2 text-sm text-gray-300">
                 <li
                   v-for="feature in project.features"
                   :key="feature"
@@ -125,48 +134,64 @@ function getSelectedTech() {
                 >
                   <span
                     class="mt-0.5 font-mono text-xs bg-clip-text text-transparent"
-                    :style="{
-                      backgroundImage: `linear-gradient(to right, ${project.cardColors[0]}, ${project.cardColors[project.cardColors.length - 1]})`,
-                    }"
+                    :style="{ backgroundImage: gradient(project.cardColors) }"
                     >▹</span
                   >
                   <span>{{ feature }}</span>
                 </li>
               </ul>
             </div>
-          </div>
 
-          <div
-            v-if="project.widget"
-            class="md:w-56 shrink-0 rounded-lg border border-gray-700/60 bg-gray-950/40 p-4 flex flex-col gap-2"
-          >
-            <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.preview }}</span>
-            <div class="flex-1 flex items-center justify-center">
-              <MiniGauge v-if="project.widget === 'gauge'" label="RPM" :max="8000" />
-              <DownloadProgress v-else-if="project.widget === 'progress'" />
+            <div class="mt-auto flex flex-col gap-2">
+              <span class="mono-kicker text-[0.625rem] text-gray-500">{{ labels.tech }}</span>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  v-for="tech in project.technologies"
+                  :key="tech.name"
+                  type="button"
+                  :aria-pressed="selectedTech === tech.name"
+                  class="tech-chip relative flex items-center gap-2 overflow-hidden rounded-md border px-2.5 py-1.5 text-sm transition-all duration-200"
+                  :class="
+                    selectedTech === tech.name
+                      ? 'border-transparent bg-gray-800 text-gray-100'
+                      : 'border-gray-700 text-gray-300 hover:border-gray-500 hover:text-gray-100'
+                  "
+                  :style="
+                    selectedTech === tech.name
+                      ? {
+                          boxShadow: `inset 0 0 0 1px ${tech.colors[0]}, 0 0 12px ${tech.colors[0]}40`,
+                        }
+                      : {}
+                  "
+                  @click="selectTech(tech.name)"
+                >
+                  <img
+                    v-if="techIcons[tech.name]"
+                    :src="techIcons[tech.name]"
+                    alt=""
+                    aria-hidden="true"
+                    class="size-4 object-contain"
+                  />
+                  <span>{{ tech.name }}</span>
+                  <span
+                    class="absolute inset-x-0 bottom-0 h-0.5 transition-opacity duration-200"
+                    :class="selectedTech === tech.name ? 'opacity-100' : 'opacity-0'"
+                    :style="{ background: gradient(tech.colors) }"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div v-if="project.stats" class="relative grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <StatBadge
-            v-for="stat in project.stats"
-            :key="stat.label"
-            :label="stat.label"
-            :value="stat.value"
-          />
-        </div>
-
         <Transition name="panel">
           <div v-if="getSelectedTech()" class="relative">
-            <div class="border-t border-gray-700 pt-4 overflow-hidden">
+            <div class="rounded-md border border-gray-800 bg-gray-950/40 p-4 overflow-hidden">
               <Transition :name="'slide-' + slideDirection" mode="out-in">
                 <div :key="selectedTech" class="flex gap-3">
                   <span
                     class="mt-1 w-1 shrink-0 self-stretch rounded-full"
-                    :style="{
-                      background: `linear-gradient(to bottom, ${getSelectedTech().colors[0]}, ${getSelectedTech().colors[getSelectedTech().colors.length - 1]})`,
-                    }"
+                    :style="{ background: gradient(getSelectedTech().colors, 'to bottom') }"
                   />
                   <div class="flex flex-col gap-1.5">
                     <div class="flex items-center gap-2">
@@ -179,12 +204,7 @@ function getSelectedTech() {
                       />
                       <h4
                         class="mono-kicker text-sm font-semibold"
-                        :style="{
-                          background: `linear-gradient(to right, ${getSelectedTech().colors[0]}, ${getSelectedTech().colors[getSelectedTech().colors.length - 1]})`,
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text',
-                        }"
+                        :style="gradientText(getSelectedTech().colors)"
                       >
                         {{ getSelectedTech().name }}
                       </h4>
@@ -201,81 +221,30 @@ function getSelectedTech() {
             </div>
           </div>
         </Transition>
-      </div>
-    </GradientBorderCard>
 
-    <div class="flex gap-2">
-      <GradientBorderCard
-        v-for="(tech, index) in project.technologies"
-        :key="tech.name"
-        :border-width="2"
-        :colors="tech.colors"
-        class="flex-1 cursor-pointer select-none transition-all duration-300"
-        :class="[
-          smallSize,
-          selectedTech !== null && selectedTech !== tech.name
-            ? 'opacity-40 hover:opacity-70'
-            : 'opacity-100',
-          selectedTech === tech.name ? '-translate-y-1' : '',
-        ]"
-        @click="selectTech(tech.name)"
-      >
-        <div class="relative h-full overflow-hidden group">
-          <!-- color glow tint -->
+        <!-- the rest of the description, under both columns -->
+        <div class="relative flex flex-col gap-4 border-t border-gray-800 pt-5">
+          <p class="text-gray-300 leading-relaxed">{{ project.description }}</p>
+
+          <!-- architecture as a terminal command line -->
           <div
-            class="absolute inset-0 transition-opacity duration-300"
-            :class="selectedTech === tech.name ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'"
-            :style="{
-              background: `radial-gradient(120% 90% at 30% 120%, ${tech.colors[0]}33, transparent 70%)`,
-            }"
-          />
-          <img
-            v-if="techIcons[tech.name]"
-            :src="techIcons[tech.name]"
-            alt=""
-            aria-hidden="true"
-            class="absolute pointer-events-none select-none w-auto transition-all duration-300"
-            :class="
-              selectedTech === tech.name
-                ? 'opacity-100 scale-105'
-                : 'opacity-30 group-hover:opacity-100 group-hover:scale-105'
-            "
-            style="top: 50%; left: 38%; transform: translate(-50%, -50%); height: 130%"
-          />
-          <!-- index marker -->
-          <span class="absolute top-3 left-4 font-mono text-[0.625rem] text-gray-500 z-10"
-            >0{{ index + 1 }}</span
+            class="flex items-center gap-2 rounded-md border border-gray-800 bg-gray-950/60 px-3 py-2 font-mono text-xs"
           >
-          <!-- active indicator -->
-          <span
-            class="absolute top-3 right-4 z-10 transition-opacity duration-300"
-            :class="selectedTech === tech.name ? 'opacity-100' : 'opacity-0'"
-          >
-            <span class="relative flex size-2">
-              <span
-                class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-                :style="{ backgroundColor: tech.colors[0] }"
-              />
-              <span
-                class="relative inline-flex size-2 rounded-full"
-                :style="{ backgroundColor: tech.colors[0] }"
-              />
-            </span>
-          </span>
-          <!-- label -->
-          <div class="absolute bottom-4 left-4 z-10 flex flex-col gap-1">
-            <span class="text-sm font-semibold tracking-wide text-gray-100">{{ tech.name }}</span>
-            <span
-              class="h-0.5 rounded-full transition-all duration-300"
-              :class="selectedTech === tech.name ? 'w-8' : 'w-4 group-hover:w-8'"
-              :style="{
-                background: `linear-gradient(to right, ${tech.colors[0]}, ${tech.colors[tech.colors.length - 1]})`,
-              }"
+            <span class="text-emerald-500 select-none">$</span>
+            <span class="text-gray-400">{{ project.architecture }}</span>
+          </div>
+
+          <div v-if="project.stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <StatBadge
+              v-for="stat in project.stats"
+              :key="stat.label"
+              :label="stat.label"
+              :value="stat.value"
             />
           </div>
         </div>
-      </GradientBorderCard>
-    </div>
+      </div>
+    </GradientBorderCard>
   </div>
 </template>
 

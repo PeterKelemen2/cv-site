@@ -43,7 +43,7 @@ export const projectsSection = {
 
 export const projectCardLabels = {
   highlights: '// highlights',
-  preview: '// preview',
+  tech: '// built with',
   techRole: '// role in project',
   github: 'GitHub',
 }
