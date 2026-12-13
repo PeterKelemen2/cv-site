@@ -7,12 +7,16 @@
 // number (such as "sources-…" assets) are skipped; pre-releases count.
 //
 // The GitHub API allows 60 requests an hour per visitor without a token, so
-// the answers are kept in localStorage for a few hours.
+// the answers are kept in localStorage: a release for 6 hours, but "no
+// release" only for 10 minutes, so a repo's first release shows up soon after
+// it is published instead of hiding for hours.
 
 import { computed, reactive } from 'vue'
 
-const CACHE_KEY = 'petidev:releases'
+// v2: the first key kept "no release" for 6 hours; a new key drops those answers.
+const CACHE_KEY = 'petidev:releases:v2'
 const MAX_AGE_MS = 6 * 60 * 60 * 1000
+const MISSING_MAX_AGE_MS = 10 * 60 * 1000
 const VERSION_TAG = /^v?\d/
 
 const releases = reactive({})
@@ -39,7 +43,8 @@ function writeCache(repo, release) {
 async function load(repo) {
   const cached = readCache()[repo]
   if (cached) releases[repo] = cached.release
-  if (cached && Date.now() - cached.at < MAX_AGE_MS) return
+  const maxAge = cached?.release ? MAX_AGE_MS : MISSING_MAX_AGE_MS
+  if (cached && Date.now() - cached.at < maxAge) return
 
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {

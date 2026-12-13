@@ -127,8 +127,8 @@ with a short label under it) and a GitHub link.
   release: <tag>". The page reads the tag from the GitHub API when it loads, so it follows new
   releases without a change here. Drafts and tags that do not start with a version number
   are skipped; pre-releases count. A project with no release shows nothing. Today: Reframe
-  v0.10.0, BlackBox Mod Manager v0.1.0-alpha.5, plasma-snow v0.2.0, Gameplay Time Tracker
-  v2.0.0.
+  v0.10.0, VortexDL v0.2.3, BlackBox Mod Manager v0.1.0-alpha.5, plasma-snow v0.2.0, Gameplay
+  Time Tracker v2.0.0.
 Under them is the description, across the full width, on a plate. At the bottom of that plate,
 under a thin rule, a calendar icon and the month of the project's first commit ("Since Oct
 2026"). Under the description are two columns:

@@ -149,8 +149,9 @@ in each HTML entry complete it. A new page means a new `<url>` in the sitemap.
 
 A project card shows its latest GitHub release beside the tagline, and a smaller project
 shows it after its tech. `src/components/releases.js` (`useRelease(githubUrl)`) reads it from
-the GitHub API when the page loads and keeps it in localStorage for 6 hours, so a new release
-needs no change here. Drafts and tags that do not start with a version number are skipped;
+the GitHub API when the page loads and keeps it in localStorage for 6 hours (an answer of
+"no release" for only 10 minutes, so a first release shows up soon), so a new release needs
+no change here. Drafts and tags that do not start with a version number are skipped;
 pre-releases count. A repo with no release, or a failed request, shows nothing. Do not write
 version numbers into `src/data/` or into the descriptions.
 
