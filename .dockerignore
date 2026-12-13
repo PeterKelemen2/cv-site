@@ -1,0 +1,25 @@
+# Build context for the Dockerfile: package.json, package-lock.json, index.html,
+# vite.config.js, public/ and src/. Everything else stays out.
+
+.git
+.github
+.vscode
+.idea
+.continue
+**/.DS_Store
+
+# Docs and Docker files aren't needed to build
+*.md
+Dockerfile
+.dockerignore
+compose.yaml
+
+# Dependencies and build output (the build stage runs npm install and the build)
+node_modules/
+dist/
+*.log
+
+# Vite would bake a .env file's VITE_* values into the public bundle
+.env
+.env.*
+*.local
