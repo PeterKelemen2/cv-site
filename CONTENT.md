@@ -36,14 +36,15 @@ Writing rules for this site:
 - **Description:** Péter Kelemen, software developer. Projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
 - **Open Graph / Twitter title:** same as the title
 - **Open Graph / Twitter description:** same as the description
-- **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
+- **Open Graph image:** `https://petidev.hu/og-image.png`, an absolute URL, since chat apps
+  and social sites do not resolve a relative one (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
 - **Favicon:** `/favicon.svg`, `/favicon-32x32.png`
 
 - **CV:** `/peter-kelemen-cv.pdf`, built from `cv/cv.typ` (Typst) with `npm run cv`; the
   Hungarian page links `/kelemen-peter-oneletrajz.pdf`, built from `cv/cv.hu.typ`. The CVs are
   their own documents and are not mirrored here, but their project facts and numbers must
   match this file. They hold no phone number.
-- **Canonical:** `https://petidev.hu/` (the Hungarian page: `https://petidev.hu/hu/`).
+- **Canonical and `og:url`:** `https://petidev.hu/` (the Hungarian page: `https://petidev.hu/hu/`).
 - **Search:** `/robots.txt` allows everything and points to `/sitemap.xml`, which lists both
   pages with their `hreflang` alternates. Each HTML file also carries the page's whole text as
   a plain outline in `<div id="app">`, generated from `src/data/` at build time, for search
