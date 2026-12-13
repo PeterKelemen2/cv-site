@@ -1,8 +1,12 @@
 # Site content
 
-This file is the ground truth for every piece of text on petidev.hu. It lists the text in the
-order the page shows it, with every link and label. The page can be rebuilt from this file
-and the components in `src/`.
+This file is the ground truth for every piece of English text on petidev.hu. It lists the
+text in the order the page shows it, with every link and label. The page can be rebuilt from
+this file and the components in `src/`.
+
+The site has two languages: English at `/` (default) and Hungarian at `/hu/`. The Hungarian
+text is in `CONTENT.hu.md`, which mirrors this file section by section. Layout, links and
+behaviour are described only here. In `src/data/` every string is `L(en, hu)`.
 
 What this file does **not** hold: colors, layout, animation and other styling. Those stay in
 the code.
@@ -11,7 +15,7 @@ Where each section lives in the code:
 
 | Section | Code |
 | --- | --- |
-| Page meta | `index.html` |
+| Page meta | `index.html` (`hu/index.html` for Hungarian) |
 | Navbar, hero, section headings, skills, contact, footer | `src/data/site.js` |
 | Projects and smaller projects | `src/data/projects.js` |
 
@@ -34,9 +38,12 @@ Writing rules for this site:
 - **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
 - **Favicon:** `/favicon.svg`, `/favicon-32x32.png`
 
-- **CV:** `/peter-kelemen-cv.pdf`, built from `cv/cv.typ` (Typst) with `npm run cv`. The CV
-  is its own document and is not mirrored here, but its project facts and numbers must match
-  this file. It holds no phone number.
+- **CV:** `/peter-kelemen-cv.pdf`, built from `cv/cv.typ` (Typst) with `npm run cv`; the
+  Hungarian page links `/kelemen-peter-oneletrajz.pdf`, built from `cv/cv.hu.typ`. The CVs are
+  their own documents and are not mirrored here, but their project facts and numbers must
+  match this file. They hold no phone number.
+- **Languages:** `<link rel="alternate" hreflang>` to `https://petidev.hu/` (en, x-default)
+  and `https://petidev.hu/hu/` (hu); `og:locale` en_US with hu_HU as the alternate.
 
 ---
 
@@ -45,7 +52,12 @@ Writing rules for this site:
 - **Wordmark:** petidev → scrolls to `#home`
 - **Links:** Home (`#home`), Projects (`#projects`), Skills (`#skills`), Contact (`#contact`)
 - **Button:** Email me → `mailto:peter.kelemen456@gmail.com`
-- On phones the links are hidden; the wordmark and the button stay.
+- **Language switch:** EN | HU, beside the button. The page's own language is filled in. EN →
+  `/`, HU → `/hu/`, keeping the section in the address (for example `#projects`). Screen
+  reader label of the group: "Language"; of each option: "English", "Magyar".
+- On phones the links are hidden; the wordmark, the language switch and the button stay, and
+  the button shows only its envelope icon (its text stays for screen readers). Tablets show the
+  links and the icon-only button; from 1024 px the button shows its text again.
 
 ---
 

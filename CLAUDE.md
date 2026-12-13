@@ -31,7 +31,7 @@ Where the text lives in the code:
 
 | Text | File |
 | --- | --- |
-| Title, description, Open Graph and Twitter tags | `index.html` |
+| Title, description, Open Graph and Twitter tags | `index.html` (English), `hu/index.html` (Hungarian) |
 | Navbar, hero, section headings, card labels, skills, contact, footer | `src/data/site.js` |
 | Project cards and smaller projects | `src/data/projects.js` |
 
@@ -39,6 +39,27 @@ Keep text out of the components. A new string goes into `src/data/` and into `CO
 and the component reads it from there.
 
 Not in `CONTENT.md`: colours, layout and animation. Those belong to the code.
+
+## Two languages
+
+The site is in English at `/` and in Hungarian at `/hu/`. Each is its own HTML entry
+(`index.html`, `hu/index.html`, both in `build.rollupOptions.input` in `vite.config.js`) with
+its own `<html lang>`, title, description and `hreflang` links. Both load the same app;
+`src/i18n.js` reads the language from `<html lang>`, once per page load. The EN | HU switch in
+the navbar loads the other page and keeps the `#section`.
+
+- **Every string in `src/data/` is `L(en, hu)`.** A new string gets both languages at once.
+  Names, technologies, URLs and labels that are the same in both stay plain strings.
+- **`CONTENT.hu.md` is the source of truth for the Hungarian text,** as `CONTENT.md` is for
+  the English. It mirrors `CONTENT.md` section by section and holds only the text; layout,
+  links and behaviour are described once, in `CONTENT.md`. A text change goes into both files,
+  then into `L(en, hu)`.
+- **Hungarian conventions:** the name is "Kelemen Péter". Prefer neutral forms over addressing
+  the reader ("Elég beilleszteni…", "Részletek kattintásra"). Keep the English technical terms
+  Hungarian developers use (build, deploy, sidecar, prompt engineering).
+- **The card framework applies to the Hungarian text too.** Hungarian words run longer, so
+  check the Hungarian page at 1280 px as well: one-row headers, two-line highlights,
+  three-row descriptions. Shorten the Hungarian; do not change the layout.
 
 ## Writing the text
 
@@ -117,11 +138,13 @@ version numbers into `src/data/` or into the descriptions.
 
 ## CV
 
-`cv/cv.typ` is the CV, in Typst (template `@preview/basic-resume`). `npm run cv` compiles it to
-`public/peter-kelemen-cv.pdf`, which the hero and contact buttons link to (`cvUrl` in
-`src/data/site.js`). Commit the PDF with the source: the Docker build does not run Typst. The
-repo is public, so the CV holds no phone number. When a project fact or number changes in
-`CONTENT.md`, change it in the CV too and rebuild the PDF.
+`cv/cv.typ` is the CV, in Typst (template `@preview/basic-resume`), and `cv/cv.hu.typ` is its
+Hungarian copy. `npm run cv` compiles them to `public/peter-kelemen-cv.pdf` and
+`public/kelemen-peter-oneletrajz.pdf`, which the hero and contact buttons link to (`cvUrl` in
+`src/data/site.js` picks the one for the page's language). Commit the PDFs with the sources:
+the Docker build does not run Typst. The repo is public, so the CVs hold no phone number.
+Keep the two CVs in step (same entries, facts and order), and when a project fact or number
+changes in `CONTENT.md`, change it in both and rebuild.
 
 ## Tech tile icons
 
@@ -171,14 +194,14 @@ app shows a car brand, and the site keeps it that way (no car-specific branding)
 There is no icon or router package. `src/icons/index.js` holds the Lucide icons the site
 uses, copied as small components: to use a new icon, copy its shapes from lucide.dev into
 that file. `src/router/router.js` is a small router modelled on VortexDL's; the routes are in
-`src/router/index.js`.
+`src/router/index.js` (`/` and `/hu`, both the home page).
 
 ## Commands
 
 ```sh
 npm run dev           # dev server
 npm run build         # production build
-npm run cv            # CV: cv/cv.typ -> public/peter-kelemen-cv.pdf (needs typst)
+npm run cv            # both CVs: cv/*.typ -> public/*.pdf (needs typst)
 npm run lint          # oxlint
 npm run format        # oxfmt on src/
 npm run format:check  # oxfmt, report only

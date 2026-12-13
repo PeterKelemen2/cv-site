@@ -43,6 +43,8 @@ desktop width and on a phone.
   `src/data/`, never in components.
 - No icon or router package: icons are copied Lucide shapes in `src/icons/index.js`.
 - Section order stays: Hero, Projects, Smaller projects, Skills, Contact, on one page.
+- Two languages: English at `/` (the default) and Hungarian at `/hu/`, the same page with the
+  same sections. The CV comes in both languages too.
 - Each project card keeps the card text framework in `CLAUDE.md` (tagline, one stat, one
   description, exactly five highlights, two to four technologies shown on click) and its
   line-count limits.
