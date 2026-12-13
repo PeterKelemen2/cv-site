@@ -179,11 +179,11 @@ A cool machine-green and black-green pair with paper white, and a single loud sa
 
 Content sits in a centred 1120 px column with 20 px side gutters (40 px from md up). The navbar is a 64 px sticky bar on the board with a 3 px ink bottom rule and its own 1344 px column.
 
-The hero is a two-column board from lg up (0.9fr text, 1.1fr tools, 56 px column gap): the stencilled name, a role plate, the intro plate, then the email tag and the GitHub and LinkedIn plates on the left; on the right a 2 x 2 board of hung tool thumbnails (16:10, numbered 01–04) and a rail of the smaller projects under it. Below lg the text comes first and the tools follow, still two to a row.
+The hero is a two-column board from lg up (0.9fr text, 1.1fr tools, 56 px column gap): the stencilled name, a role plate, then the GitHub, LinkedIn and CV plates on one row and on the row under it the "See projects" button with the email tag hanging from it (the tag's peg sits on the button's right edge), then the intro plate on the left (the actions come before the intro so they show on a laptop screen); on the right a 2 x 2 board of hung tool thumbnails (16:10, numbered 01–04) and a rail of the smaller projects under it. Below lg the text comes first and the tools follow, still two to a row.
 
-Project cards follow at 96 px apart (128 px from md up); sections are 112 px apart (144 px from md up). Each card has a header rule (3 px ink) with number, name and tagline plate on the left, and on the right the stat (a stencil figure over a label plate, mirroring the name and tagline) and the GitHub plate. The description plate follows across the full width, then a three-column grid from md up: the replica spans two columns and the highlights plate takes one, and the sides swap on alternate cards. The tech panel runs under both columns. The smaller projects hang from a 3 px rail in a two-column grid from md up.
+Project cards follow at 96 px apart (128 px from md up); sections are 112 px apart (144 px from md up). Each card has a header rule (3 px ink) with number, name and tagline plate on the left, and on the right the stat (a stencil figure over a label plate, mirroring the name and tagline) and the GitHub plate. The description plate follows across the full width, then a three-column grid from md up: the replica spans two columns and the highlights plate takes one, and the sides swap on alternate cards. The tech panel runs under both columns. The smaller projects hang from a 3 px rail in a two-column grid from md up, right under their heading.
 
-Plates use a 24 px inset (40 px for the contact plate from md up). Breakpoints are Tailwind's sm 640 px, md 768 px and lg 1024 px.
+Plates use a 24 px inset (40 px for the contact plate from md up). The contact plate holds the text, the email tag on its own row, the CV, GitHub and LinkedIn plates on the row under it, and the footer as its last line in faded ink under a plate rule. Breakpoints are Tailwind's sm 640 px, md 768 px and lg 1024 px.
 
 ## Elevation & Depth
 
@@ -206,7 +206,7 @@ Plates, buttons, chips and tags are square-cornered: they are cut card stock, no
 ### Buttons
 - **Email tag (primary):** safety orange, ink text at 750 weight, Lucide mail icon, chamfered hole end with a punched hole and a cord to a peg. It needs at least 32 px left padding and about 1.25rem free to its left for the cord. Hover: deep orange fill, 2 px rise, deeper drop shadow, in 160 ms on the expo-out curve.
 - **Plate button (secondary):** white with a 2 px inset ink outline, ink text at 650 weight, an icon and a label (GitHub). Hover inverts it to ink with white text in 160 ms.
-- **Plain plate link (tertiary):** a white plate with a short label and an arrow, underlined on hover ("See projects").
+- **Soft plate button (tertiary):** a plate button in faded ink with a lighter 2 px outline (faded ink at 65% over white, 3.3:1 on white), a short label and an arrow ("See projects"). Hover fills it with ink and white text in 160 ms, like the other plate buttons; the outline stays and reads 4.7:1 against the ink. In the hero the email tag hangs from it.
 - **Focus:** every focusable element gets a 3 px solid ink outline at 3 px offset.
 
 ### Chips

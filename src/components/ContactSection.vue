@@ -13,7 +13,8 @@ const [emailUser, emailDomain] = email.split('@')
       <p class="max-w-[52ch] text-xl leading-relaxed font-medium md:text-2xl">
         {{ contactSection.text }}
       </p>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <!-- email first, on its own row; the other links follow under it -->
+      <div class="flex flex-col items-start gap-5">
         <a
           :href="`mailto:${email}`"
           class="tag max-w-full py-3.5 pr-3.5 pl-8 text-[0.9375rem] sm:pr-5 sm:text-lg md:pr-6 md:text-xl"
@@ -27,32 +28,34 @@ const [emailUser, emailDomain] = email.split('@')
             ></span
           >
         </a>
-        <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-4 py-3.5 text-lg">
-          <FileText class="size-5" />
-          <span>{{ contactSection.cvLabel }}</span>
-        </a>
-        <a
-          :href="githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="plate-button px-4 py-3.5 text-lg"
-        >
-          <GithubMark class="size-5" />
-          <span>{{ contactSection.githubLabel }}</span>
-        </a>
-        <a
-          :href="linkedinUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="plate-button px-4 py-3.5 text-lg"
-        >
-          <LinkedinMark class="size-5" />
-          <span>{{ contactSection.linkedinLabel }}</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-4 py-3.5 text-lg">
+            <FileText class="size-5" />
+            <span>{{ contactSection.cvLabel }}</span>
+          </a>
+          <a
+            :href="githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="plate-button px-4 py-3.5 text-lg"
+          >
+            <GithubMark class="size-5" />
+            <span>{{ contactSection.githubLabel }}</span>
+          </a>
+          <a
+            :href="linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="plate-button px-4 py-3.5 text-lg"
+          >
+            <LinkedinMark class="size-5" />
+            <span>{{ contactSection.linkedinLabel }}</span>
+          </a>
+        </div>
       </div>
+      <p class="border-t border-plate-rule pt-4 text-[0.9375rem] font-semibold text-ink-soft">
+        {{ contactSection.footer }}
+      </p>
     </div>
-    <p class="plate mt-8 inline-block px-3 py-1.5 text-[0.9375rem] font-semibold text-ink-soft">
-      {{ contactSection.footer }}
-    </p>
   </section>
 </template>

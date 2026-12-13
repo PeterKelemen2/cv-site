@@ -71,18 +71,21 @@ Writing rules for this site:
 - **Heading:** Péter Kelemen
 - **Role line:** Mid-level software developer: desktop apps, backends and web UIs in C#,
   Python, Go and Vue.
+- **Buttons** (under the role line, before the intro, so they show on a laptop screen), in two
+  rows. First row:
+  - GitHub → `https://github.com/PeterKelemen2`
+  - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
+  - CV (PDF) (with a document icon) → `/peter-kelemen-cv.pdf`, in a new tab
+
+  Second row:
+  - See projects (with a down arrow icon) → scrolls to `#projects`
+  - Email me → `mailto:peter.kelemen456@gmail.com`
 - **Intro:**
   > At work I do full-stack, DevOps and AI engineering: web apps in Python and Vue, LLM
   > features with LangChain that automate business processes, and their deployment to Google
   > Cloud. In my own time I build the tools I want for my media server, my home network, my car
   > and the racing games I grew up with.
 - **Location line:** Remote, from Hungary (CET)
-- **Buttons:**
-  - Email me → `mailto:peter.kelemen456@gmail.com`
-  - CV (PDF) (with a document icon) → `/peter-kelemen-cv.pdf`, in a new tab
-  - GitHub → `https://github.com/PeterKelemen2`
-  - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
-  - See projects (with a down arrow icon) → scrolls to `#projects`
 - **The board:** the four projects hang beside the text as still previews of their UI, each
   with its number and name (01 Reframe, 02 VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd).
   A preview plays while it is hovered or focused. The number and name link to the card
@@ -273,8 +276,7 @@ label ("Enlarge preview: <project name>").
 
 Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
-- **Heading:** Smaller projects
-- **Intro:** The code for both is on GitHub.
+- **Heading:** Smaller projects (no intro line: the arrow on each tag says it links to GitHub)
 - **Items:** each one also shows its latest release tag after the tech (the same GitHub
   release as on the project cards, as text only, since the whole item is a link).
   | Name | Text | Tech | Link |
@@ -302,9 +304,9 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 - **Text:**
   > Email is the best way to reach me. My work history is in my CV and on LinkedIn, and all
   > my public code is on GitHub.
-- **Buttons:**
+- **Buttons** (the email tag on its own row, the other three under it):
   - peter.kelemen456@gmail.com → `mailto:peter.kelemen456@gmail.com`
   - CV (PDF) (with a document icon) → `/peter-kelemen-cv.pdf`, in a new tab
   - github.com/PeterKelemen2 → `https://github.com/PeterKelemen2`
   - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
-- **Footer:** Built with Vue, Vite and Tailwind CSS.
+- **Footer:** Built with Vue, Vite and Tailwind CSS. (The last line of the contact plate, under a thin rule.)

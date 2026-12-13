@@ -70,7 +70,8 @@ const panelId = computed(() => `${props.project.slug}-tech`)
     <header
       class="mb-9 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-[3px] border-ink pb-4"
     >
-      <div class="flex items-end gap-4 md:gap-5">
+      <!-- on a phone the name block wraps; the number stays level with the name -->
+      <div class="flex items-start gap-4 sm:items-end md:gap-5">
         <span class="stencil text-[clamp(2.25rem,4vw,2.875rem)] text-ink-soft" aria-hidden="true">{{
           numberLabel
         }}</span>

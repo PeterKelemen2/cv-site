@@ -30,7 +30,48 @@ const nameLines = hero.name.split(' ')
         {{ hero.role }}
       </p>
 
-      <div class="plate mt-4 p-6 md:p-7">
+      <!-- the actions come before the intro, so they show on a laptop screen:
+           the profile links on the first row, the jump to the projects and email on the second -->
+      <div class="mt-6 flex flex-col items-start gap-3">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-3">
+          <a
+            :href="githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="plate-button px-3.5 py-3 text-base"
+          >
+            <GithubMark class="size-5" />
+            <span>{{ hero.githubButton }}</span>
+          </a>
+          <a
+            :href="linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="plate-button px-3.5 py-3 text-base"
+          >
+            <LinkedinMark class="size-5" />
+            <span>{{ hero.linkedinButton }}</span>
+          </a>
+          <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-3.5 py-3 text-base">
+            <FileText class="size-5" />
+            <span>{{ hero.cvButton }}</span>
+          </a>
+        </div>
+        <!-- the email tag hangs from "See projects": its cord reaches 1rem to the left with the
+             peg 0.25rem in, so a 0.75rem gap puts the peg on the button's edge -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-3">
+          <a href="#projects" class="plate-button plate-button-soft px-3.5 py-3 text-base">
+            <span>{{ hero.projectsButton }}</span>
+            <ArrowDown class="size-5" />
+          </a>
+          <a :href="`mailto:${email}`" class="tag py-3 pr-5 pl-9 text-lg">
+            <Mail class="size-5" />
+            <span>{{ hero.emailButton }}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate mt-7 p-6 md:p-7">
         <p class="max-w-[60ch] text-[1.0625rem] leading-relaxed">{{ hero.intro }}</p>
         <p
           class="mt-5 flex items-center gap-2 border-t border-plate-rule pt-4 text-[0.95rem] font-semibold text-ink-soft"
@@ -38,42 +79,6 @@ const nameLines = hero.name.split(' ')
           <MapPin class="size-4" />
           <span>{{ hero.location }}</span>
         </p>
-      </div>
-
-      <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">
-        <a :href="`mailto:${email}`" class="tag py-3 pr-5 pl-9 text-lg">
-          <Mail class="size-5" />
-          <span>{{ hero.emailButton }}</span>
-        </a>
-        <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-3.5 py-3 text-lg">
-          <FileText class="size-5" />
-          <span>{{ hero.cvButton }}</span>
-        </a>
-        <a
-          :href="githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="plate-button px-3.5 py-3 text-lg"
-        >
-          <GithubMark class="size-5" />
-          <span>{{ hero.githubButton }}</span>
-        </a>
-        <a
-          :href="linkedinUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="plate-button px-3.5 py-3 text-lg"
-        >
-          <LinkedinMark class="size-5" />
-          <span>{{ hero.linkedinButton }}</span>
-        </a>
-        <a
-          href="#projects"
-          class="plate inline-flex items-center gap-1.5 px-3 py-2 font-semibold no-underline hover:underline"
-        >
-          <span>{{ hero.projectsButton }}</span>
-          <ArrowDown class="size-4" />
-        </a>
       </div>
     </div>
 

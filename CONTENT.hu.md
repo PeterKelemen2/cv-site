@@ -32,13 +32,13 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 
 - **Heading:** Kelemen Péter
 - **Role line:** Medior szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.
+- **Buttons:** first row GitHub · LinkedIn · Önéletrajz (PDF) (`/kelemen-peter-oneletrajz.pdf`); second row A projektekhez · E-mail küldése
 - **Intro:**
   > A munkahelyemen full-stack, DevOps és AI-fejlesztéssel foglalkozom: Python és Vue alapú
   > webalkalmazásokat és üzleti folyamatokat automatizáló LLM-funkciókat készítek LangChainnel,
   > és Google Cloudra telepítem őket. Szabadidőmben saját eszközöket építek a
   > médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.
 - **Location line:** Magyarország (CET), távmunka
-- **Buttons:** E-mail küldése · Önéletrajz (PDF) (`/kelemen-peter-oneletrajz.pdf`) · GitHub · LinkedIn · A projektekhez
 - **Preview button label:** Előnézet nagyítása: <projekt neve>
 - **Large preview:** Ugrás a projekthez · Bezárás
 - **Rail:** Kisebb projektek
@@ -138,7 +138,6 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ## Kisebb projektek (`#smaller`)
 
 - **Heading:** Kisebb projektek
-- **Intro:** Mindkettő kódja a GitHubon van.
 - **Items:**
   - **plasma-snow:** Havazó háttérkép KDE Plasma 6-hoz. Egyetlen GPU-menetben rajzol, és megáll, ha egy ablak eltakarja az asztalt. (QML · GLSL)
   - **Gameplay Time Tracker:** Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. Több mint 1200 letöltés. (C# · WPF)

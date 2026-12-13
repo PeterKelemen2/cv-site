@@ -39,9 +39,6 @@ const otherReleases = otherProjects.map((item) => useRelease(item.githubUrl))
         <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)]">
           {{ projectsSection.otherTitle }}
         </h3>
-        <p class="plate mt-3 inline-block px-2.5 py-1 text-[1.05rem] font-semibold">
-          {{ projectsSection.otherIntro }}
-        </p>
 
         <!-- the hook rail the smaller projects hang from -->
         <ul class="rail mt-8 grid gap-5 border-t-[3px] border-ink pt-7 md:grid-cols-2 md:gap-7">

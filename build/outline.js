@@ -42,14 +42,14 @@ export function renderOutline(locale) {
   const home = `<section id="home">
 <h1>${text(hero.name)}</h1>
 <p>${text(hero.role)}</p>
-<p>${text(hero.intro)}</p>
-<p>${text(hero.location)}</p>
 ${list([
-  link(`mailto:${site.email}`, text(hero.emailButton)),
-  link(site.cvUrl, text(hero.cvButton), external),
   link(site.githubUrl, text(hero.githubButton), external),
   link(site.linkedinUrl, text(hero.linkedinButton), external),
+  link(site.cvUrl, text(hero.cvButton), external),
+  link(`mailto:${site.email}`, text(hero.emailButton)),
 ])}
+<p>${text(hero.intro)}</p>
+<p>${text(hero.location)}</p>
 </section>`
 
   const cards = projects.map(
@@ -68,7 +68,6 @@ ${list(project.features.map(text))}
 
   const smaller = `<section id="smaller">
 <h3>${text(projectsSection.otherTitle)}</h3>
-<p>${text(projectsSection.otherIntro)}</p>
 ${list(otherProjects.map((item) => `${link(item.githubUrl, text(item.name), external)}: ${text(item.text)} (${text(item.tech)})`))}
 </section>`
 

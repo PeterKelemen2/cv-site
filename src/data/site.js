@@ -66,10 +66,6 @@ export const viewerLabels = {
 export const projectsSection = {
   title: L('Projects', 'Projektek'),
   otherTitle: L('Smaller projects', 'Kisebb projektek'),
-  otherIntro: L(
-    'The code for both is on GitHub.',
-    'Mindkettő kódja a GitHubon van.',
-  ),
 }
 
 export const projectCardLabels = {

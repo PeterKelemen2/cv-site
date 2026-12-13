@@ -174,6 +174,13 @@
     background-color: var(--color-ink);
     color: var(--color-plate);
   }
+  /* A quieter plate button: faded ink and a lighter outline ("See projects" in the hero, which
+     the email tag hangs from). The outline is 3.3:1 on white; hover fills it with ink, as the other
+     plate buttons, which stands 4.7:1 against the outline. */
+  .plate-button-soft {
+    color: var(--color-ink-soft);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-ink-soft) 65%, var(--color-plate));
+  }
 
   /* The page outline (build/outline.js) as a browser without JavaScript shows it: the whole
      text as one plain column on the board. With JavaScript the app replaces it unseen. */
