@@ -8,16 +8,17 @@ web
 
 ## Users
 
-Hiring managers, recruiters and engineering leads who are judging Péter Kelemen for a remote
-software developer role. They arrive from a CV, a job application or a LinkedIn link, usually
-on a laptop at work, sometimes on a phone between meetings. They skim: they want to know in
-seconds what he builds, at what level, and with which tools, and then decide whether to email.
+Hiring managers, recruiters and engineers who look Péter Kelemen up. He is not actively looking
+for a role: the site is his CV on the web, for anyone who finds his name on LinkedIn, GitHub or
+a CV. They arrive usually on a laptop at work, sometimes on a phone between meetings. They
+skim: they want to know in seconds what he builds, at what level, and with which tools, and
+then decide whether to get in touch. The page does not say he is looking for a job.
 
 ## Product Purpose
 
 A one-page portfolio for petidev.hu. It shows four real projects he built for himself (Reframe,
 VortexDL, BlackBox Mod Manager, DotNetObd), a few smaller ones, the tools he uses, and how to
-reach him. Success: a hiring manager emails him.
+reach him. Success: someone who looks him up understands his work and can email him.
 
 ## Positioning
 

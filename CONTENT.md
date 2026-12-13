@@ -34,6 +34,10 @@ Writing rules for this site:
 - **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
 - **Favicon:** `/favicon.svg`, `/favicon-32x32.png`
 
+- **CV:** `/peter-kelemen-cv.pdf`, built from `cv/cv.typ` (Typst) with `npm run cv`. The CV
+  is its own document and is not mirrored here, but its project facts and numbers must match
+  this file. It holds no phone number.
+
 ---
 
 ## Navbar
@@ -51,13 +55,15 @@ Writing rules for this site:
 - **Role line:** Mid-level software developer: desktop apps, backends and web UIs in C#,
   Python, Go and Vue.
 - **Intro:**
-  > I work as an AI engineer, and I'm looking for a software developer role. Most of what I
+  > At work I do full-stack development, DevOps and AI engineering. I started building
+  > software seriously in 2024, with Gameplay Time Tracker. Most of what I
   > build in my own time starts as a tool I want for myself: a video converter for my media
   > server, a downloader for my home network, a mod manager for the racing games I grew up
   > with, a dashboard for my car.
 - **Location line:** Remote, from Hungary (CET)
 - **Buttons:**
   - Email me → `mailto:peter.kelemen456@gmail.com`
+  - CV (PDF) (with a document icon) → `/peter-kelemen-cv.pdf`, in a new tab
   - GitHub → `https://github.com/PeterKelemen2`
   - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
   - See projects (with a down arrow icon) → scrolls to `#projects`
@@ -82,7 +88,16 @@ Writing rules for this site:
 - **Title:** Projects
 
 Each project card has the address `#<slug>` and shows, in order: its number (01–04), the
-name, the tagline, its stat (a large figure with a short label under it) and a GitHub link.
+name, the tagline, its latest release (when the project has one), its stat (a large figure
+with a short label under it) and a GitHub link.
+
+- **Latest release:** a tag icon and the tag of the newest GitHub release (for example
+  "v0.10.0"), beside the tagline. It links to that release. Screen reader label: "Latest
+  release: <tag>". The page reads the tag from the GitHub API when it loads, so it follows new
+  releases without a change here. Drafts and tags that do not start with a version number
+  are skipped; pre-releases count. A project with no release shows nothing. Today: Reframe
+  v0.10.0, BlackBox Mod Manager v0.1.0-alpha.5, plasma-snow v0.2.0, Gameplay Time Tracker
+  v2.0.0.
 Under them is the description, across the full width. Under the description are two columns:
 an animated mockup of the project's UI (two thirds of the width) and, next to it, the
 highlights (under "Highlights") and the technologies (under "Built with", with the hint
@@ -101,7 +116,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
-- **Stat:** 1 setup / Encodes a whole season
+- **Stat:** 1 episode / Sets up the whole season
 - **Description:**
   > I built Reframe to convert whole TV seasons for my media server. Set up one episode and
   > apply it to the season, check the crop before you encode, and fix track names and
@@ -141,8 +156,8 @@ label ("Enlarge preview: <project name>").
 - **Description:**
   > A web app for my home network that downloads videos and playlists with yt-dlp. Paste a
   > link, pick a quality, and the file comes to your browser or goes straight into the media
-  > library. I rewrote it from Python to Go: it now runs as one small binary that uses about
-  > 20 MB of RAM when idle.
+  > library. I rewrote it from Python to Go to practise Go and cut its resource use: it now
+  > idles at about 20 MB of RAM.
 - **Highlights:**
   - yt-dlp updates are signature-checked, so a tampered build never runs
   - yt-dlp runs behind a proxy, so links can't reach my home network
@@ -173,7 +188,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** bmm
 - **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Stat:** 3 in 1 / Mod formats in one app
+- **Stat:** 1 deploy / For all 3 mod formats
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
   > Undercover. Their mods come in three formats, and no manager handled all of them. Profiles
@@ -205,12 +220,12 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Stat:** .NET package / The ASP.NET API runs on it
+- **Stat:** L/100 km / Fuel use, live from air flow
 - **Description:**
-  > Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and
-  > shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET
-  > API streams the values, and a Vue app draws the gauges. It also works out fuel use in
-  > L/h and L/100 km.
+  > A browser dashboard for live data from my car, read through an ELM327 adapter over
+  > Bluetooth or serial. The adapter answers one request at a time, so a schedule decides
+  > what to ask for and how often: RPM several times a second, coolant every few seconds. It
+  > also works out fuel use while I drive.
 - **Highlights:**
   - A Roslyn analyzer flags a broken poll schedule before it ever runs
   - When a value jumps, the PIDs tied to it are polled faster
@@ -244,7 +259,8 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Heading:** Smaller projects
 - **Intro:** Weekend projects. The code is on GitHub.
-- **Items:**
+- **Items:** each one also shows its latest release tag after the tech (the same GitHub
+  release as on the project cards, as text only, since the whole item is a link).
   | Name | Text | Tech | Link |
   | --- | --- | --- | --- |
   | plasma-snow | A snowfall wallpaper for KDE Plasma 6. It draws in one GPU pass and stops when a window covers the desktop. | QML · GLSL | https://github.com/PeterKelemen2/plasma-snow |
@@ -259,7 +275,8 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
   - **Languages:** C#, Python, Go, TypeScript, JavaScript, Java, SQL
   - **Backend:** ASP.NET, FastAPI, Go net/http, REST, WebSocket, Server-Sent Events
   - **Frontend and desktop:** Vue 3, Pinia, Tailwind CSS, PrimeVue, WPF, Tauri
-  - **Infrastructure and testing:** Docker, Linux, SQLite, GitHub Actions, pytest, Playwright, xUnit
+  - **AI:** LangChain, LLM integration, Prompt engineering, Local LLMs
+  - **Infrastructure and testing:** Docker, Linux, Google Cloud, GitHub Actions, Prometheus, Grafana, SQLite, pytest, Playwright, xUnit
 
 ---
 
@@ -267,10 +284,11 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Title:** Get in touch
 - **Text:**
-  > Email is the best way to reach me. My work history is on LinkedIn, and all my public
-  > code is on GitHub.
+  > Email is the best way to reach me. My work history is in my CV and on LinkedIn, and all
+  > my public code is on GitHub.
 - **Buttons:**
   - peter.kelemen456@gmail.com → `mailto:peter.kelemen456@gmail.com`
+  - CV (PDF) (with a document icon) → `/peter-kelemen-cv.pdf`, in a new tab
   - github.com/PeterKelemen2 → `https://github.com/PeterKelemen2`
   - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
 - **Footer:** Built with Vue, Vite and Tailwind CSS.

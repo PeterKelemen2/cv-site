@@ -69,6 +69,7 @@ EOF
 # application/octet-stream.
 COPY <<'EOF' /out/httpd.conf
 .ico:image/x-icon
+.pdf:application/pdf
 .webp:image/webp
 .woff2:font/woff2
 .json:application/json

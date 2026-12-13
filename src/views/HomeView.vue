@@ -7,12 +7,16 @@ import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import MockViewer from '@/components/MockViewer.vue'
 import { viewing } from '@/components/viewer'
-import { ArrowUpRight } from '@/icons'
+import { ArrowUpRight, Tag } from '@/icons'
+import { useRelease } from '@/components/releases'
 import { projects, otherProjects } from '@/data/projects'
-import { projectsSection } from '@/data/site'
+import { projectsSection, projectCardLabels } from '@/data/site'
 
 const viewingIndex = computed(() => projects.findIndex((p) => p.slug === viewing.value))
 const closeViewer = () => (viewing.value = null)
+
+// The newest GitHub release of each smaller project, as text: the whole item is a link.
+const otherReleases = otherProjects.map((item) => useRelease(item.githubUrl))
 </script>
 
 <template>
@@ -41,7 +45,7 @@ const closeViewer = () => (viewing.value = null)
 
         <!-- the hook rail the smaller projects hang from -->
         <ul class="rail mt-8 grid gap-5 border-t-[3px] border-ink pt-7 md:grid-cols-2 md:gap-7">
-          <li v-for="item in otherProjects" :key="item.name" class="relative">
+          <li v-for="(item, i) in otherProjects" :key="item.name" class="relative">
             <a
               :href="item.githubUrl"
               target="_blank"
@@ -56,9 +60,18 @@ const closeViewer = () => (viewing.value = null)
               </span>
               <span class="leading-snug">{{ item.text }}</span>
               <span
-                class="mt-auto pt-1 text-[0.8rem] font-bold tracking-[0.06em] text-ink-soft uppercase"
-                >{{ item.tech }}</span
+                class="mt-auto flex items-center justify-between gap-3 pt-1 text-[0.8rem] font-bold tracking-[0.06em] text-ink-soft"
               >
+                <span class="uppercase">{{ item.tech }}</span>
+                <span
+                  v-if="otherReleases[i].value"
+                  class="flex items-center gap-1.5 tracking-normal tabular-nums"
+                >
+                  <Tag class="size-3.5" />
+                  <span class="sr-only">{{ projectCardLabels.release }}: </span>
+                  {{ otherReleases[i].value.tag }}
+                </span>
+              </span>
             </a>
           </li>
         </ul>

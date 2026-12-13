@@ -1,7 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 import ProjectMock from '@/components/ProjectMock.vue'
-import { GithubMark } from '@/icons'
+import { GithubMark, Tag } from '@/icons'
+import { useRelease } from '@/components/releases'
 import pythonIcon from '@/assets/tech/python.svg'
 import vueIcon from '@/assets/tech/vue.svg'
 import dockerIcon from '@/assets/tech/docker.svg'
@@ -38,6 +39,9 @@ const techIcons = {
 // Logos drawn as white marks on a coloured square.
 const squareIcons = new Set(['.NET', 'ASP.NET', 'WPF'])
 
+// The newest GitHub release, shown beside the tagline once GitHub answers.
+const release = useRelease(props.project.githubUrl)
+
 const numberLabel = computed(() => String(props.number).padStart(2, '0'))
 
 const selectedTech = ref(null)
@@ -72,9 +76,22 @@ const panelId = computed(() => `${props.project.slug}-tech`)
         }}</span>
         <div class="flex flex-col gap-1.5 pb-0.5">
           <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)]">{{ project.name }}</h3>
-          <p class="plate self-start px-2.5 py-1 text-[1.05rem] font-semibold">
-            {{ project.tagline }}
-          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="plate px-2.5 py-1 text-[1.05rem] font-semibold">
+              {{ project.tagline }}
+            </p>
+            <a
+              v-if="release"
+              :href="release.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="plate-button gap-1.5 px-2.5 py-1 text-[0.95rem] tabular-nums"
+            >
+              <Tag class="size-4" />
+              <span class="sr-only">{{ labels.release }}: </span>
+              <span>{{ release.tag }}</span>
+            </a>
+          </div>
         </div>
       </div>
       <div class="flex flex-wrap items-end gap-x-5 gap-y-4">

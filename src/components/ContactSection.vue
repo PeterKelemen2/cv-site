@@ -1,7 +1,7 @@
 <script setup>
 import SectionHeading from '@/components/SectionHeading.vue'
-import { GithubMark, LinkedinMark, Mail } from '@/icons'
-import { contactSection, email, githubUrl, linkedinUrl } from '@/data/site'
+import { FileText, GithubMark, LinkedinMark, Mail } from '@/icons'
+import { contactSection, cvUrl, email, githubUrl, linkedinUrl } from '@/data/site'
 
 const [emailUser, emailDomain] = email.split('@')
 </script>
@@ -26,6 +26,10 @@ const [emailUser, emailDomain] = email.split('@')
               >@{{ emailDomain }}</span
             ></span
           >
+        </a>
+        <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-4 py-3.5 text-lg">
+          <FileText class="size-5" />
+          <span>{{ contactSection.cvLabel }}</span>
         </a>
         <a
           :href="githubUrl"

@@ -106,6 +106,23 @@ the layout or the font size to make the text fit. Before you finish, count the w
 characters of every part you changed. If you changed a highlight or the description, check
 the line counts in the browser at 1280 px.
 
+## Release tags
+
+A project card shows its latest GitHub release beside the tagline, and a smaller project
+shows it after its tech. `src/components/releases.js` (`useRelease(githubUrl)`) reads it from
+the GitHub API when the page loads and keeps it in localStorage for 6 hours, so a new release
+needs no change here. Drafts and tags that do not start with a version number are skipped;
+pre-releases count. A repo with no release, or a failed request, shows nothing. Do not write
+version numbers into `src/data/` or into the descriptions.
+
+## CV
+
+`cv/cv.typ` is the CV, in Typst (template `@preview/basic-resume`). `npm run cv` compiles it to
+`public/peter-kelemen-cv.pdf`, which the hero and contact buttons link to (`cvUrl` in
+`src/data/site.js`). Commit the PDF with the source: the Docker build does not run Typst. The
+repo is public, so the CV holds no phone number. When a project fact or number changes in
+`CONTENT.md`, change it in the CV too and rebuild the PDF.
+
 ## Tech tile icons
 
 `ProjectCard.vue` maps technology names to SVGs in `src/assets/tech/` (`techIcons`). A
@@ -161,6 +178,7 @@ that file. `src/router/router.js` is a small router modelled on VortexDL's; the 
 ```sh
 npm run dev           # dev server
 npm run build         # production build
+npm run cv            # CV: cv/cv.typ -> public/peter-kelemen-cv.pdf (needs typst)
 npm run lint          # oxlint
 npm run format        # oxfmt on src/
 npm run format:check  # oxfmt, report only

@@ -7,7 +7,7 @@ export const projects = [
     name: 'Reframe',
     slug: 'reframe',
     tagline: 'Video converter for TV seasons and films',
-    stat: { value: '1 setup', label: 'Encodes a whole season' },
+    stat: { value: '1 episode', label: 'Sets up the whole season' },
     description:
       "I built Reframe to convert whole TV seasons for my media server. Set up one episode and apply it to the season, check the crop before you encode, and fix track names and languages in the same place. It uses HandBrake's presets and runs as a desktop app on Linux and Windows, or in Docker.",
     features: [
@@ -47,7 +47,7 @@ export const projects = [
     tagline: 'Self-hosted front end for yt-dlp',
     stat: { value: '270 → 14 MB', label: 'Image, Python to Go' },
     description:
-      'A web app for my home network that downloads videos and playlists with yt-dlp. Paste a link, pick a quality, and the file comes to your browser or goes straight into the media library. I rewrote it from Python to Go: it now runs as one small binary that uses about 20 MB of RAM when idle.',
+      'A web app for my home network that downloads videos and playlists with yt-dlp. Paste a link, pick a quality, and the file comes to your browser or goes straight into the media library. I rewrote it from Python to Go to practise Go and cut its resource use: it now idles at about 20 MB of RAM.',
     features: [
       'yt-dlp updates are signature-checked, so a tampered build never runs',
       "yt-dlp runs behind a proxy, so links can't reach my home network",
@@ -78,7 +78,7 @@ export const projects = [
     name: 'BlackBox Mod Manager',
     slug: 'bmm',
     tagline: 'Mod manager for six Need for Speed games',
-    stat: { value: '3 in 1', label: 'Mod formats in one app' },
+    stat: { value: '1 deploy', label: 'For all 3 mod formats' },
     description:
       'A mod manager for the six Need for Speed games that EA Black Box made, from Underground to Undercover. Their mods come in three formats, and no manager handled all of them. Profiles keep the mods and their order, and Revert puts the game back to vanilla. It runs on Windows and under Wine.',
     features: [
@@ -106,9 +106,9 @@ export const projects = [
     name: 'DotNetObd',
     slug: 'dotnetobd',
     tagline: 'Live OBD-II dashboard for my car',
-    stat: { value: '.NET package', label: 'The ASP.NET API runs on it' },
+    stat: { value: 'L/100 km', label: 'Fuel use, live from air flow' },
     description:
-      'Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET API streams the values, and a Vue app draws the gauges. It also works out fuel use in L/h and L/100 km.',
+      'A browser dashboard for live data from my car, read through an ELM327 adapter over Bluetooth or serial. The adapter answers one request at a time, so a schedule decides what to ask for and how often: RPM several times a second, coolant every few seconds. It also works out fuel use while I drive.',
     features: [
       'A Roslyn analyzer flags a broken poll schedule before it ever runs',
       'When a value jumps, the PIDs tied to it are polled faster',
