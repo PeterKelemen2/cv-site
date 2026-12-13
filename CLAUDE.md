@@ -114,6 +114,16 @@ The hero board shows each mockup as a still thumbnail: `ProjectMock` with `poste
 into the loop) provides `MOCK_POSTER`, and `useMockStage` then renders that one frame and
 plays the loop only while `playing` is true (hover or focus).
 
+`ProjectMock` with `enlarge` (hero thumbnails and project cards) puts a button over the
+screen, under the title bar, that sets `viewing` in `src/components/viewer.js` to the slug.
+`HomeView` then renders `MockViewer.vue`, a modal `<dialog>` with the mockup at a fixed 3:2
+shape (the shape of the card mockups), as large as the window allows.
+
+Without `poster`, `ProjectMock` provides `MOCK_PAUSED` (a boolean ref) and shows a
+play/pause button in its title bar: `useMockStage` runs the loop while the mock is on
+screen and not paused. Under `prefers-reduced-motion` the ref starts true, so the mock shows
+its still frame until the visitor presses play.
+
 Every mockup is a replica of the project's real UI and uses `mocks/useMockStage.js`: it lays the stage
 out at a fixed design width and scales it to fit, runs the loop only while the mock is on
 screen, fades between loops, and moves the pointer (`MockCursor.vue`) between targets bound

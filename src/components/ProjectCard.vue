@@ -94,7 +94,12 @@ const panelId = computed(() => `${props.project.slug}-tech`)
       <div class="md:col-span-2" :class="{ 'md:order-2': reverse }">
         <div class="outline-slot h-full">
           <div class="relative aspect-4/3 sm:aspect-16/10 md:aspect-auto md:h-full md:min-h-80">
-            <ProjectMock class="absolute inset-0 md:static" :variant="project.slug" />
+            <ProjectMock
+              class="absolute inset-0 md:static"
+              :variant="project.slug"
+              :name="project.name"
+              enlarge
+            />
           </div>
         </div>
       </div>

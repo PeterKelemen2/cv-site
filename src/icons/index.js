@@ -79,6 +79,34 @@ export const ArrowUpRight = icon([
   ['path', { d: 'M7 17 17 7' }],
 ])
 
+// maximize-2
+export const Maximize = icon([
+  ['path', { d: 'M15 3h6v6' }],
+  ['path', { d: 'm21 3-7 7' }],
+  ['path', { d: 'm3 21 7-7' }],
+  ['path', { d: 'M9 21H3v-6' }],
+])
+
+// pause
+export const Pause = icon([
+  ['rect', { x: '14', y: '3', width: '5', height: '18', rx: '1' }],
+  ['rect', { x: '5', y: '3', width: '5', height: '18', rx: '1' }],
+])
+
+// play
+export const Play = icon([
+  [
+    'path',
+    { d: 'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z' },
+  ],
+])
+
+// x
+export const X = icon([
+  ['path', { d: 'M18 6 6 18' }],
+  ['path', { d: 'm6 6 12 12' }],
+])
+
 // The GitHub mark, from GitHub's Octicons (mark-github, MIT licence,
 // Copyright (c) 2023 GitHub Inc.). It is a filled shape, not a Lucide stroke icon.
 export const GithubMark = (_, { attrs }) =>

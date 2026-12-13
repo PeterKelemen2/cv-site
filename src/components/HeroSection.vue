@@ -66,34 +66,36 @@ const nameLines = hero.name.split(' ')
 
     <div class="flex flex-col">
       <ul class="grid grid-cols-2 gap-x-5 gap-y-11 pt-5 md:gap-x-7">
-        <li v-for="(project, index) in projects" :key="project.slug">
-          <a
-            :href="`#${project.slug}`"
-            class="tool group block no-underline"
-            @mouseenter="playing[project.slug] = true"
-            @mouseleave="playing[project.slug] = false"
-            @focus="playing[project.slug] = true"
-            @blur="playing[project.slug] = false"
-          >
-            <div class="outline-slot">
-              <div class="tool-screen aspect-16/10">
-                <ProjectMock
-                  :variant="project.slug"
-                  :poster="posterAt[project.slug]"
-                  :playing="!!playing[project.slug]"
-                  compact
-                />
-              </div>
+        <li
+          v-for="(project, index) in projects"
+          :key="project.slug"
+          class="tool group"
+          @mouseenter="playing[project.slug] = true"
+          @mouseleave="playing[project.slug] = false"
+          @focusin="playing[project.slug] = true"
+          @focusout="playing[project.slug] = false"
+        >
+          <!-- a click on the screen opens the large preview; the name goes to the card -->
+          <div class="outline-slot">
+            <div class="tool-screen aspect-16/10">
+              <ProjectMock
+                :variant="project.slug"
+                :name="project.name"
+                :poster="posterAt[project.slug]"
+                :playing="!!playing[project.slug]"
+                compact
+                enlarge
+              />
             </div>
-            <span class="mt-3 flex items-baseline gap-2.5">
-              <span class="stencil text-lg md:text-2xl">{{
-                String(index + 1).padStart(2, '0')
-              }}</span>
-              <span
-                class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
-                >{{ project.name }}</span
-              >
-            </span>
+          </div>
+          <a :href="`#${project.slug}`" class="mt-3 flex items-baseline gap-2.5 no-underline">
+            <span class="stencil text-lg md:text-2xl">{{
+              String(index + 1).padStart(2, '0')
+            }}</span>
+            <span
+              class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
+              >{{ project.name }}</span
+            >
           </a>
         </li>
       </ul>
@@ -141,7 +143,7 @@ const nameLines = hero.name.split(' ')
   background-color: var(--color-board-deep);
 }
 .tool:hover .tool-screen,
-.tool:focus-visible .tool-screen {
+.tool:has(:focus-visible) .tool-screen {
   transform: translateY(-7px);
   box-shadow: var(--shadow-lifted);
 }

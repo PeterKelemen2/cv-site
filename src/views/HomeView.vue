@@ -1,12 +1,18 @@
 <script setup>
+import { computed } from 'vue'
 import HeroSection from '@/components/HeroSection.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
+import MockViewer from '@/components/MockViewer.vue'
+import { viewing } from '@/components/viewer'
 import { ArrowUpRight } from '@/icons'
 import { projects, otherProjects } from '@/data/projects'
 import { projectsSection } from '@/data/site'
+
+const viewingIndex = computed(() => projects.findIndex((p) => p.slug === viewing.value))
+const closeViewer = () => (viewing.value = null)
 </script>
 
 <template>
@@ -63,6 +69,14 @@ import { projectsSection } from '@/data/site'
 
     <ContactSection />
   </div>
+
+  <MockViewer
+    v-if="viewingIndex >= 0"
+    :key="viewing"
+    :project="projects[viewingIndex]"
+    :number="viewingIndex + 1"
+    @close="closeViewer"
+  />
 </template>
 
 <style scoped>

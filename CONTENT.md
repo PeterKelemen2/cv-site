@@ -61,7 +61,15 @@ Writing rules for this site:
   - See projects (with a down arrow icon) → scrolls to `#projects`
 - **The board:** the four projects hang beside the text as still previews of their UI, each
   with its number and name (01 Reframe, 02 VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd).
-  Each one links to its card (`#reframe`, `#vortexdl`, `#bmm`, `#dotnetobd`).
+  A preview plays while it is hovered or focused. The number and name link to the card
+  (`#reframe`, `#vortexdl`, `#bmm`, `#dotnetobd`).
+  - **Preview button:** a click on a preview opens the large preview. Hover and focus show an
+    enlarge icon. Screen reader label: "Enlarge preview: <project name>".
+- **Large preview:** a dialog at nearly the size of the window. It shows the project's
+  number, name and tagline, the mockup at full size (it plays from the start, with the same
+  play/pause button as the cards) and two buttons:
+  - See the project (with a down arrow icon) → closes the dialog and scrolls to `#<slug>`
+  - Close (an X icon; Esc and a click outside also close it)
 - **Rail:** "Smaller projects", then the three names (plasma-snow, Excavator, FarmAssist).
   Each one links to the smaller projects list (`#smaller`).
 
@@ -77,6 +85,12 @@ project's UI (two thirds of the width) and, next to it, the highlights (under "H
 and the technologies (under "Built with"). The mockup is on the left on the 1st and 3rd card
 and on the right on the 2nd and 4th. A click on a technology shows its text (labelled
 "Role in project") under the columns. Under both columns: the description.
+
+The mockup plays while it is on screen. A button at the right of its title bar pauses and
+plays it (an icon; screen reader label "Pause preview: <project name>" or "Play preview:
+<project name>"). Under reduced motion the mockup starts paused on a still frame. A click on
+the mockup opens the same large preview as the hero board, with the same enlarge icon and
+label ("Enlarge preview: <project name>").
 
 ### 1. Reframe
 

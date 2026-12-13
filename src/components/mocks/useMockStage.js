@@ -24,8 +24,14 @@ import { ref, computed, inject, watch, onMounted, onBeforeUnmount } from 'vue'
 // Poster mode: a parent that provides MOCK_POSTER ({ at, playing }) gets a still frame at
 // `at` seconds into the cycle instead of the loop. The loop runs only while the `playing`
 // ref is true (the hero board plays a thumbnail while it is hovered or focused).
+//
+// Pause control: a parent that provides MOCK_PAUSED (a boolean ref) can pause and play the
+// loop. Paused, the stage keeps the frame it was on. Under prefers-reduced-motion the loop
+// does not start by itself, but it plays when the parent sets the ref to false (the visitor
+// pressed play).
 
 export const MOCK_POSTER = Symbol('mockPoster')
+export const MOCK_PAUSED = Symbol('mockPaused')
 
 const FADE = 0.6
 const CLICK = 0.4
@@ -47,6 +53,7 @@ export function useMockStage(options) {
   } = options
 
   const poster = inject(MOCK_POSTER, null)
+  const paused = inject(MOCK_PAUSED, null)
 
   const rootEl = ref(null)
   const stageEl = ref(null)
@@ -119,7 +126,7 @@ export function useMockStage(options) {
   let clock = 0
   let resizeObserver
   let visibilityObserver
-  let stopPosterWatch
+  let stopWatch
 
   function frame(now) {
     clock += last ? Math.min((now - last) / 1000, 0.1) : 0
@@ -137,6 +144,8 @@ export function useMockStage(options) {
   function stop() {
     cancelAnimationFrame(raf)
     raf = 0
+    // Stopped in the fade, the stage would stay hidden.
+    fading.value = false
   }
 
   // Shows the frame at time t of the cycle (for checking a moment by hand).
@@ -157,12 +166,14 @@ export function useMockStage(options) {
     resizeObserver = new ResizeObserver(fit)
     resizeObserver.observe(rootEl.value)
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
       animated.value = false
       still?.(stageEl.value)
-      return
+      // Without a pause control there is no way to ask for the loop.
+      if (!paused) return
     }
-    if (poster) {
+    if (poster && !reduced) {
       clock = poster.at
       // The first render sets the replica's state; the second places the pointer on the
       // targets that state shows.
@@ -170,20 +181,31 @@ export function useMockStage(options) {
         render(clock)
         requestAnimationFrame(() => render(clock))
       })
-      stopPosterWatch = watch(poster.playing, (on) => (on ? start() : stop()))
+      stopWatch = watch(poster.playing, (on) => (on ? start() : stop()))
       return
     }
-    visibilityObserver = new IntersectionObserver(([entry]) =>
-      entry.isIntersecting ? start() : stop(),
-    )
+    const visible = ref(false)
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible.value = entry.isIntersecting
+    })
     visibilityObserver.observe(rootEl.value)
+    stopWatch = watch(
+      () => visible.value && !paused?.value,
+      (run) => {
+        if (run) {
+          // Asked to play under reduced motion: the pointer comes back with the loop.
+          animated.value = true
+          start()
+        } else stop()
+      },
+    )
   })
 
   onBeforeUnmount(() => {
     stop()
     resizeObserver?.disconnect()
     visibilityObserver?.disconnect()
-    stopPosterWatch?.()
+    stopWatch?.()
   })
 
   // Padding in % is a share of the root's width, so this keeps the stage at least

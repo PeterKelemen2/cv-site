@@ -27,6 +27,19 @@ export const hero = {
   railTitle: 'Smaller projects',
 }
 
+// The play/pause button in a mockup's title bar (cards and the large preview).
+export const mockLabels = {
+  pause: 'Pause preview',
+  play: 'Play preview',
+}
+
+// The large preview that opens from a thumbnail on the hero board.
+export const viewerLabels = {
+  open: 'Enlarge preview',
+  close: 'Close',
+  project: 'See the project',
+}
+
 export const projectsSection = {
   title: 'Projects',
   otherTitle: 'Smaller projects',
