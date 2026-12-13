@@ -117,6 +117,7 @@
   url: "github.com/PeterKelemen2/GameplayTimeTracker",
   dates: dates-helper(start-date: "2024. júl.", end-date: "jelenleg"),
 )
+- Több mint 1200 letöltés a GitHubon
 - Asztali app C\#-ban és WPF-ben, amely folyamatfigyeléssel játékonként méri a játékidőt, futás közben váltható témákkal
 - SteamGridDB API-integráció a játékok grafikáihoz, és helyi képgenerálás
 - Automatikus mentésbiztonsági másolatok, feltöltve egy távoli gépre

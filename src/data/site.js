@@ -34,14 +34,14 @@ export const languageSwitch = {
 export const hero = {
   name: L('Péter Kelemen', 'Kelemen Péter'),
   role: L(
-    'Mid-level software developer: desktop apps, backends and web UIs in C#, Python, Go and Vue.',
-    'Medior szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.',
+    'Software developer: desktop apps, backends and web UIs in C#, Python, Go and Vue.',
+    'Szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.',
   ),
   intro: L(
-    'At work I do full-stack, DevOps and AI engineering: web apps in Python and Vue, LLM features with LangChain that automate business processes, and their deployment to Google Cloud. In my own time I build the tools I want for my media server, my home network, my car and the racing games I grew up with.',
-    'A munkahelyemen full-stack, DevOps és AI-fejlesztéssel foglalkozom: Python és Vue alapú webalkalmazásokat és üzleti folyamatokat automatizáló LLM-funkciókat készítek LangChainnel, és Google Cloudra telepítem őket. Szabadidőmben saját eszközöket építek a médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.',
+    'At work I do full-stack and DevOps: web apps in Python and Vue, deployed to Google Cloud, and now and then AI features such as chatbots and MCP servers. In my own time I build the tools I want for my media server, my home network, my car and the racing games I grew up with.',
+    'A munkahelyemen full-stack és DevOps feladatokon dolgozom: Python és Vue alapú webalkalmazásokat fejlesztek és telepítek Google Cloudra, időnként pedig AI-funkciókat is készítek, például chatbotokat és MCP-szervereket. Szabadidőmben saját eszközöket építek a médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.',
   ),
-  location: L('Remote, from Hungary (CET)', 'Magyarország (CET), távmunka'),
+  location: L('Remote, from Debrecen, Hungary (CET)', 'Debrecen (CET), távmunka'),
   emailButton: L('Email me', 'E-mail küldése'),
   cvButton: L('CV (PDF)', 'Önéletrajz (PDF)'),
   githubButton: 'GitHub',
@@ -83,7 +83,7 @@ export const skillsSection = {
   groups: [
     {
       title: L('Languages', 'Nyelvek'),
-      items: ['C#', 'Python', 'Go', 'TypeScript', 'JavaScript', 'Java', 'SQL'],
+      items: ['C#', 'Python', 'Go', 'TypeScript', 'JavaScript', 'SQL'],
     },
     {
       title: 'Backend',
@@ -99,6 +99,7 @@ export const skillsSection = {
         'LangChain',
         L('LLM integration', 'LLM-integráció'),
         'Prompt engineering',
+        L('MCP servers', 'MCP-szerverek'),
         L('Local LLMs', 'Helyi LLM-ek'),
       ],
     },

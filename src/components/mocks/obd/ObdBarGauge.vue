@@ -1,7 +1,8 @@
 <script setup>
 // A bar gauge as DotNetObd's dashboard draws it (components/dashboard/BaseBarGauge.vue
 // there): labelled ticks above a rounded bar, a slate fill with a red zone at the high or
-// the low end, a shine over the bar, and the unit (a skeleton bar) below.
+// the low end, a shine over the bar, and the unit text below. The box grows below the bar to
+// fit a large unit.
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -13,26 +14,29 @@ const props = defineProps({
   tickStep: { type: Number, default: 50 },
   minorTickCount: { type: Number, default: 2 },
   showValue: { type: Boolean, default: false },
-  unitWidth: { type: Number, default: 60 },
+  // the unit text and its size in px
+  unit: { type: String, default: '' },
+  unitSize: { type: Number, default: 11 },
   width: { type: Number, default: 300 },
   height: { type: Number, default: 80 },
 })
 
 const W = props.width
-const H = props.height
+const B = props.height
 const PAD = 18
-const BAR_H = Math.round(H * 0.3125)
-const BAR_R = Math.max(3, Math.round(H * 0.078))
-const TICK_H = Math.round(H * 0.125)
-const MTICK_H = Math.round(H * 0.078)
-const FS = Math.max(7, Math.round(H * 0.14))
+const BAR_H = Math.round(B * 0.3125)
+const BAR_R = Math.max(3, Math.round(B * 0.078))
+const TICK_H = Math.round(B * 0.125)
+const MTICK_H = Math.round(B * 0.078)
+const FS = Math.max(7, Math.round(B * 0.14))
 const TOP = Math.round(FS * 1.5) + TICK_H + 4
-const BOTTOM = Math.round(FS * 1.8)
+const BOTTOM = Math.max(Math.round(FS * 1.8), Math.round(props.unitSize * 1.35))
+const H = Math.max(B, TOP + BAR_H + BOTTOM + 4)
 const BAR_Y = TOP + (H - TOP - BAR_H - BOTTOM) / 2
 const BAR_W = W - 2 * PAD
-const TICK_BOT = BAR_Y - Math.round(H * 0.0625)
+const TICK_BOT = BAR_Y - Math.round(B * 0.0625)
 const LABEL_Y = TICK_BOT - TICK_H - Math.round(FS * 0.7)
-const UNIT_Y = BAR_Y + BAR_H + Math.round(FS * 0.9)
+const UNIT_Y = BAR_Y + BAR_H + Math.max(Math.round(FS * 0.9), Math.round(BOTTOM / 2))
 
 const uid = `obdbar${Math.random().toString(36).slice(2, 7)}`
 
@@ -158,7 +162,17 @@ const red = computed(() => {
         <rect :x="PAD" :y="BAR_Y" :width="BAR_W" :height="BAR_H" :fill="`url(#s-${uid})`" />
       </g>
 
-      <rect :x="PAD" :y="UNIT_Y - 3" :width="unitWidth" height="6" rx="2" fill="#475569" />
+      <text
+        :x="PAD"
+        :y="UNIT_Y"
+        dominant-baseline="central"
+        :font-size="unitSize"
+        font-weight="500"
+        letter-spacing="0.06em"
+        class="unit"
+      >
+        {{ unit }}
+      </text>
       <text
         v-if="showValue"
         :x="PAD + BAR_W"
@@ -192,6 +206,14 @@ const red = computed(() => {
 .num {
   font-family: 'DIN Alternate', 'Barlow', 'Rajdhani', var(--font-mono), monospace;
   font-variant-numeric: tabular-nums;
+}
+/* The dashboard's unit font, with Archivo narrowed where it is missing, and a shade lighter
+   than its #475569 to read at the card's scale (see ObdGauge.vue). */
+.unit {
+  fill: #64748b;
+  font-family: 'DIN Alternate', 'Barlow', 'Rajdhani', var(--font-sans), sans-serif;
+  font-stretch: 75%;
+  white-space: nowrap;
 }
 .red-glow {
   filter: drop-shadow(0 0 4px rgb(239 68 68 / 0.65));

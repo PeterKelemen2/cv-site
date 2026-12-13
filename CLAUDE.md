@@ -34,6 +34,7 @@ Where the text lives in the code:
 | Title, description, Open Graph and Twitter tags | `index.html` (English), `hu/index.html` (Hungarian) |
 | Navbar, hero, section headings, card labels, skills, contact, footer | `src/data/site.js` |
 | Project cards and smaller projects | `src/data/projects.js` |
+| Real UI labels inside the mockups | `src/data/mocks/<slug>.js` |
 
 Keep text out of the components. A new string goes into `src/data/` and into `CONTENT.md`,
 and the component reads it from there.
@@ -196,7 +197,11 @@ Every mockup is a replica of the project's real UI and uses `mocks/useMockStage.
 out at a fixed design width and scales it to fit, runs the loop only while the mock is on
 screen, fades between loops, and moves the pointer (`MockCursor.vue`) between targets bound
 with `:ref="target('name')"`. A replica copies the project's own layout and colour tokens
-(from its `DESIGN.md` and frontend CSS) and draws words as skeleton bars. To check one
+(from its `DESIGN.md` and frontend CSS) and draws words as skeleton bars, except a few key
+labels (headings, tabs, main buttons, states) that tell the story of the loop. Those are the
+real app's own English words, copied from its source, kept in `src/data/mocks/<slug>.js` as
+plain strings (the same on both language pages) and listed in the mockup's Preview entry in
+`CONTENT.md`. Size them to read on the card (about 9–10 px on screen at 1280 px). To check one
 moment of a loop in the browser, call `stop()` and `seek(t)` on the component.
 
 The stage takes its height from the card row, which the highlights column sets. A replica

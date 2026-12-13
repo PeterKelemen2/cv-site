@@ -14,7 +14,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ## Page meta (`hu/index.html`)
 
 - **Title:** Kelemen Péter | petidev
-- **Description:** Kelemen Péter, medior szoftverfejlesztő. Projektek: Reframe, VortexDL, BlackBox Mod Manager és DotNetObd.
+- **Description:** Kelemen Péter, szoftverfejlesztő. Projektek: Reframe, VortexDL, BlackBox Mod Manager és DotNetObd.
 - **Open Graph / Twitter:** the same title and description; the image is the English one.
 
 ---
@@ -31,17 +31,18 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ## Hero (`#home`)
 
 - **Heading:** Kelemen Péter
-- **Role line:** Medior szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.
+- **Role line:** Szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.
 - **Buttons:** first row GitHub · LinkedIn · Önéletrajz (PDF) (`/kelemen-peter-oneletrajz.pdf`); second row A projektekhez · E-mail küldése
 - **Intro:**
-  > A munkahelyemen full-stack, DevOps és AI-fejlesztéssel foglalkozom: Python és Vue alapú
-  > webalkalmazásokat és üzleti folyamatokat automatizáló LLM-funkciókat készítek LangChainnel,
-  > és Google Cloudra telepítem őket. Szabadidőmben saját eszközöket építek a
+  > A munkahelyemen full-stack és DevOps feladatokon dolgozom: Python és Vue alapú
+  > webalkalmazásokat fejlesztek és telepítek Google Cloudra, időnként pedig AI-funkciókat is
+  > készítek, például chatbotokat és MCP-szervereket. Szabadidőmben saját eszközöket építek a
   > médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.
-- **Location line:** Magyarország (CET), távmunka
+- **Location line:** Debrecen (CET), távmunka
 - **Preview button label:** Előnézet nagyítása: <projekt neve>
 - **Large preview:** Ugrás a projekthez · Bezárás
-- **Rail:** Kisebb projektek
+- **Board:** each project's tagline under its name (the taglines below)
+- **Rail:** Kisebb projektek; Gameplay Time Tracker · 1200+ letöltés
 
 ---
 
@@ -55,7 +56,8 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 1. Reframe
 
 - **Tagline:** Videókonvertáló sorozatokhoz és filmekhez
-- **Stat:** 1 epizód / Beállítja az egész évadot
+- **Stat:** < 50 ms / Sávjavítás újraírás nélkül
+- **Started:** 2026. október óta
 - **Description:**
   > A Reframe-et azért készítettem, hogy sorozatok teljes évadait konvertáljam a
   > médiaszerveremhez. A HandBrake presetjeit használja, és pótolja, ami abból hiányzik: egy
@@ -64,7 +66,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   > Dockerben.
 - **Highlights:**
   - Nyelv és szerep szerint párosít sávot, így a más sorrend sem gond
-  - Sávnév javításakor csak az MKV fejléce íródik át, nem az egész fájl
+  - Táblázat jelzi az eltérő epizódot, például ha hiányzik a szinkron
   - A beragadt FFmpeg folyamatfája leáll, és felszabadul a sor
   - Egy ál-FFmpeg hibákat szimulál, így a hibaágak is teszteltek
   - Választható FFmpeg-build: régebbi NVIDIA-kártyán is van GPU-s kódolás
@@ -78,6 +80,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 
 - **Tagline:** Saját üzemeltetésű felület a yt-dlp-hez
 - **Stat:** 270 → 14 MB / Image, Python-ról Go-ra
+- **Started:** 2026. május óta
 - **Description:**
   > Webes alkalmazás az otthoni hálózatomra: a yt-dlp-vel tölt le videókat és lejátszási
   > listákat. Elég beilleszteni egy linket és kiválasztani a minőséget, és a fájl a böngészőbe
@@ -88,7 +91,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   - Újraindításkor nem vész el feladat: a sor egy SQLite-tábla
   - A yt-dlp proxy mögött fut, a linkek nem érik el az otthoni hálózatom
   - Az ffmpeg hálózat nélkül fordul, így nem kerülheti meg a proxyt
-  - Minden változás naplózva; ha egy végpont kihagyja, elbukik egy teszt
+  - Biztonsági változás nem mehet végbe naplóbejegyzés nélkül
 - **Technologies:**
   - **Go:** A szerver egyetlen Go bináris: a HTTP API, a munkamenetek argon2id jelszóhashekkel, a yt-dlp-t futtató workerek és a yt-dlp verziókezelője. Egy FastAPI, nginx és supervisord stacket váltott le. Az adatbázis helyben migrál, így egy régi Python-telepítés az adataival együtt frissül.
   - **Vue:** A frontend Vue 3 és Tailwind CSS 4, Vite-tal buildelve és a Go binárisba ágyazva. Egyetlen futásidejű csomagja a Vue: a router és a store-ok saját kód. A feladatokat Server-Sent Eventsen követi, és nem tölt be távoli képet: a bélyegképeket a szerver kódolja újra.
@@ -97,7 +100,8 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 3. BlackBox Mod Manager
 
 - **Tagline:** Modkezelő hat Need for Speed játékhoz
-- **Stat:** 3 → 1 / Modtípus, egy kezelő
+- **Stat:** 46 → 15 s / Textúramentés, saját fork
+- **Started:** 2026. augusztus óta
 - **Description:**
   > Modkezelő az EA Black Box hat Need for Speed játékához, az Undergroundtól az Undercoverig.
   > Háromféle modformátum létezik hozzájuk, és egyik modkezelő sem kezelte mindhármat. A
@@ -105,8 +109,8 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   > játékot. Windowson és Wine alatt fut.
 - **Highlights:**
   - A telepítés egy átmeneti másolatba megy: hiba esetén a játék ép marad
-  - Hashlista őrzi az eredeti állapotot, így látszik a külső módosítás
-  - A modkönyvtár saját forkja 46 helyett 15 s alatt menti a textúrákat
+  - A játékfájlok hashe minden deploy előtt kiszűri a külső módosítást
+  - A profil minden választ rögzít, így a deploy nem kérdez semmit
   - Mezőnként ellenőrzi az ütközést, így két mod osztozhat egy fájlon
   - Modszkript nem írhat a játékon kívülre; a kockázatos parancs tiltott
 - **Technologies:**
@@ -116,17 +120,18 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 4. DotNetObd
 
 - **Tagline:** Élő OBD-II műszerfal az autómhoz
-- **Stat:** 1 kérés / Egyszerre, így ütemez
+- **Stat:** 2 s → 200 ms / Fogyasztásmérés gyorsításkor
+- **Started:** 2026. március óta
 - **Description:**
   > Böngészős műszerfal az autóm élő adataihoz, amelyeket egy ELM327 adapter olvas ki
   > Bluetoothon vagy soros porton. Az adapter egyszerre egy kérésre válaszol, ezért egy ütemezés
   > dönti el, mit és milyen gyakran kérdezzen le: a fordulatszámot másodpercenként többször, a
   > hűtővizet néhány másodpercenként. Vezetés közben a fogyasztást is kiszámolja.
 - **Highlights:**
-  - Ha egy érték megugrik, a hozzá kötött adatokat gyakrabban kéri le
+  - Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna
   - A szimulátor a valódi ütemezést futtatja: teszteléshez nem kell autó
   - Lassú böngészőfül a legfrissebb értéket kapja, nem a lemaradást
-  - Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna
+  - A módosított ütemezés azonnal érvényes, újraindítás nélkül
   - Ha megszakad a kapcsolat az adapterrel, magától újracsatlakozik
 - **Technologies:**
   - **.NET:** A mag egy .NET 10 könyvtár, egyetlen csomagja a System.IO.Ports. Kezeli az ELM327 soros kapcsolatot, a típusos PID-eket (fordulatszám, sebesség, hűtővíz, MAF, fogyasztás) és egy ütemezést, amely a PID-eket lekérdezési gyakoriság szerint csoportosítja. Egy Roslyn analyzer figyelmeztet, ha az ütemezésből hiányzik egy számított érték egyik PID-je.
@@ -140,7 +145,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 - **Heading:** Kisebb projektek
 - **Items:**
   - **plasma-snow:** Havazó háttérkép KDE Plasma 6-hoz. Egyetlen GPU-menetben rajzol, és megáll, ha egy ablak eltakarja az asztalt. (QML · GLSL)
-  - **Gameplay Time Tracker:** Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. Több mint 1200 letöltés. (C# · WPF)
+  - **Gameplay Time Tracker:** Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. (C# · WPF) Figure: 1200+ letöltés
 
 ---
 
@@ -148,10 +153,10 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 
 - **Title:** Amivel dolgozom
 - **Groups:**
-  - **Nyelvek:** C#, Python, Go, TypeScript, JavaScript, Java, SQL
+  - **Nyelvek:** C#, Python, Go, TypeScript, JavaScript, SQL
   - **Backend:** ASP.NET, FastAPI, Go net/http, REST, WebSocket, Server-Sent Events
   - **Frontend és asztali:** Vue 3, Pinia, Tailwind CSS, PrimeVue, WPF, Tauri
-  - **AI:** LangChain, LLM-integráció, Prompt engineering, Helyi LLM-ek
+  - **AI:** LangChain, LLM-integráció, Prompt engineering, MCP-szerverek, Helyi LLM-ek
   - **Infrastruktúra és tesztelés:** Docker, Linux, Google Cloud, GitHub Actions, Prometheus, Grafana, SQLite, pytest, Playwright, xUnit
 
 ---

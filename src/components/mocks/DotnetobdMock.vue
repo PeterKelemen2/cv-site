@@ -3,9 +3,10 @@
 // drive: idle, pull away through four gears, cruise, brake back to idle. The cluster and
 // its colours follow the dashboard's own gauges (see obd/); the starfield behind it warps
 // with the speed through the dashboard's own fan curve. The car brand's wordmark that fades
-// in on the RPM face is replaced by a neutral pulse emblem. Labels are skeleton bars; the
-// gauges keep their numbers.
+// in on the RPM face is replaced by a neutral pulse emblem. The gauges' unit text and the
+// data panel's labels are the dashboard's own words (src/data/mocks/dotnetobd.js).
 import { reactive, ref } from 'vue'
+import labels from '@/data/mocks/dotnetobd'
 import ObdGauge from './obd/ObdGauge.vue'
 import ObdBarGauge from './obd/ObdBarGauge.vue'
 import { useMockStage, clamp01, ease } from './useMockStage'
@@ -193,22 +194,10 @@ const { rootEl, stageEl, stageStyle, start, stop, seek } = useMockStage({
   },
 })
 
-// Label widths for the data panel (two columns of five).
+// The data panel's rows, two columns of five, as the dashboard writes them: "Label: value unit".
 const panel = [
-  [
-    ['warp', 34],
-    ['coolant', 52],
-    ['intake', 78],
-    ['rpm', 28],
-    ['speed', 42],
-  ],
-  [
-    ['throttle', 56],
-    ['maf', 28],
-    ['load', 78],
-    ['fuel', 66],
-    ['pids', 104],
-  ],
+  ['warp', 'coolant', 'intake', 'rpm', 'speed'],
+  ['throttle', 'maf', 'load', 'fuel', 'pids'],
 ]
 const fmt = {
   warp: () => warp.value.toFixed(1),
@@ -239,7 +228,9 @@ const fmt = {
             :tick-step="45"
             :minor-tick-count="3"
             :highlight="[90]"
-            :unit-width="86"
+            :unit="labels.gauges.intake"
+            :unit-size="31"
+            compact
             :size="235"
           />
           <ObdGauge
@@ -249,19 +240,27 @@ const fmt = {
             :tick-step="45"
             :minor-tick-count="3"
             :highlight="[90]"
-            :unit-width="96"
+            :unit="labels.gauges.coolant"
+            :unit-size="31"
+            compact
             :size="235"
           />
         </div>
 
         <div class="flex flex-col items-center gap-4">
-          <ObdBarGauge :value="live.throttle" :redline="80" show-value :unit-width="62" />
+          <ObdBarGauge
+            :value="live.throttle"
+            :redline="80"
+            show-value
+            :unit="labels.bars.throttle"
+            :unit-size="24"
+          />
           <ObdGauge
             :value="live.rpm"
             :max="7"
             :multiplier="1000"
             :redline="6"
-            :unit-width="70"
+            :unit="labels.gauges.rpm"
             :size="500"
           >
             <template #default="{ cx, cy }">
@@ -288,7 +287,13 @@ const fmt = {
         </div>
 
         <div class="flex flex-col items-center gap-4">
-          <ObdBarGauge :value="live.fuel" :redline="20" direction="low" :unit-width="76" />
+          <ObdBarGauge
+            :value="live.fuel"
+            :redline="20"
+            direction="low"
+            :unit="labels.bars.fuel"
+            :unit-size="24"
+          />
           <ObdGauge
             :value="live.speed"
             :max="220"
@@ -296,7 +301,7 @@ const fmt = {
             :tick-step="20"
             :minor-tick-count="4"
             :highlight="[50, 90]"
-            :unit-width="40"
+            :unit="labels.gauges.speed"
             :size="500"
           />
         </div>
@@ -308,7 +313,9 @@ const fmt = {
             :redline="80"
             :tick-step="20"
             :minor-tick-count="2"
-            :unit-width="56"
+            :unit="labels.gauges.maf"
+            :unit-size="31"
+            compact
             :decimals="2"
             :size="235"
           />
@@ -318,7 +325,9 @@ const fmt = {
             :redline="80"
             :tick-step="20"
             :minor-tick-count="2"
-            :unit-width="70"
+            :unit="labels.gauges.throttle"
+            :unit-size="31"
+            compact
             :size="235"
           />
         </div>
@@ -327,18 +336,14 @@ const fmt = {
       <!-- the data panel: connection, snapshot time and the raw values -->
       <div class="panel">
         <div class="flex items-center gap-3">
-          <span class="pill"
-            ><i /><span class="bar" style="width: 64px; background: #4ade80"
-          /></span>
-          <span class="num muted">{{ snapshot }}</span>
-          <span class="bar" style="width: 18px" />
+          <span class="pill"><i />{{ labels.status }}</span>
+          <span class="num muted">{{ snapshot }} {{ labels.ms }}</span>
         </div>
         <div class="grid grid-cols-2 gap-x-10 gap-y-[7px]">
           <div v-for="(col, c) in panel" :key="c" class="flex flex-col gap-[7px]">
-            <span v-for="[key, w] in col" :key="key" class="flex items-center gap-2">
-              <span class="bar" :style="{ width: `${w}px` }" />
-              <span class="num muted">{{ fmt[key]() }}</span>
-            </span>
+            <span v-for="key in col" :key="key" class="num muted"
+              >{{ labels.panel[key][0] }}: {{ fmt[key]() }} {{ labels.panel[key][1] }}</span
+            >
           </div>
         </div>
       </div>
@@ -373,24 +378,25 @@ const fmt = {
 .pill {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  color: #4ade80;
+  font-family: 'Barlow', 'Rajdhani', var(--font-mono), monospace;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 .pill i {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #4ade80;
   box-shadow: 0 0 6px #4ade80;
 }
-.bar {
-  display: block;
-  height: 7px;
-  border-radius: 2px;
-  background: rgb(148 163 184 / 0.55);
-}
 .num {
   font-family: 'Barlow', 'Rajdhani', var(--font-mono), monospace;
-  font-size: 15px;
+  font-size: 24px;
+  line-height: 1.2;
+  white-space: nowrap;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }

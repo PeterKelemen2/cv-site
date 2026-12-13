@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import ProjectMock from '@/components/ProjectMock.vue'
-import { GithubMark, Tag } from '@/icons'
+import { Calendar, GithubMark, Tag } from '@/icons'
 import { useRelease } from '@/components/releases'
 import pythonIcon from '@/assets/tech/python.svg'
 import vueIcon from '@/assets/tech/vue.svg'
@@ -119,9 +119,16 @@ const panelId = computed(() => `${props.project.slug}-tech`)
     </header>
 
     <!-- the description, across the full width: what the project is comes first -->
-    <p class="plate mb-8 p-6 leading-relaxed md:px-8 md:text-[1.0625rem] lg:text-base">
-      {{ project.description }}
-    </p>
+    <div class="plate mb-8 p-6 md:px-8">
+      <p class="leading-relaxed md:text-[1.0625rem] lg:text-base">{{ project.description }}</p>
+      <!-- when it started, under a rule, like the location line under the hero intro -->
+      <p
+        class="mt-4 flex items-center gap-2 border-t border-plate-rule pt-3 text-[0.95rem] font-semibold text-ink-soft"
+      >
+        <Calendar class="size-4" />
+        <span>{{ project.started }}</span>
+      </p>
+    </div>
 
     <!-- visual (2/3) and key points (1/3); the sides swap on alternate cards -->
     <div class="grid gap-x-8 gap-y-10 md:grid-cols-3">

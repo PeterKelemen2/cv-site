@@ -18,6 +18,7 @@ Where each section lives in the code:
 | Page meta | `index.html` (`hu/index.html` for Hungarian) |
 | Navbar, hero, section headings, skills, contact, footer | `src/data/site.js` |
 | Projects and smaller projects | `src/data/projects.js` |
+| The real UI labels inside each mockup (English on both pages) | `src/data/mocks/<slug>.js` |
 
 Writing rules for this site:
 
@@ -32,7 +33,7 @@ Writing rules for this site:
 ## Page meta (`index.html`)
 
 - **Title:** Péter Kelemen | petidev
-- **Description:** Péter Kelemen, mid-level software developer. Projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
+- **Description:** Péter Kelemen, software developer. Projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
 - **Open Graph / Twitter title:** same as the title
 - **Open Graph / Twitter description:** same as the description
 - **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
@@ -69,8 +70,8 @@ Writing rules for this site:
 ## Hero (`#home`)
 
 - **Heading:** Péter Kelemen
-- **Role line:** Mid-level software developer: desktop apps, backends and web UIs in C#,
-  Python, Go and Vue.
+- **Role line:** Software developer: desktop apps, backends and web UIs in C#, Python, Go
+  and Vue.
 - **Buttons** (under the role line, before the intro, so they show on a laptop screen), in two
   rows. First row:
   - GitHub → `https://github.com/PeterKelemen2`
@@ -81,14 +82,15 @@ Writing rules for this site:
   - See projects (with a down arrow icon) → scrolls to `#projects`
   - Email me → `mailto:peter.kelemen456@gmail.com`
 - **Intro:**
-  > At work I do full-stack, DevOps and AI engineering: web apps in Python and Vue, LLM
-  > features with LangChain that automate business processes, and their deployment to Google
-  > Cloud. In my own time I build the tools I want for my media server, my home network, my car
-  > and the racing games I grew up with.
-- **Location line:** Remote, from Hungary (CET)
+  > At work I do full-stack and DevOps: web apps in Python and Vue, deployed to Google Cloud,
+  > and now and then AI features such as chatbots and MCP servers. In my own time I build the
+  > tools I want for my media server, my home network, my car and the racing games I grew up
+  > with.
+- **Location line:** Remote, from Debrecen, Hungary (CET)
 - **The board:** the four projects hang beside the text as still previews of their UI, each
-  with its number and name (01 Reframe, 02 VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd).
-  A preview plays while it is hovered or focused. The number and name link to the card
+  with its number and name and, on a plate under them, its tagline (01 Reframe, 02
+  VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd; the taglines are the cards' own). A preview
+  plays while it is hovered or focused. The number, name and tagline link to the card
   (`#reframe`, `#vortexdl`, `#bmm`, `#dotnetobd`).
   - **Preview button:** a click on a preview opens the large preview. Hover and focus show an
     enlarge icon. Screen reader label: "Enlarge preview: <project name>".
@@ -97,8 +99,9 @@ Writing rules for this site:
   play/pause button as the cards) and two buttons:
   - See the project (with a down arrow icon) → closes the dialog and scrolls to `#<slug>`
   - Close (an X icon; Esc and a click outside also close it)
-- **Rail:** "Smaller projects", then the two names (plasma-snow, Gameplay Time Tracker).
-  Each one links to the smaller projects list (`#smaller`).
+- **Rail:** "Smaller projects", then the two names (plasma-snow, Gameplay Time Tracker), with
+  Gameplay Time Tracker's downloads after its name in bold: "Gameplay Time Tracker · 1,200+
+  downloads". Each one links to the smaller projects list (`#smaller`).
 
 ---
 
@@ -117,7 +120,9 @@ with a short label under it) and a GitHub link.
   are skipped; pre-releases count. A project with no release shows nothing. Today: Reframe
   v0.10.0, BlackBox Mod Manager v0.1.0-alpha.5, plasma-snow v0.2.0, Gameplay Time Tracker
   v2.0.0.
-Under them is the description, across the full width. Under the description are two columns:
+Under them is the description, across the full width, on a plate. At the bottom of that plate,
+under a thin rule, a calendar icon and the month of the project's first commit ("Since Oct
+2026"). Under the description are two columns:
 an animated mockup of the project's UI (two thirds of the width) and, next to it, the
 highlights (under "Highlights") and the technologies (under "Built with", with the hint
 "Click one for details" beside it). The mockup is on the left on the 1st and 3rd card and on
@@ -135,7 +140,9 @@ label ("Enlarge preview: <project name>").
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
-- **Stat:** 1 episode / Sets up the whole season
+- **Stat:** < 50 ms / Track edit, no file rewrite (an in-place edit of the MKV header takes
+  1 to 45 ms, Reframe decision 0080)
+- **Started:** Since Oct 2026
 - **Description:**
   > I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's
   > presets and adds what HandBrake lacks: set up one episode and apply it to the season, check
@@ -143,12 +150,15 @@ label ("Enlarge preview: <project name>").
   > Linux and Windows, or in Docker.
 - **Highlights:**
   - Tracks match by language and role, so a reordered episode still works
-  - Fixing a track name rewrites only the MKV header, not the whole file
+  - A season grid shows which episode differs, such as a missing dub
   - Hung FFmpeg runs are killed with their process tree, freeing the queue
   - A fake FFmpeg injects faults, so the error paths are tested too
   - A choice of FFmpeg builds lets older NVIDIA cards keep GPU encoding
-- **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
-  bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
+- **Preview:** a scaled replica of the Reframe workspace in its dark theme. Real labels from
+  Reframe's English UI: Workspace and Queue on the nav rail, the Summary and Dimensions tabs,
+  Crop, Crop mode with Automatic / Conservative / None / Manual, Preview, Programme, the "Add
+  12 episodes to queue" button, and the Queue title with its Start button. The rest stays
+  skeleton bars. A pointer opens Dimensions and picks automatic crop (the crop lines
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
   the Queue badge counts to 12), then opens the queue and starts it. The programme playhead
   sweeps the coloured lanes the whole time. The loop takes 16 seconds.
@@ -172,6 +182,7 @@ label ("Enlarge preview: <project name>").
 - **Tagline:** Self-hosted front end for yt-dlp
 - **GitHub:** https://github.com/PeterKelemen2/VortexDL
 - **Stat:** 270 → 14 MB / Image, Python to Go
+- **Started:** Since May 2026
 - **Description:**
   > A web app for my home network that downloads videos and playlists with yt-dlp. Paste a
   > link, pick a quality, and the file comes to your browser or goes straight into the media
@@ -182,13 +193,16 @@ label ("Enlarge preview: <project name>").
   - A restart loses no jobs: the queue is a SQLite table
   - yt-dlp runs behind a proxy, so links can't reach my home network
   - ffmpeg is built without networking, so it cannot get around the proxy
-  - Every change is audited; a test fails if an endpoint skips it
-- **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
-  skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
-  download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
-  and fills up (the wash is lit up to the progress) until it is ready. Then the pointer
-  clicks Save file and a toast confirms it. Under it, a playlist keeps downloading, next to
-  a job saved to a server folder and a failed one. The loop takes 14.5 seconds.
+  - A security change can't succeed without its line in the audit log
+- **Preview:** a scaled replica of the VortexDL download page in its dark theme. The key
+  labels are VortexDL's own words: the form's "Download" heading, "Paste", the qualities from
+  Best to 360p, "Start download", "Your downloads", the job states "Downloading", "Ready" and
+  "Failed", and "Save file". Everything else is drawn as skeleton bars. A pointer pastes a
+  link, picks 1080p and starts the download. The new job slides into "Your downloads", gets
+  its thumbnail and colour wash, and fills up (the wash is lit up to the progress) until it is
+  ready. Then the pointer clicks Save file (the real app shows no toast after it, so neither
+  does the replica). Under it, a playlist keeps downloading, next to a job saved to a server
+  folder and a failed one. The loop takes 14.5 seconds.
 - **Technologies:**
   - **Go:** The server is one Go binary: the HTTP API, sessions with argon2id password
     hashes, the job workers that run yt-dlp, and the yt-dlp version manager. It replaced a
@@ -207,7 +221,8 @@ label ("Enlarge preview: <project name>").
 - **Slug:** bmm
 - **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Stat:** 3 → 1 / Mod formats, one tool
+- **Stat:** 46 → 15 s / Texture saves, my fork
+- **Started:** Since Aug 2026
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
   > Undercover. Their mods come in three formats, and no manager handled all of them. Profiles
@@ -215,13 +230,16 @@ label ("Enlarge preview: <project name>").
   > Windows and under Wine.
 - **Highlights:**
   - Installs go to a staging copy: a failure never breaks the game
-  - Vanilla is a hash list, checked before each deploy for outside edits
-  - My fork of the modding library saves textures in 15 s, not 46
+  - Game files are hashed, so a deploy catches edits by other tools
+  - A profile holds every answer, so a deploy asks no questions
   - Conflicts are checked per field, so two mods can share a file
   - A mod script can't write outside the game; risky commands are refused
 - **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
-  skeleton bars in place of words and Most Wanted's colours glowing from the top-left
-  corner. A pointer drags a Binary mod up the load order (the row it leaves becomes a
+  Most Wanted's colours glowing from the top-left corner. It shows the app's own English
+  labels: the game (Need for Speed Most Wanted) and profile (Default), the tabs (Mod, Mod
+  options, Loader, Conflicts, Log), each mod's kind (ASI or Binary), the amber "Changes not
+  deployed yet." note and the Cancel, Deploy and Revert to vanilla buttons. Mod names, options
+  and log lines stay skeleton bars. A pointer drags a Binary mod up the load order (the row it leaves becomes a
   dashed slot and a copy follows the pointer), switches a mod off, opens the Log tab and
   clicks Deploy. While the deploy runs, a Cancel button shows, Deploy spins and the log
   fills; when it ends, the amber "not deployed yet" note goes away. The loop takes 16
@@ -239,20 +257,24 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Stat:** 1 request / At a time, so it schedules
+- **Stat:** 2 s → 200 ms / Fuel reads when RPM jumps (the README's schedule: fuel data every
+  2 s, moved to the 200 ms group for 3 s when RPM rises sharply)
+- **Started:** Since Mar 2026
 - **Description:**
   > A browser dashboard for live data from my car, read through an ELM327 adapter over
   > Bluetooth or serial. The adapter answers one request at a time, so a schedule decides
   > what to ask for and how often: RPM several times a second, coolant every few seconds. It
   > also works out fuel use while I drive.
 - **Highlights:**
-  - When a value jumps, the readings tied to it are polled faster
+  - A Roslyn analyzer flags a broken poll schedule before it ever runs
   - The simulator runs the real schedule: no car needed to test
   - A slow browser tab gets the newest value, never a backlog
-  - A Roslyn analyzer flags a broken poll schedule before it ever runs
+  - An edited poll schedule takes effect at once, with no restart
   - The link to the adapter reconnects on its own when it drops
-- **Preview:** a scaled replica of the DotNetObd dashboard, with skeleton bars in place of
-  labels (the gauges keep their numbers). It plays a simulated drive: idle, pull away
+- **Preview:** a scaled replica of the DotNetObd dashboard with its own words: the gauges'
+  units (×1000 RPM, km/h, Coolant Temp °C, Intake Temp °C, MAF g/s, Throttle %), the Throttle %
+  and Fuel Level % bars, and the data panel's "Connected" status and rows (Warp, Coolant,
+  Intake Temp, RPM, Speed, Throttle, MAF, Engine Load, Fuel Level, PIDs in snapshot). It plays a simulated drive: idle, pull away
   through four gears, cruise, then brake back to idle. The RPM, speed, coolant, intake,
   MAF and throttle gauges, the throttle and fuel bars and the data panel follow the drive,
   and the starfield behind them warps with the speed. A neutral pulse emblem fades in on
@@ -277,12 +299,14 @@ label ("Enlarge preview: <project name>").
 Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Heading:** Smaller projects (no intro line: the arrow on each tag says it links to GitHub)
-- **Items:** each one also shows its latest release tag after the tech (the same GitHub
+- **Items:** Gameplay Time Tracker shows its downloads as a large figure under its name:
+  "1,200+" and "downloads" (GitHub release downloads, 1,238 in December 2026). Each one also
+  shows its latest release tag after the tech (the same GitHub
   release as on the project cards, as text only, since the whole item is a link).
   | Name | Text | Tech | Link |
   | --- | --- | --- | --- |
   | plasma-snow | A snowfall wallpaper for KDE Plasma 6. It draws in one GPU pass and stops when a window covers the desktop. | QML · GLSL | https://github.com/PeterKelemen2/plasma-snow |
-  | Gameplay Time Tracker | My first serious project, from 2024: it tracks play time per game and backs up saves. Over 1,200 downloads. | C# · WPF | https://github.com/PeterKelemen2/GameplayTimeTracker |
+  | Gameplay Time Tracker | My first serious project, from 2024: it tracks play time per game and backs up saves. | C# · WPF | https://github.com/PeterKelemen2/GameplayTimeTracker |
 
 ---
 
@@ -290,10 +314,10 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Title:** Tools I use
 - **Groups:**
-  - **Languages:** C#, Python, Go, TypeScript, JavaScript, Java, SQL
+  - **Languages:** C#, Python, Go, TypeScript, JavaScript, SQL
   - **Backend:** ASP.NET, FastAPI, Go net/http, REST, WebSocket, Server-Sent Events
   - **Frontend and desktop:** Vue 3, Pinia, Tailwind CSS, PrimeVue, WPF, Tauri
-  - **AI:** LangChain, LLM integration, Prompt engineering, Local LLMs
+  - **AI:** LangChain, LLM integration, Prompt engineering, MCP servers, Local LLMs
   - **Infrastructure and testing:** Docker, Linux, Google Cloud, GitHub Actions, Prometheus, Grafana, SQLite, pytest, Playwright, xUnit
 
 ---

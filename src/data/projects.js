@@ -14,8 +14,8 @@ export const projects = [
       'Videókonvertáló sorozatokhoz és filmekhez',
     ),
     stat: {
-      value: L('1 episode', '1 epizód'),
-      label: L('Sets up the whole season', 'Beállítja az egész évadot'),
+      value: '< 50 ms',
+      label: L('Track edit, no file rewrite', 'Sávjavítás újraírás nélkül'),
     },
     description: L(
       "I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's presets and adds what HandBrake lacks: set up one episode and apply it to the season, check the crop before you encode, and edit track names and languages. It runs as a desktop app on Linux and Windows, or in Docker.",
@@ -27,8 +27,8 @@ export const projects = [
         'Nyelv és szerep szerint párosít sávot, így a más sorrend sem gond',
       ),
       L(
-        'Fixing a track name rewrites only the MKV header, not the whole file',
-        'Sávnév javításakor csak az MKV fejléce íródik át, nem az egész fájl',
+        'A season grid shows which episode differs, such as a missing dub',
+        'Táblázat jelzi az eltérő epizódot, például ha hiányzik a szinkron',
       ),
       L(
         'Hung FFmpeg runs are killed with their process tree, freeing the queue',
@@ -44,6 +44,8 @@ export const projects = [
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/reframe',
+    // The month of the first commit, shown beside the tagline.
+    started: L('Since Oct 2026', '2026. október óta'),
     technologies: [
       {
         name: 'Python',
@@ -105,11 +107,13 @@ export const projects = [
         'Az ffmpeg hálózat nélkül fordul, így nem kerülheti meg a proxyt',
       ),
       L(
-        'Every change is audited; a test fails if an endpoint skips it',
-        'Minden változás naplózva; ha egy végpont kihagyja, elbukik egy teszt',
+        "A security change can't succeed without its line in the audit log",
+        'Biztonsági változás nem mehet végbe naplóbejegyzés nélkül',
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/VortexDL',
+    // The month of the first commit, shown beside the tagline.
+    started: L('Since May 2026', '2026. május óta'),
     technologies: [
       {
         name: 'Go',
@@ -139,8 +143,8 @@ export const projects = [
     slug: 'bmm',
     tagline: L('Mod manager for six Need for Speed games', 'Modkezelő hat Need for Speed játékhoz'),
     stat: {
-      value: '3 → 1',
-      label: L('Mod formats, one tool', 'Modtípus, egy kezelő'),
+      value: '46 → 15 s',
+      label: L('Texture saves, my fork', 'Textúramentés, saját fork'),
     },
     description: L(
       'A mod manager for the six Need for Speed games that EA Black Box made, from Underground to Undercover. Their mods come in three formats, and no manager handled all of them. Profiles keep the mods and their order, and Revert puts the game back to vanilla. It runs on Windows and under Wine.',
@@ -152,12 +156,12 @@ export const projects = [
         'A telepítés egy átmeneti másolatba megy: hiba esetén a játék ép marad',
       ),
       L(
-        'Vanilla is a hash list, checked before each deploy for outside edits',
-        'Hashlista őrzi az eredeti állapotot, így látszik a külső módosítás',
+        'Game files are hashed, so a deploy catches edits by other tools',
+        'A játékfájlok hashe minden deploy előtt kiszűri a külső módosítást',
       ),
       L(
-        'My fork of the modding library saves textures in 15 s, not 46',
-        'A modkönyvtár saját forkja 46 helyett 15 s alatt menti a textúrákat',
+        'A profile holds every answer, so a deploy asks no questions',
+        'A profil minden választ rögzít, így a deploy nem kérdez semmit',
       ),
       L(
         'Conflicts are checked per field, so two mods can share a file',
@@ -169,6 +173,8 @@ export const projects = [
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/BlackBoxModManager',
+    // The month of the first commit, shown beside the tagline.
+    started: L('Since Aug 2026', '2026. augusztus óta'),
     technologies: [
       {
         name: '.NET',
@@ -191,8 +197,8 @@ export const projects = [
     slug: 'dotnetobd',
     tagline: L('Live OBD-II dashboard for my car', 'Élő OBD-II műszerfal az autómhoz'),
     stat: {
-      value: L('1 request', '1 kérés'),
-      label: L('At a time, so it schedules', 'Egyszerre, így ütemez'),
+      value: '2 s → 200 ms',
+      label: L('Fuel reads when RPM jumps', 'Fogyasztásmérés gyorsításkor'),
     },
     description: L(
       'A browser dashboard for live data from my car, read through an ELM327 adapter over Bluetooth or serial. The adapter answers one request at a time, so a schedule decides what to ask for and how often: RPM several times a second, coolant every few seconds. It also works out fuel use while I drive.',
@@ -200,8 +206,8 @@ export const projects = [
     ),
     features: [
       L(
-        'When a value jumps, the readings tied to it are polled faster',
-        'Ha egy érték megugrik, a hozzá kötött adatokat gyakrabban kéri le',
+        'A Roslyn analyzer flags a broken poll schedule before it ever runs',
+        'Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna',
       ),
       L(
         'The simulator runs the real schedule: no car needed to test',
@@ -212,8 +218,8 @@ export const projects = [
         'Lassú böngészőfül a legfrissebb értéket kapja, nem a lemaradást',
       ),
       L(
-        'A Roslyn analyzer flags a broken poll schedule before it ever runs',
-        'Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna',
+        'An edited poll schedule takes effect at once, with no restart',
+        'A módosított ütemezés azonnal érvényes, újraindítás nélkül',
       ),
       L(
         'The link to the adapter reconnects on its own when it drops',
@@ -221,6 +227,8 @@ export const projects = [
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/DotNetObd',
+    // The month of the first commit, shown beside the tagline.
+    started: L('Since Mar 2026', '2026. március óta'),
     technologies: [
       {
         name: '.NET',
@@ -260,10 +268,13 @@ export const otherProjects = [
   {
     name: 'Gameplay Time Tracker',
     text: L(
-      'My first serious project, from 2024: it tracks play time per game and backs up saves. Over 1,200 downloads.',
-      'Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. Több mint 1200 letöltés.',
+      'My first serious project, from 2024: it tracks play time per game and backs up saves.',
+      'Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket.',
     ),
     tech: 'C# · WPF',
+    // Release downloads on GitHub (1,238 in December 2026). Shown as a figure on the tag and the
+    // hero rail.
+    downloads: { value: L('1,200+', '1200+'), label: L('downloads', 'letöltés') },
     githubUrl: 'https://github.com/PeterKelemen2/GameplayTimeTracker',
   },
 ]

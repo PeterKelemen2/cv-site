@@ -52,7 +52,12 @@ const nameLines = hero.name.split(' ')
             <LinkedinMark class="size-5" />
             <span>{{ hero.linkedinButton }}</span>
           </a>
-          <a :href="cvUrl" target="_blank" rel="noopener" class="plate-button px-3.5 py-3 text-base">
+          <a
+            :href="cvUrl"
+            target="_blank"
+            rel="noopener"
+            class="plate-button px-3.5 py-3 text-base"
+          >
             <FileText class="size-5" />
             <span>{{ hero.cvButton }}</span>
           </a>
@@ -106,13 +111,21 @@ const nameLines = hero.name.split(' ')
               />
             </div>
           </div>
-          <a :href="`#${project.slug}`" class="mt-3 flex items-baseline gap-2.5 no-underline">
-            <span class="stencil text-lg md:text-2xl">{{
-              String(index + 1).padStart(2, '0')
-            }}</span>
+          <a :href="`#${project.slug}`" class="mt-3 flex flex-col gap-1.5 no-underline">
+            <span class="flex items-baseline gap-2.5">
+              <span class="stencil text-lg md:text-2xl">{{
+                String(index + 1).padStart(2, '0')
+              }}</span>
+              <span
+                class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
+                >{{ project.name }}</span
+              >
+            </span>
+            <!-- what the project is, so the board says what each tool does; it takes the tile's
+                 full width, so a narrow phone tile does not break it mid-word -->
             <span
-              class="stencil text-[0.8rem] leading-tight group-hover:underline md:text-[0.95rem]"
-              >{{ project.name }}</span
+              class="plate self-start px-2 py-0.5 text-[0.85rem] leading-snug font-semibold text-balance md:text-[0.9rem]"
+              >{{ project.tagline }}</span
             >
           </a>
         </li>
@@ -127,7 +140,10 @@ const nameLines = hero.name.split(' ')
             :key="item.name"
             href="#smaller"
             class="rail-tag plate px-2.5 py-1 text-sm font-semibold no-underline hover:underline"
-            >{{ item.name }}</a
+            >{{ item.name
+            }}<span v-if="item.downloads" class="font-extrabold">
+              · {{ item.downloads.value }} {{ item.downloads.label }}</span
+            ></a
           >
         </div>
       </div>

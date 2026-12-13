@@ -1,9 +1,10 @@
 <script setup>
 // A scaled replica of Reframe's workspace (dark theme) that plays one short workflow:
 // open Dimensions and turn on automatic crop, add the season to the queue, then start
-// the queue. Words are skeleton bars: at this scale real text would be about 6px.
-// Colours are Reframe's own dark tokens (DESIGN.md in the Reframe repo).
+// the queue. The words that tell that story are Reframe's own labels (src/data/mocks/reframe.js);
+// the rest are skeleton bars. Colours are Reframe's own dark tokens (DESIGN.md in the Reframe repo).
 import { ref } from 'vue'
+import labels from '@/data/mocks/reframe'
 import MockCursor from './MockCursor.vue'
 import { useMockStage, clamp01 } from './useMockStage'
 
@@ -96,7 +97,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <path d="M9 3v18M15 3v18" />
             </svg>
-            <span class="b b-mu" style="width: 32px; height: 3px" />
+            <span class="t t-rail">{{ labels.workspace }}</span>
           </div>
           <div
             :ref="target('navQueue')"
@@ -104,7 +105,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
             :class="{ 'is-active': view === 'queue' }"
           >
             <svg viewBox="0 0 24 24"><path d="M3 5h12M3 12h9M3 19h9M16 12l5 3.5-5 3.5z" /></svg>
-            <span class="b b-mu" style="width: 22px; height: 3px" />
+            <span class="t t-rail">{{ labels.queue }}</span>
             <span v-if="queued" class="rf-badge">{{ queued }}</span>
           </div>
           <div class="rf-rail__item">
@@ -218,7 +219,8 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
                       'is-active': (tab === 'summary' && i === 0) || (tab === 'dims' && i === 1),
                     }"
                   >
-                    <span class="b" :style="{ width: `${w}px` }" />
+                    <span v-if="i < 2" class="t">{{ i ? labels.dimensions : labels.summary }}</span>
+                    <span v-else class="b" :style="{ width: `${w}px` }" />
                   </span>
                 </div>
 
@@ -335,21 +337,18 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
                         <span class="rf-toggle" />
                       </div>
                     </div>
-                    <span class="rf-h mt-1"
-                      ><span class="b b-hi" style="width: 34px; height: 9px"
-                    /></span>
+                    <span class="rf-h mt-1"><span class="t t-h b-hi">{{ labels.crop }}</span></span>
                     <span class="flex items-center gap-1.5"
-                      ><span class="b b-hi" style="width: 58px" /><span class="rf-info"
+                      ><span class="t b-hi">{{ labels.cropMode }}</span><span class="rf-info"
                     /></span>
                     <span class="rf-seg rf-seg--lg">
-                      <span :ref="target('cropAuto')" :class="{ 'is-on': cropOn }"
-                        ><span class="b" style="width: 56px"
-                      /></span>
-                      <span><span class="b" style="width: 72px" /></span>
-                      <span :class="{ 'is-on': !cropOn }"
-                        ><span class="b" style="width: 28px"
-                      /></span>
-                      <span><span class="b" style="width: 40px" /></span>
+                      <span
+                        v-for="(mode, i) in labels.cropModes"
+                        :key="mode"
+                        :ref="i === 0 ? target('cropAuto') : undefined"
+                        :class="{ 'is-on': i === 0 ? cropOn : i === 2 && !cropOn }"
+                        ><span class="t">{{ mode }}</span></span
+                      >
                     </span>
                     <span
                       class="b b-mono rf-detect"
@@ -400,7 +399,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
               <!-- preview -->
               <aside class="rf-preview">
                 <div class="flex items-center justify-between">
-                  <span class="b b-hi" style="width: 52px; height: 9px" />
+                  <span class="t t-h b-hi">{{ labels.preview }}</span>
                   <span class="flex gap-3"
                     ><span class="rf-icon-box" /><span class="rf-icon-box"
                   /></span>
@@ -424,7 +423,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
                 </div>
 
                 <div class="flex items-center justify-between pt-1">
-                  <span class="b b-hi" style="width: 60px; height: 8px" />
+                  <span class="t t-h b-hi">{{ labels.programme }}</span>
                   <span class="b b-mono" style="width: 84px" />
                 </div>
                 <div class="rf-prog">
@@ -490,7 +489,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
             <footer class="rf-status">
               <span class="b b-mu" style="width: 74px" />
               <span class="b b-mu" style="width: 30px" />
-              <span class="b b-mono" style="width: 150px" />
+              <span class="b b-mono" style="width: 110px" />
               <span class="flex items-center gap-1"
                 ><span class="rf-info" /><span class="b b-hi" style="width: 30px"
               /></span>
@@ -506,9 +505,9 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
                 :ref="target('addBtn')"
                 class="rf-btn rf-btn--primary"
                 :class="{ 'is-pressed': queued > 0 && queued < 12 }"
-                style="width: 140px"
+                style="width: 180px"
               >
-                <span class="rf-plus" /><span class="b" style="width: 104px" />
+                <span class="rf-plus" /><span class="t">{{ labels.addEpisodes }}</span>
               </span>
               <span class="rf-btn rf-btn--dim" style="width: 52px"
                 ><span class="b b-mu" style="width: 26px"
@@ -520,7 +519,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
         <!-- queue -->
         <section v-else class="rf-queue">
           <div class="flex items-center gap-2.5 pb-6">
-            <span class="b b-hi" style="width: 46px; height: 10px" />
+            <span class="t t-title b-hi">{{ labels.queue }}</span>
             <span class="flex items-center gap-1.5 px-2">
               <span class="rf-run-dot" :class="{ 'is-on': running }" />
               <span class="b b-hi" :style="{ width: running ? '40px' : '44px' }" />
@@ -531,7 +530,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
               :class="running ? 'rf-btn--dim' : 'rf-btn--soft'"
               style="width: 58px"
             >
-              <span class="rf-play" /><span class="b b-hi" style="width: 24px" />
+              <span class="rf-play" /><span class="t b-hi">{{ labels.start }}</span>
             </span>
             <span class="rf-btn" :class="{ 'rf-btn--dim': !running }" style="width: 56px"
               ><span class="b b-hi" style="width: 26px"
@@ -587,6 +586,36 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
   display: flex;
   flex-direction: column;
   background: var(--ground);
+  color: var(--text);
+}
+
+/* real words: Reframe's labels, set in the site font (Reframe's Red Hat Text is not loaded
+   here). The line height is the height of the bar a word replaces, so the layout keeps its
+   size; the glyphs overflow it evenly. */
+.t {
+  display: block;
+  flex: none;
+  font: 500 13px/6px var(--font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.t-h {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 9px;
+}
+.t-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 10px;
+}
+.t-rail {
+  font-size: 9px;
+  line-height: 3px;
+  font-stretch: 80%;
+  color: var(--muted);
+}
+.rf-rail__item.is-active .t-rail {
   color: var(--text);
 }
 

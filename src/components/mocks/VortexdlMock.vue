@@ -1,11 +1,13 @@
 <script setup>
 // A scaled replica of VortexDL's download page (dark theme) that plays one short
 // workflow: paste a link, pick 1080p, start the download, watch the job come in and
-// fill, then save the file. Words are skeleton bars. Colours are VortexDL's own dark
+// fill, then save the file. The key labels are VortexDL's own words (src/data/mocks/vortexdl.js);
+// the rest are skeleton bars. Colours are VortexDL's own dark
 // tokens (DESIGN.md in the VortexDL repo): lead, panes, the navy form, the three app
 // glasses (cobalt, amber, ruby), and each job pane washed in its thumbnail's colours.
 import { ref } from 'vue'
 import MockCursor from './MockCursor.vue'
+import labels from '@/data/mocks/vortexdl'
 import { useMockStage, clamp01 } from './useMockStage'
 
 const CYCLE = 14.5
@@ -21,18 +23,12 @@ const CLICKS = [1.4, 2.6, 3.7, 10.6]
 const SUBMIT = 3.75
 const META = 4.5
 const DONE = 9.4
-const TOAST_FROM = 10.75
-const TOAST_TO = 13.2
-
-// Video qualities: Best, 2160p, 1080p, 720p, 480p, 360p (label bar widths).
-const qualities = [24, 30, 30, 26, 26, 26]
 
 const linked = ref(false)
 const quality = ref(0)
 const submitting = ref(false)
 const jobA = ref('none')
 const saving = ref(false)
-const toast = ref(false)
 
 function set(r, v) {
   if (r.value !== v) r.value = v
@@ -44,7 +40,6 @@ function apply(t, clock, stage) {
   set(submitting, t >= 3.7 && t < 3.95)
   set(jobA, t < SUBMIT ? 'none' : t < META ? 'start' : t < DONE ? 'down' : 'ready')
   set(saving, t >= 10.6 && t < 10.85)
-  set(toast, t >= TOAST_FROM && t < TOAST_TO)
 
   // The new job fills over its download; the playlist below creeps along.
   stage.style.setProperty('--pa', clamp01((t - META) / (DONE - META)).toFixed(4))
@@ -116,7 +111,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
         <!-- the form: where a download starts -->
         <div class="vx-window self-start">
           <section class="vx-pane vx-cobalt">
-            <span class="b b-ink" style="width: 104px; height: 14px" />
+            <span class="t t-title">{{ labels.formTitle }}</span>
             <span class="b b-form-muted mt-[7px]" style="width: 262px" />
 
             <span class="b b-ink mt-[16px]" style="width: 118px" />
@@ -129,7 +124,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                   <path d="M16 4h2a2 2 0 0 1 2 2v4M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
                   <rect x="12" y="12" width="9" height="9" rx="1" />
                 </svg>
-                <span class="b b-ink" style="width: 34px" />
+                <span class="t t-ink">{{ labels.paste }}</span>
               </span>
             </div>
 
@@ -154,12 +149,12 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
             <span class="b b-ink mt-[12px]" style="width: 46px" />
             <div class="vx-seg mt-[7px]">
               <span
-                v-for="(w, i) in qualities"
-                :key="i"
+                v-for="(q, i) in labels.qualities"
+                :key="q"
                 :ref="i === 2 ? target('quality') : undefined"
                 :class="{ 'is-on': quality === i }"
               >
-                <span class="b" :style="{ width: `${w}px` }" />
+                <span class="t">{{ q }}</span>
               </span>
             </div>
 
@@ -184,7 +179,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
               <svg viewBox="0 0 24 24" class="vx-ico">
                 <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
               </svg>
-              <span class="b" style="width: 104px" />
+              <span class="t t-btn">{{ labels.startDownload }}</span>
             </span>
 
             <div class="mt-[12px] flex items-center gap-2.5">
@@ -198,7 +193,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
         <div class="vx-window vx-queue">
           <div class="vx-bar">
             <div class="flex items-center gap-3">
-              <span class="b b-ink" style="width: 116px; height: 9px" />
+              <span class="t t-ink t-head">{{ labels.yourDownloads }}</span>
               <span class="b b-bar-muted ml-auto" style="width: 92px" />
               <span class="flex items-center gap-1.5">
                 <span class="vx-live" />
@@ -241,7 +236,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                             <circle cx="12" cy="12" r="9" />
                             <path d="M8.5 12l2.5 2.5 4.5-5" />
                           </svg>
-                          <span class="b b-ok" style="width: 132px" />
+                          <span class="t t-ok">{{ labels.ready }}</span>
                         </template>
                         <template v-else-if="jobA === 'down'">
                           <svg viewBox="0 0 24 24" class="vx-ico vx-amber">
@@ -249,7 +244,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                               d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"
                             />
                           </svg>
-                          <span class="b b-amber" style="width: 72px" />
+                          <span class="t t-amber">{{ labels.downloading }}</span>
                           <span class="b b-amber" style="width: 26px" />
                           <span class="b b-ink ml-auto" style="width: 44px" />
                         </template>
@@ -285,7 +280,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                       <svg viewBox="0 0 24 24" class="vx-ico">
                         <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
                       </svg>
-                      <span class="b" style="width: 50px" />
+                      <span class="t">{{ labels.saveFile }}</span>
                     </span>
                     <span v-else class="vx-btn vx-btn--outline">
                       <svg viewBox="0 0 24 24" class="vx-ico vx-ruby">
@@ -317,7 +312,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                     <svg viewBox="0 0 24 24" class="vx-ico vx-amber">
                       <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
                     </svg>
-                    <span class="b b-amber" style="width: 72px" />
+                    <span class="t t-amber">{{ labels.downloading }}</span>
                     <span class="b b-amber" style="width: 22px" />
                     <span class="b b-ink ml-auto" style="width: 48px" />
                   </div>
@@ -397,7 +392,7 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
                       <circle cx="12" cy="12" r="9" />
                       <path d="M12 8v4M12 16h0" />
                     </svg>
-                    <span class="b b-ruby" style="width: 40px" />
+                    <span class="t t-ruby">{{ labels.failed }}</span>
                   </div>
                   <span class="b b-ink b-title mt-[7px]" style="width: 168px" />
                   <span class="b b-muted mt-[7px]" style="width: 36px" />
@@ -423,15 +418,6 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
           </article>
         </div>
       </main>
-
-      <!-- toast after Save file -->
-      <div class="vx-toast" :class="{ 'is-on': toast }">
-        <svg viewBox="0 0 24 24" class="vx-ico vx-ok">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8.5 12l2.5 2.5 4.5-5" />
-        </svg>
-        <span class="b b-ink" style="width: 150px" />
-      </div>
 
       <MockCursor v-if="animated" ref="cursorEl" />
     </div>
@@ -501,6 +487,44 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
   color: var(--ok-text);
 }
 .b-ruby {
+  color: var(--ruby-text);
+}
+
+/* real words, on the key labels: same place and colour as the bars they replace */
+.t {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.t-ink {
+  color: rgb(243 241 236 / 0.92);
+}
+/* headings keep the bar's line height, so the rows below do not move */
+.t-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 14px;
+  color: var(--ink);
+}
+.t-head {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 9px;
+}
+.t-btn {
+  font-size: 16px;
+}
+.t-amber {
+  color: var(--amber-text);
+}
+.t-ok {
+  color: var(--ok-text);
+}
+.t-ruby {
   color: var(--ruby-text);
 }
 
@@ -929,32 +953,6 @@ const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, star
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .vx-slot .vx-job.is-new {
-  opacity: 1;
-  transform: none;
-}
-
-/* toast */
-.vx-toast {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: #17181c;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 10px 30px rgb(0 0 0 / 0.5);
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.vx-toast.is-on {
   opacity: 1;
   transform: none;
 }

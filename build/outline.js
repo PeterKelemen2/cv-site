@@ -55,7 +55,7 @@ ${list([
   const cards = projects.map(
     (project) => `<article id="${project.slug}">
 <h3>${text(project.name)}</h3>
-<p>${text(project.tagline)}</p>
+<p>${text(project.tagline)}. ${text(project.started)}</p>
 <p><strong>${text(project.stat.value)}</strong>: ${text(project.stat.label)}</p>
 <p>${text(project.description)}</p>
 <h4>${text(labels.highlights)}</h4>
@@ -68,7 +68,7 @@ ${list(project.features.map(text))}
 
   const smaller = `<section id="smaller">
 <h3>${text(projectsSection.otherTitle)}</h3>
-${list(otherProjects.map((item) => `${link(item.githubUrl, text(item.name), external)}: ${text(item.text)} (${text(item.tech)})`))}
+${list(otherProjects.map((item) => `${link(item.githubUrl, text(item.name), external)}: ${item.downloads ? `${text(item.downloads.value)} ${text(item.downloads.label)}. ` : ''}${text(item.text)} (${text(item.tech)})`))}
 </section>`
 
   const skills = `<section id="skills">

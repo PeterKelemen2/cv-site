@@ -127,6 +127,7 @@
   url: "github.com/PeterKelemen2/GameplayTimeTracker",
   dates: dates-helper(start-date: "Jul 2024", end-date: "Present"),
 )
+- Over 1,200 downloads on GitHub
 - Desktop app in C\# and WPF that tracks play time per game by monitoring processes, with themes that change at run time
 - SteamGridDB API integration for game artwork, and local image generation
 - Automated save backups, uploaded to a remote machine

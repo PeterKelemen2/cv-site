@@ -55,6 +55,10 @@ const otherReleases = otherProjects.map((item) => useRelease(item.githubUrl))
                   class="size-5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </span>
+              <span v-if="item.downloads" class="flex items-baseline gap-2">
+                <span class="stencil text-[1.75rem] normal-case">{{ item.downloads.value }}</span>
+                <span class="font-bold">{{ item.downloads.label }}</span>
+              </span>
               <span class="leading-snug">{{ item.text }}</span>
               <span
                 class="mt-auto flex items-center justify-between gap-3 pt-1 text-[0.8rem] font-bold tracking-[0.06em] text-ink-soft"

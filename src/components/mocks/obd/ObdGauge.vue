@@ -1,8 +1,8 @@
 <script setup>
 // A round gauge as DotNetObd's dashboard draws it (components/dashboard/BaseGauge.vue there):
 // a 270° arc whose fill follows the needle, a red redline zone with a glow, major and minor
-// ticks, a tapered needle with a drop shadow, and the digital value under the hub. The unit
-// text is a skeleton bar. The default slot draws on the face, under the needle.
+// ticks, a tapered needle with a drop shadow, the unit text and the digital value under the
+// hub. The default slot draws on the face, under the needle.
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -14,7 +14,11 @@ const props = defineProps({
   tickStep: { type: Number, default: 1 },
   minorTickCount: { type: Number, default: 5 },
   highlight: { type: Array, default: () => [] },
-  unitWidth: { type: Number, default: 60 },
+  // the unit text and its size in viewBox units (the face is 300 across)
+  unit: { type: String, default: '' },
+  unitSize: { type: Number, default: 18 },
+  // a long unit on a small face: narrower letters, no extra spacing
+  compact: { type: Boolean, default: false },
   decimals: { type: Number, default: 0 },
   size: { type: Number, default: 320 },
 })
@@ -121,6 +125,12 @@ const needlePath = roundedPolygon(
   3,
 )
 
+// The unit sits over the value; a large unit moves up to keep clear of it.
+const VALUE_Y = C + R * 0.68
+const unitY = computed(() =>
+  Math.min(C + R * 0.48, VALUE_Y - (FS * 1.35) / 2 - props.unitSize / 2 - 3),
+)
+
 const valueText = computed(() => props.value.toFixed(props.decimals))
 const tickColor = (t) => (t.hl ? NEEDLE_COLOR : t.red ? '#ef4444' : '#94a3b8')
 </script>
@@ -211,18 +221,21 @@ const tickColor = (t) => (t.hl ? NEEDLE_COLOR : t.red ? '#ef4444' : '#94a3b8')
         />
       </g>
 
-      <!-- the unit, as a skeleton bar -->
-      <rect
-        :x="C - unitWidth / 2"
-        :y="C + R * 0.48 - 3"
-        :width="unitWidth"
-        height="6"
-        rx="2"
-        fill="#475569"
-      />
       <text
         :x="C"
-        :y="C + R * 0.68"
+        :y="unitY"
+        text-anchor="middle"
+        dominant-baseline="central"
+        :font-size="unitSize"
+        font-weight="500"
+        :letter-spacing="compact ? '0.01em' : '0.12em'"
+        :class="['unit', { compact }]"
+      >
+        {{ unit }}
+      </text>
+      <text
+        :x="C"
+        :y="VALUE_Y"
         text-anchor="middle"
         dominant-baseline="central"
         :fill="inRedline ? '#ef4444' : '#e2e8f0'"
@@ -271,6 +284,18 @@ const tickColor = (t) => (t.hl ? NEEDLE_COLOR : t.red ? '#ef4444' : '#94a3b8')
 .num {
   font-family: 'DIN Alternate', 'Barlow', 'Rajdhani', var(--font-mono), monospace;
   font-variant-numeric: tabular-nums;
+}
+/* The dashboard's unit font (DIN Alternate, Barlow, Rajdhani), with the site's Archivo,
+   narrowed, where none of those is installed. A shade lighter than the dashboard's #475569,
+   so the unit reads at the card's scale. */
+.unit {
+  fill: #64748b;
+  font-family: 'DIN Alternate', 'Barlow', 'Rajdhani', var(--font-sans), sans-serif;
+  font-stretch: 75%;
+  white-space: nowrap;
+}
+.unit.compact {
+  font-stretch: 62%;
 }
 .red-glow {
   filter: drop-shadow(0 0 6px rgb(239 68 68 / 0.7));

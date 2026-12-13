@@ -1,11 +1,14 @@
 <script setup>
 // A scaled replica of BlackBox Mod Manager's main window (WPF, dark theme) that plays one
 // short workflow: drag a Binary mod up the load order, switch a mod off, open the log and
-// deploy. Words are skeleton bars. Colours, radii and sizes are the app's own tokens
-// (Theme/Colors.xaml and Theme/Metrics.xaml in the BMM repo); the corner glow is the
-// "Corner" hero look with Most Wanted's palette (Assets/GameImages/mw_colors.png).
+// deploy. The key words (game, profile, tabs, mod kinds, the pending note and the buttons)
+// are the app's own labels (src/data/mocks/bmm.js); the rest are skeleton bars. Colours,
+// radii and sizes are the app's own tokens (Theme/Colors.xaml and Theme/Metrics.xaml in the
+// BMM repo); the corner glow is the "Corner" hero look with Most Wanted's palette
+// (Assets/GameImages/mw_colors.png).
 import { ref, computed } from 'vue'
 import MockCursor from './MockCursor.vue'
+import labels from '@/data/mocks/bmm'
 import { useMockStage, clamp01, ease } from './useMockStage'
 
 const CYCLE = 16
@@ -32,16 +35,15 @@ const MOVES = [
 ]
 const CLICKS = [PRESS, DROP, 4.4, 5.9, 7.3]
 
-// Most Wanted's mods (the names are bars): name width, kind, and the detail line widths.
+// Most Wanted's mods (the names are bars): name width, kind, and the route line width.
 const mods = [
-  { id: 0, name: 196, kind: 18 },
-  { id: 1, name: 150, kind: 18 },
-  { id: 2, name: 176, kind: 18 },
-  { id: 3, name: 130, kind: 18 },
-  { id: 4, name: 168, kind: 34 },
-  { id: 5, name: 158, kind: 34, route: 92 },
+  { id: 0, name: 196, kind: 'asi' },
+  { id: 1, name: 150, kind: 'asi' },
+  { id: 2, name: 176, kind: 'asi' },
+  { id: 3, name: 130, kind: 'asi' },
+  { id: 4, name: 168, kind: 'binary' },
+  { id: 5, name: 158, kind: 'binary', route: 92 },
 ]
-const tabs = [24, 64, 38, 70, 22]
 const oldLog = [250, 196, 270, 180, 232]
 const newLog = [206, 248, 290, 226, 264, 214, 252, 176, 238]
 const options = [
@@ -143,12 +145,10 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
 
       <!-- the bar: game, profile, settings -->
       <div class="bm-bar">
-        <span class="bm-combo" style="width: 240px"
-          ><span class="b b-hi" style="width: 150px"
-        /></span>
+        <span class="bm-combo" style="width: 240px"><span class="t">{{ labels.game }}</span></span>
         <span class="bm-combo" style="width: 200px"
-          ><span class="b b-hi" style="width: 48px"
-        /></span>
+          ><span class="t">{{ labels.profile }}</span></span
+        >
         <span class="bm-icon-btn"><i class="bm-dots" /></span>
         <span class="bm-icon-btn ml-auto">
           <svg viewBox="0 0 24 24" class="bm-ico">
@@ -211,7 +211,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
               <span class="flex min-w-0 flex-col gap-[7px]">
                 <span class="b b-hi b-name" :style="{ width: `${m.name}px` }" />
                 <span class="flex items-center gap-[5px]">
-                  <span class="b b-hint" :style="{ width: `${m.kind}px` }" />
+                  <span class="t t-hint">{{ labels.kinds[m.kind] }}</span>
                   <i class="bm-sep" />
                   <span class="b b-hint" style="width: 62px" />
                   <i class="bm-sep" />
@@ -234,7 +234,7 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
               <span class="flex min-w-0 flex-col gap-[7px]">
                 <span class="b b-hi b-name" :style="{ width: `${mods[DRAG_ID].name}px` }" />
                 <span class="flex items-center gap-[5px]">
-                  <span class="b b-hint" :style="{ width: `${mods[DRAG_ID].kind}px` }" />
+                  <span class="t t-hint">{{ labels.kinds[mods[DRAG_ID].kind] }}</span>
                   <i class="bm-sep" />
                   <span class="b b-hint" style="width: 62px" />
                   <i class="bm-sep" />
@@ -251,13 +251,13 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
         <section class="bm-card bm-tabs-card">
           <div class="bm-tabs">
             <span
-              v-for="(w, i) in tabs"
+              v-for="(name, i) in labels.tabs"
               :key="i"
               :ref="i === 4 ? target('tabLog') : undefined"
               class="bm-tab"
               :class="{ 'is-on': (tab === 'options' && i === 1) || (tab === 'log' && i === 4) }"
             >
-              <span class="b" :style="{ width: `${w}px` }" />
+              <span class="t">{{ name }}</span>
             </span>
           </div>
 
@@ -311,20 +311,20 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
             <path d="M12 4l9 16H3z" />
             <path d="M12 10v4M12 17h0" />
           </svg>
-          <span class="b" style="width: 236px" />
+          <span class="t">{{ labels.pending }}</span>
         </span>
         <span v-if="deploying" class="bm-btn bm-btn--danger ml-auto"
-          ><span class="b" style="width: 42px"
-        /></span>
+          ><span class="t">{{ labels.cancel }}</span></span
+        >
         <span
           :ref="target('deployBtn')"
           class="bm-btn bm-btn--success"
           :class="{ 'ml-auto': !deploying }"
         >
           <i v-if="deploying" class="bm-spinner" />
-          <span class="b" style="width: 42px" />
+          <span class="t">{{ labels.deploy }}</span>
         </span>
-        <span class="bm-btn bm-btn--danger"><span class="b" style="width: 104px" /></span>
+        <span class="bm-btn bm-btn--danger"><span class="t">{{ labels.revert }}</span></span>
       </div>
 
       <!-- status bar: what the app does, and what the game directory holds -->
@@ -379,6 +379,22 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
   mask-image: radial-gradient(100% 100% at 0 0, #000 0%, rgb(0 0 0 / 0.55) 35%, transparent 80%);
   transform: scale(1.15);
   transform-origin: 0 0;
+}
+
+/* real words: the app's UI face (Inter), a step above its 13/11 px so they read on the card */
+.t {
+  display: block;
+  flex: none;
+  font:
+    15px/1 Inter,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.t-hint {
+  color: var(--text-2);
+  font-size: 14px;
 }
 
 /* skeleton words */
@@ -613,8 +629,8 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
 }
 .bm-tab {
   position: relative;
-  padding: 10px 8px 11px;
-  color: rgb(160 168 182 / 0.7);
+  padding: 6px 8px;
+  color: var(--text-2);
   transition: color 0.2s;
 }
 .bm-tab.is-on {
