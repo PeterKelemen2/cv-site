@@ -187,7 +187,10 @@ plays the loop only while `playing` is true (hover or focus).
 `ProjectMock` with `enlarge` (hero thumbnails and project cards) puts a button over the
 screen, under the title bar, that sets `viewing` in `src/components/viewer.js` to the slug.
 `HomeView` then renders `MockViewer.vue`, a modal `<dialog>` with the mockup at a fixed 3:2
-shape (the shape of the card mockups), as large as the window allows.
+shape (the shape of the card mockups), as large as the window allows. On a phone it fills the
+screen with the header as a column beside the mockup; held upright (portrait, under 768 px)
+the whole board is turned a quarter clockwise with a CSS transform, and the viewer provides
+`MOCK_ROTATED` so `useMockStage` maps the pointer's target positions back to the stage.
 
 Without `poster`, `ProjectMock` provides `MOCK_PAUSED` (a boolean ref) and shows a
 play/pause button in its title bar: `useMockStage` runs the loop while the mock is on

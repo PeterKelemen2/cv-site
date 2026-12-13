@@ -108,6 +108,10 @@ Writing rules for this site:
   play/pause button as the cards) and two buttons:
   - See the project (with a down arrow icon) → closes the dialog and scrolls to `#<slug>`
   - Close (an X icon; Esc and a click outside also close it)
+
+  On a phone the dialog fills the screen, and the number, name, tagline and buttons form a
+  column beside the mockup, so the mockup gets the long side. On a phone held upright the
+  whole dialog is turned a quarter clockwise: the visitor turns the phone to watch it.
 - **Rail:** "Smaller projects", then the two names (plasma-snow, Gameplay Time Tracker), with
   Gameplay Time Tracker's downloads after its name in bold: "Gameplay Time Tracker · 1,200+
   downloads". Each one links to the smaller projects list (`#smaller`).

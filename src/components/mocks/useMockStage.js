@@ -29,9 +29,14 @@ import { ref, computed, inject, watch, onMounted, onBeforeUnmount } from 'vue'
 // loop. Paused, the stage keeps the frame it was on. Under prefers-reduced-motion the loop
 // does not start by itself, but it plays when the parent sets the ref to false (the visitor
 // pressed play).
+//
+// Rotation: a parent that turns the mock a quarter turn clockwise with a CSS transform (the
+// large preview on a phone held upright) provides MOCK_ROTATED (a boolean ref), so the
+// pointer maps its targets' screen positions back to the stage.
 
 export const MOCK_POSTER = Symbol('mockPoster')
 export const MOCK_PAUSED = Symbol('mockPaused')
+export const MOCK_ROTATED = Symbol('mockRotated')
 
 const FADE = 0.6
 const CLICK = 0.4
@@ -54,6 +59,7 @@ export function useMockStage(options) {
 
   const poster = inject(MOCK_POSTER, null)
   const paused = inject(MOCK_PAUSED, null)
+  const rotated = inject(MOCK_ROTATED, null)
 
   const rootEl = ref(null)
   const stageEl = ref(null)
@@ -79,10 +85,12 @@ export function useMockStage(options) {
     if (el && root && el.isConnected) {
       const r = el.getBoundingClientRect()
       const s = root.getBoundingClientRect()
-      lastPos[name] = {
-        x: (r.left + r.width / 2 - s.left) / scale.value,
-        y: (r.top + r.height / 2 - s.top) / scale.value,
-      }
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      // turned a quarter clockwise, the stage's x runs down the screen and its y runs right to left
+      lastPos[name] = rotated?.value
+        ? { x: (cy - s.top) / scale.value, y: (s.right - cx) / scale.value }
+        : { x: (cx - s.left) / scale.value, y: (cy - s.top) / scale.value }
     }
     return lastPos[name] ?? targetPos('rest')
   }
