@@ -24,8 +24,8 @@ reach him. Success: a hiring manager emails him.
 Every project is a working tool he built because he wanted it himself: a video converter for
 his media server, a downloader for his home network, a mod manager for the racing games he
 grew up with, a live dashboard for his car. Each card proves it with a motion replica of the
-project's real UI and real numbers from the repos (for example VortexDL's 48 MB image and
-about 8 MB idle RAM). Another developer's portfolio could not truthfully copy these projects
+project's real UI and real numbers from the repos (for example VortexDL's image download, 270 MB in
+Python and 14 MB in Go). Another developer's portfolio could not truthfully copy these projects
 or numbers.
 
 ## Operating Context

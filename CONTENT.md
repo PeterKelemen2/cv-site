@@ -89,18 +89,18 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
   > metadata like in MKVToolNix, and check the crop before you encode. It runs as a desktop
   > app on Linux and Windows, or as a Docker container on a home server.
 - **Highlights:**
-  - Season mode applies one episode's setup to every matching file
-  - Shows codec names, bitrates, HDR and Dolby Vision before you pick
-  - Crop preview with an edge magnifier, checked across many frames
-  - Software and GPU encoders, with the FFmpeg command always visible
-  - A queue that survives restarts and is shared with the command line
+  - A single scheduler owns the SQLite queue, shared with the CLI
+  - Own Matroska header writer, so MKVToolNix is not needed at run time
+  - Every FFmpeg run has a timeout, a cancel and a process-tree kill
+  - About 8,500 Python tests, and a fake FFmpeg that injects faults
+  - 128 decision records: a change of plan is written down first
 - **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
   bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
   the Queue badge counts to 12), then opens the queue and starts it. The programme playhead
   sweeps the coloured lanes the whole time. The loop takes 16 seconds.
 - **Technologies:**
-  - **Python:** The core and the server are Python 3.13. The core reads the source files,
+  - **Python:** The core and the server are Python 3.14. The core reads the source files,
     plans each job and builds the FFmpeg command. The server is FastAPI, with a WebSocket for
     queue progress. The `reframe` command line uses the same core.
   - **Vue:** The UI is Vue 3 with TypeScript, Pinia and PrimeVue. The same build runs in the
@@ -120,15 +120,15 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
 - **GitHub:** https://github.com/PeterKelemen2/VortexDL
 - **Description:**
   > A web front end for yt-dlp on my home network. Paste a link, pick a quality, and the file
-  > downloads to your browser or goes into a folder of the media library. It just got a
-  > rewrite from Python to Go: the Docker image is about 25 times smaller, and the server uses
-  > about 8 MB of RAM when idle.
+  > downloads to your browser or goes into a folder of the media library. I rewrote it from
+  > Python to Go: the image download went from 270 MB to 14 MB, and the idle server uses about
+  > 20 MB of RAM.
 - **Highlights:**
-  - One Go binary with the Vue frontend inside, and one SQLite file
-  - Video or audio in any quality, single videos or whole playlists
-  - Loads no remote images: the server re-encodes every thumbnail
-  - Updates yt-dlp itself and checks each release's signed checksums
-  - Accounts for a small group, with sessions and an admin audit log
+  - yt-dlp updates pass an OpenPGP signature check in my own verifier
+  - Every yt-dlp run goes through a proxy that blocks private addresses
+  - The SQLite table is the job queue; cancel kills the process group
+  - A test fails if any write endpoint skips the audit log
+  - Its own static ffmpeg, which 47 test cases check during the build
 - **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
   skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
   download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
@@ -140,12 +140,13 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
     hashes, the job workers that run yt-dlp, and the yt-dlp version manager. It replaced a
     FastAPI, nginx and supervisord stack. The database migrates in place, so an old Python
     install upgrades with its data.
-  - **Vue:** The frontend is Vue 3 with Pinia and Tailwind CSS 4, built with Vite and embedded
-    in the Go binary. It follows jobs over a Server-Sent Events stream. It loads no remote
-    images: the server re-encodes the thumbnails and serves them itself.
-  - **Docker:** The image is distroless, with a small static ffmpeg that I build for it. It
-    runs read-only, as a non-root user, with all capabilities dropped. 48 MB, about 25 times
-    smaller than the Python image.
+  - **Vue:** The frontend is Vue 3 and Tailwind CSS 4, built with Vite and embedded in the Go
+    binary. Vue is its only runtime package: the router and the stores are local code. It
+    follows jobs over Server-Sent Events and loads no remote images: the server re-encodes the
+    thumbnails.
+  - **Docker:** The image starts from scratch, with a static ffmpeg that I build for it with
+    networking compiled out. It runs read-only, as a non-root user, with all capabilities
+    dropped. The download is 14 MB, down from 270 MB for the Python image.
 
 ### 3. BlackBox Mod Manager
 
@@ -154,15 +155,15 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
-  > Undercover. Their mods come in three formats, and no manager handled all of them. bmm
-  > installs mods into a staging copy of the game, verifies it, and only then swaps it into
-  > place. A failed install never touches the game.
+  > Undercover. Their mods come in three formats, and no manager handled all of them. A
+  > profile holds the mods, their order and options, and Revert puts the game back to
+  > vanilla. It runs on Windows and under Wine on Linux.
 - **Highlights:**
-  - Loose files, ASI plugins and Binary mods in one load order
-  - Profiles hold mods, order and options: a deploy asks no questions
-  - Revert puts the game back to its recorded vanilla state
-  - Edits game files in-process with my forks of Nikki and Endscript
-  - Self-updating Windows installer, and it runs under Wine on Linux
+  - A hard-linked staging copy is verified, then swapped in by two renames
+  - Vanilla state is an XxHash128 manifest, checked before each deploy
+  - My Nikki fork saves textures in parallel: 46 seconds down to 15
+  - Conflicts are found per field, not per file, and load order decides
+  - All 48 script commands are classified, and unsafe ones are refused
 - **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
   skeleton bars in place of words and Most Wanted's colours glowing from the top-left
   corner. A pointer drags a Binary mod up the load order (the row it leaves becomes a
@@ -189,11 +190,11 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
   > API streams the values, and a Vue app draws the gauges. It also works out fuel use in
   > L/h and L/100 km.
 - **Highlights:**
-  - Core library for ELM327 PID queries, with no dependencies
-  - Poll groups by interval, and faster polling when a value jumps
-  - A Roslyn analyzer that checks the poll schedule at compile time
-  - REST and Server-Sent Events API with a background polling service
-  - Simulation mode, so I can work on it without the car
+  - A Roslyn analyzer flags a broken poll schedule as you type
+  - Triggers move PIDs to the fast poll rate when a value jumps
+  - SSE with a one-slot channel per client, so slow clients never lag
+  - A new PID shows up in the API and UI through reflection
+  - The simulator runs the real schedule: no car needed to test
 - **Preview:** a scaled replica of the DotNetObd dashboard, with skeleton bars in place of
   labels (the gauges keep their numbers). It plays a simulated drive: idle, pull away
   through four gears, cruise, then brake back to idle. The RPM, speed, coolant, intake,
@@ -201,15 +202,17 @@ and on the right on the 2nd and 4th. A click on a technology shows its text (lab
   and the starfield behind them warps with the speed. A neutral pulse emblem fades in on
   the RPM gauge above 4000 rpm. The loop takes 16 seconds.
 - **Technologies:**
-  - **.NET:** The core is a .NET 10 library with no dependencies. It handles the ELM327 serial
-    link, typed PIDs (RPM, speed, coolant, MAF, fuel use) and a schedule that groups PIDs by
+  - **.NET:** The core is a .NET 10 library whose only package is System.IO.Ports. It handles
+    the ELM327 serial link, typed PIDs (RPM, speed, coolant, MAF, fuel use) and a schedule that groups PIDs by
     poll interval. A Roslyn analyzer warns when a schedule misses a PID that a calculated
     value needs.
   - **ASP.NET:** A minimal API serves the latest values over REST and a Server-Sent Events
     stream. A background service runs the poll loop and reconnects when the adapter drops.
-    A simulator replays recorded data for development.
-  - **Vue:** The dashboard is Vue 3 with Vite. One composable follows the SSE stream, and the
-    gauges are animated SVG. Other views edit the poll schedule and the serial port settings.
+    Razor pages edit the poll schedule. A simulator makes values on the same schedule for
+    development.
+  - **Vue:** The dashboard is Vue 3 with Vite. One composable follows the SSE stream and falls
+    back to polling. The gauges are animated SVG, smoothed on each frame. A settings view picks
+    the serial port and baud rate.
 
 ---
 
