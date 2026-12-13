@@ -38,8 +38,8 @@ export const hero = {
     'Medior szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.',
   ),
   intro: L(
-    'At work I do full-stack development, DevOps and AI engineering. I started building software seriously in 2024, with Gameplay Time Tracker. Most of what I build in my own time starts as a tool I want for myself: a video converter for my media server, a downloader for my home network, a mod manager for the racing games I grew up with, a dashboard for my car.',
-    'A munkahelyemen full-stack fejlesztéssel, DevOpsszal és AI-fejlesztéssel foglalkozom. 2024-ben kezdtem komolyan fejleszteni, a Gameplay Time Trackerrel. Amit szabadidőmben építek, többnyire magamnak készül: videókonvertáló a médiaszerveremhez, letöltő az otthoni hálózatomra, modkezelő az autóversenyes játékokhoz, amelyeken felnőttem, és műszerfal az autómhoz.',
+    'At work I do full-stack, DevOps and AI engineering: web apps in Python and Vue, LLM features with LangChain that automate business processes, and their deployment to Google Cloud. In my own time I build the tools I want for my media server, my home network, my car and the racing games I grew up with.',
+    'A munkahelyemen full-stack, DevOps és AI-fejlesztéssel foglalkozom: Python és Vue alapú webalkalmazásokat és üzleti folyamatokat automatizáló LLM-funkciókat készítek LangChainnel, és Google Cloudra telepítem őket. Szabadidőmben saját eszközöket építek a médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.',
   ),
   location: L('Remote, from Hungary (CET)', 'Magyarország (CET), távmunka'),
   emailButton: L('Email me', 'E-mail küldése'),
@@ -67,8 +67,8 @@ export const projectsSection = {
   title: L('Projects', 'Projektek'),
   otherTitle: L('Smaller projects', 'Kisebb projektek'),
   otherIntro: L(
-    'Weekend projects. The code is on GitHub.',
-    'Hétvégi projektek. A kód a GitHubon van.',
+    'The code for both is on GitHub.',
+    'Mindkettő kódja a GitHubon van.',
   ),
 }
 

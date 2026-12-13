@@ -18,17 +18,17 @@ export const projects = [
       label: L('Sets up the whole season', 'Beállítja az egész évadot'),
     },
     description: L(
-      "I built Reframe to convert whole TV seasons for my media server. Set up one episode and apply it to the season, check the crop before you encode, and fix track names and languages in the same place. It uses HandBrake's presets and runs as a desktop app on Linux and Windows, or in Docker.",
-      'A Reframe-et azért készítettem, hogy sorozatok teljes évadait konvertáljam a médiaszerveremhez. Egy epizódot kell beállítani, és ez az egész évadra érvényes lesz. A képkivágás kódolás előtt ellenőrizhető, a sávok neve és nyelve ugyanott javítható. A HandBrake presetjeit használja, és asztali appként fut Linuxon és Windowson, vagy Dockerben.',
+      "I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's presets and adds what HandBrake lacks: set up one episode and apply it to the season, check the crop before you encode, and edit track names and languages. It runs as a desktop app on Linux and Windows, or in Docker.",
+      'A Reframe-et azért készítettem, hogy sorozatok teljes évadait konvertáljam a médiaszerveremhez. A HandBrake presetjeit használja, és pótolja, ami abból hiányzik: egy epizód beállítása az egész évadra érvényes, a képkivágás kódolás előtt ellenőrizhető, a sávok neve és nyelve szerkeszthető. Asztali appként fut Linuxon és Windowson, vagy Dockerben.',
     ),
     features: [
       L(
-        'The CLI and UI share one queue, so the encode limit holds',
-        'A CLI és a felület közös sort használ, így tartható a kódolási limit',
+        'Tracks match by language and role, so a reordered episode still works',
+        'Nyelv és szerep szerint párosít sávot, így a más sorrend sem gond',
       ),
       L(
-        'Own Matroska header writer, so MKVToolNix is not needed at run time',
-        'Saját Matroska-fejlécíró, így futás közben nem kell MKVToolNix',
+        'Fixing a track name rewrites only the MKV header, not the whole file',
+        'Sávnév javításakor csak az MKV fejléce íródik át, nem az egész fájl',
       ),
       L(
         'Hung FFmpeg runs are killed with their process tree, freeing the queue',
@@ -93,20 +93,20 @@ export const projects = [
         'A yt-dlp frissítéseinek aláírását ellenőrzi, így módosított build nem fut',
       ),
       L(
-        "yt-dlp runs behind a proxy, so links can't reach my home network",
-        'A yt-dlp proxy mögött fut, a linkek nem érik el az otthoni hálózatom',
-      ),
-      L(
         'A restart loses no jobs: the queue is a SQLite table',
         'Újraindításkor nem vész el feladat: a sor egy SQLite-tábla',
       ),
       L(
-        'Every change is audited; a test fails if an endpoint skips it',
-        'Minden változás naplózva; ha egy végpont kihagyja, elbukik egy teszt',
+        "yt-dlp runs behind a proxy, so links can't reach my home network",
+        'A yt-dlp proxy mögött fut, a linkek nem érik el az otthoni hálózatom',
       ),
       L(
-        'Own ffmpeg build with networking removed, checked by 47 tests',
-        'Saját ffmpeg-build hálózat nélkül, 47 teszt ellenőrzi',
+        'ffmpeg is built without networking, so it cannot get around the proxy',
+        'Az ffmpeg hálózat nélkül fordul, így nem kerülheti meg a proxyt',
+      ),
+      L(
+        'Every change is audited; a test fails if an endpoint skips it',
+        'Minden változás naplózva; ha egy végpont kihagyja, elbukik egy teszt',
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/VortexDL',
@@ -139,8 +139,8 @@ export const projects = [
     slug: 'bmm',
     tagline: L('Mod manager for six Need for Speed games', 'Modkezelő hat Need for Speed játékhoz'),
     stat: {
-      value: L('1 deploy', '1 lépés'),
-      label: L('For all 3 mod formats', 'Mind a 3 modtípushoz'),
+      value: '3 → 1',
+      label: L('Mod formats, one tool', 'Modtípus, egy kezelő'),
     },
     description: L(
       'A mod manager for the six Need for Speed games that EA Black Box made, from Underground to Undercover. Their mods come in three formats, and no manager handled all of them. Profiles keep the mods and their order, and Revert puts the game back to vanilla. It runs on Windows and under Wine.',
@@ -191,8 +191,8 @@ export const projects = [
     slug: 'dotnetobd',
     tagline: L('Live OBD-II dashboard for my car', 'Élő OBD-II műszerfal az autómhoz'),
     stat: {
-      value: 'L/100 km',
-      label: L('Fuel use, live from air flow', 'Élő fogyasztás a légáramból'),
+      value: L('1 request', '1 kérés'),
+      label: L('At a time, so it schedules', 'Egyszerre, így ütemez'),
     },
     description: L(
       'A browser dashboard for live data from my car, read through an ELM327 adapter over Bluetooth or serial. The adapter answers one request at a time, so a schedule decides what to ask for and how often: RPM several times a second, coolant every few seconds. It also works out fuel use while I drive.',
@@ -200,24 +200,24 @@ export const projects = [
     ),
     features: [
       L(
-        'A Roslyn analyzer flags a broken poll schedule before it ever runs',
-        'Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna',
+        'When a value jumps, the readings tied to it are polled faster',
+        'Ha egy érték megugrik, a hozzá kötött adatokat gyakrabban kéri le',
       ),
       L(
-        'When a value jumps, the PIDs tied to it are polled faster',
-        'Ha egy érték megugrik, a hozzá kötött PID-eket gyakrabban kérdezi le',
+        'The simulator runs the real schedule: no car needed to test',
+        'A szimulátor a valódi ütemezést futtatja: teszteléshez nem kell autó',
       ),
       L(
         'A slow browser tab gets the newest value, never a backlog',
         'Lassú böngészőfül a legfrissebb értéket kapja, nem a lemaradást',
       ),
       L(
-        'Reflection adds each new PID to the API and the UI',
-        'Reflection teszi be az új PID-eket az API-ba és a felületre',
+        'A Roslyn analyzer flags a broken poll schedule before it ever runs',
+        'Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna',
       ),
       L(
-        'The simulator runs the real schedule: no car needed to test',
-        'A szimulátor a valódi ütemezést futtatja: teszteléshez nem kell autó',
+        'The link to the adapter reconnects on its own when it drops',
+        'Ha megszakad a kapcsolat az adapterrel, magától újracsatlakozik',
       ),
     ],
     githubUrl: 'https://github.com/PeterKelemen2/DotNetObd',
@@ -260,8 +260,8 @@ export const otherProjects = [
   {
     name: 'Gameplay Time Tracker',
     text: L(
-      'A desktop app that tracks time per game. It launches games and backs up their saves to a remote machine.',
-      'Asztali app, amely játékonként méri a játékidőt. Elindítja a játékokat, és a mentéseiket egy távoli gépre menti.',
+      'My first serious project, from 2024: it tracks play time per game and backs up saves. Over 1,200 downloads.',
+      'Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. Több mint 1200 letöltés.',
     ),
     tech: 'C# · WPF',
     githubUrl: 'https://github.com/PeterKelemen2/GameplayTimeTracker',

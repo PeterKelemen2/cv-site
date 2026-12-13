@@ -33,11 +33,10 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 - **Heading:** Kelemen Péter
 - **Role line:** Medior szoftverfejlesztő: asztali alkalmazások, szerveroldali rendszerek és webes felületek C#, Python, Go és Vue alapokon.
 - **Intro:**
-  > A munkahelyemen full-stack fejlesztéssel, DevOpsszal és AI-fejlesztéssel foglalkozom.
-  > 2024-ben kezdtem komolyan fejleszteni, a Gameplay Time Trackerrel. Amit szabadidőmben
-  > építek, többnyire magamnak készül: videókonvertáló a médiaszerveremhez, letöltő az otthoni
-  > hálózatomra, modkezelő az autóversenyes játékokhoz, amelyeken felnőttem, és műszerfal az
-  > autómhoz.
+  > A munkahelyemen full-stack, DevOps és AI-fejlesztéssel foglalkozom: Python és Vue alapú
+  > webalkalmazásokat és üzleti folyamatokat automatizáló LLM-funkciókat készítek LangChainnel,
+  > és Google Cloudra telepítem őket. Szabadidőmben saját eszközöket építek a
+  > médiaszerveremhez, az otthoni hálózatomra, az autómhoz és a gyerekkorom autós játékaihoz.
 - **Location line:** Magyarország (CET), távmunka
 - **Buttons:** E-mail küldése · Önéletrajz (PDF) (`/kelemen-peter-oneletrajz.pdf`) · GitHub · LinkedIn · A projektekhez
 - **Preview button label:** Előnézet nagyítása: <projekt neve>
@@ -59,12 +58,13 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 - **Stat:** 1 epizód / Beállítja az egész évadot
 - **Description:**
   > A Reframe-et azért készítettem, hogy sorozatok teljes évadait konvertáljam a
-  > médiaszerveremhez. Egy epizódot kell beállítani, és ez az egész évadra érvényes lesz. A
-  > képkivágás kódolás előtt ellenőrizhető, a sávok neve és nyelve ugyanott javítható. A
-  > HandBrake presetjeit használja, és asztali appként fut Linuxon és Windowson, vagy Dockerben.
+  > médiaszerveremhez. A HandBrake presetjeit használja, és pótolja, ami abból hiányzik: egy
+  > epizód beállítása az egész évadra érvényes, a képkivágás kódolás előtt ellenőrizhető, a
+  > sávok neve és nyelve szerkeszthető. Asztali appként fut Linuxon és Windowson, vagy
+  > Dockerben.
 - **Highlights:**
-  - A CLI és a felület közös sort használ, így tartható a kódolási limit
-  - Saját Matroska-fejlécíró, így futás közben nem kell MKVToolNix
+  - Nyelv és szerep szerint párosít sávot, így a más sorrend sem gond
+  - Sávnév javításakor csak az MKV fejléce íródik át, nem az egész fájl
   - A beragadt FFmpeg folyamatfája leáll, és felszabadul a sor
   - Egy ál-FFmpeg hibákat szimulál, így a hibaágak is teszteltek
   - Választható FFmpeg-build: régebbi NVIDIA-kártyán is van GPU-s kódolás
@@ -85,10 +85,10 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
   > kevesebb erőforrást használjon: üresjáratban kb. 20 MB RAM-ot foglal.
 - **Highlights:**
   - A yt-dlp frissítéseinek aláírását ellenőrzi, így módosított build nem fut
-  - A yt-dlp proxy mögött fut, a linkek nem érik el az otthoni hálózatom
   - Újraindításkor nem vész el feladat: a sor egy SQLite-tábla
+  - A yt-dlp proxy mögött fut, a linkek nem érik el az otthoni hálózatom
+  - Az ffmpeg hálózat nélkül fordul, így nem kerülheti meg a proxyt
   - Minden változás naplózva; ha egy végpont kihagyja, elbukik egy teszt
-  - Saját ffmpeg-build hálózat nélkül, 47 teszt ellenőrzi
 - **Technologies:**
   - **Go:** A szerver egyetlen Go bináris: a HTTP API, a munkamenetek argon2id jelszóhashekkel, a yt-dlp-t futtató workerek és a yt-dlp verziókezelője. Egy FastAPI, nginx és supervisord stacket váltott le. Az adatbázis helyben migrál, így egy régi Python-telepítés az adataival együtt frissül.
   - **Vue:** A frontend Vue 3 és Tailwind CSS 4, Vite-tal buildelve és a Go binárisba ágyazva. Egyetlen futásidejű csomagja a Vue: a router és a store-ok saját kód. A feladatokat Server-Sent Eventsen követi, és nem tölt be távoli képet: a bélyegképeket a szerver kódolja újra.
@@ -97,7 +97,7 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 3. BlackBox Mod Manager
 
 - **Tagline:** Modkezelő hat Need for Speed játékhoz
-- **Stat:** 1 lépés / Mind a 3 modtípushoz
+- **Stat:** 3 → 1 / Modtípus, egy kezelő
 - **Description:**
   > Modkezelő az EA Black Box hat Need for Speed játékához, az Undergroundtól az Undercoverig.
   > Háromféle modformátum létezik hozzájuk, és egyik modkezelő sem kezelte mindhármat. A
@@ -116,18 +116,18 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ### 4. DotNetObd
 
 - **Tagline:** Élő OBD-II műszerfal az autómhoz
-- **Stat:** L/100 km / Élő fogyasztás a légáramból
+- **Stat:** 1 kérés / Egyszerre, így ütemez
 - **Description:**
   > Böngészős műszerfal az autóm élő adataihoz, amelyeket egy ELM327 adapter olvas ki
   > Bluetoothon vagy soros porton. Az adapter egyszerre egy kérésre válaszol, ezért egy ütemezés
   > dönti el, mit és milyen gyakran kérdezzen le: a fordulatszámot másodpercenként többször, a
   > hűtővizet néhány másodpercenként. Vezetés közben a fogyasztást is kiszámolja.
 - **Highlights:**
-  - Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna
-  - Ha egy érték megugrik, a hozzá kötött PID-eket gyakrabban kérdezi le
-  - Lassú böngészőfül a legfrissebb értéket kapja, nem a lemaradást
-  - Reflection teszi be az új PID-eket az API-ba és a felületre
+  - Ha egy érték megugrik, a hozzá kötött adatokat gyakrabban kéri le
   - A szimulátor a valódi ütemezést futtatja: teszteléshez nem kell autó
+  - Lassú böngészőfül a legfrissebb értéket kapja, nem a lemaradást
+  - Roslyn analyzer jelzi a hibás ütemezést, még mielőtt lefutna
+  - Ha megszakad a kapcsolat az adapterrel, magától újracsatlakozik
 - **Technologies:**
   - **.NET:** A mag egy .NET 10 könyvtár, egyetlen csomagja a System.IO.Ports. Kezeli az ELM327 soros kapcsolatot, a típusos PID-eket (fordulatszám, sebesség, hűtővíz, MAF, fogyasztás) és egy ütemezést, amely a PID-eket lekérdezési gyakoriság szerint csoportosítja. Egy Roslyn analyzer figyelmeztet, ha az ütemezésből hiányzik egy számított érték egyik PID-je.
   - **ASP.NET:** Egy minimal API REST-en és Server-Sent Events streamen adja a legfrissebb értékeket. Egy háttérszolgáltatás futtatja a lekérdezési ciklust, és újracsatlakozik, ha az adapter kapcsolata megszakad. Razor oldalakon szerkeszthető az ütemezés. Fejlesztéshez egy szimulátor ugyanarra az ütemezésre generál értékeket.
@@ -138,10 +138,10 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 ## Kisebb projektek (`#smaller`)
 
 - **Heading:** Kisebb projektek
-- **Intro:** Hétvégi projektek. A kód a GitHubon van.
+- **Intro:** Mindkettő kódja a GitHubon van.
 - **Items:**
   - **plasma-snow:** Havazó háttérkép KDE Plasma 6-hoz. Egyetlen GPU-menetben rajzol, és megáll, ha egy ablak eltakarja az asztalt. (QML · GLSL)
-  - **Gameplay Time Tracker:** Asztali app, amely játékonként méri a játékidőt. Elindítja a játékokat, és a mentéseiket egy távoli gépre menti. (C# · WPF)
+  - **Gameplay Time Tracker:** Az első komoly projektem, 2024-ből: játékonként méri a játékidőt, és távoli gépre menti a játékmentéseket. Több mint 1200 letöltés. (C# · WPF)
 
 ---
 

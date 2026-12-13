@@ -72,11 +72,10 @@ Writing rules for this site:
 - **Role line:** Mid-level software developer: desktop apps, backends and web UIs in C#,
   Python, Go and Vue.
 - **Intro:**
-  > At work I do full-stack development, DevOps and AI engineering. I started building
-  > software seriously in 2024, with Gameplay Time Tracker. Most of what I
-  > build in my own time starts as a tool I want for myself: a video converter for my media
-  > server, a downloader for my home network, a mod manager for the racing games I grew up
-  > with, a dashboard for my car.
+  > At work I do full-stack, DevOps and AI engineering: web apps in Python and Vue, LLM
+  > features with LangChain that automate business processes, and their deployment to Google
+  > Cloud. In my own time I build the tools I want for my media server, my home network, my car
+  > and the racing games I grew up with.
 - **Location line:** Remote, from Hungary (CET)
 - **Buttons:**
   - Email me → `mailto:peter.kelemen456@gmail.com`
@@ -135,13 +134,13 @@ label ("Enlarge preview: <project name>").
 - **GitHub:** https://github.com/PeterKelemen2/reframe
 - **Stat:** 1 episode / Sets up the whole season
 - **Description:**
-  > I built Reframe to convert whole TV seasons for my media server. Set up one episode and
-  > apply it to the season, check the crop before you encode, and fix track names and
-  > languages in the same place. It uses HandBrake's presets and runs as a desktop app on
+  > I built Reframe to convert whole TV seasons for my media server. It keeps HandBrake's
+  > presets and adds what HandBrake lacks: set up one episode and apply it to the season, check
+  > the crop before you encode, and edit track names and languages. It runs as a desktop app on
   > Linux and Windows, or in Docker.
 - **Highlights:**
-  - The CLI and UI share one queue, so the encode limit holds
-  - Own Matroska header writer, so MKVToolNix is not needed at run time
+  - Tracks match by language and role, so a reordered episode still works
+  - Fixing a track name rewrites only the MKV header, not the whole file
   - Hung FFmpeg runs are killed with their process tree, freeing the queue
   - A fake FFmpeg injects faults, so the error paths are tested too
   - A choice of FFmpeg builds lets older NVIDIA cards keep GPU encoding
@@ -177,10 +176,10 @@ label ("Enlarge preview: <project name>").
   > idles at about 20 MB of RAM.
 - **Highlights:**
   - yt-dlp updates are signature-checked, so a tampered build never runs
-  - yt-dlp runs behind a proxy, so links can't reach my home network
   - A restart loses no jobs: the queue is a SQLite table
+  - yt-dlp runs behind a proxy, so links can't reach my home network
+  - ffmpeg is built without networking, so it cannot get around the proxy
   - Every change is audited; a test fails if an endpoint skips it
-  - Own ffmpeg build with networking removed, checked by 47 tests
 - **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
   skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
   download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
@@ -205,7 +204,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** bmm
 - **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Stat:** 1 deploy / For all 3 mod formats
+- **Stat:** 3 → 1 / Mod formats, one tool
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
   > Undercover. Their mods come in three formats, and no manager handled all of them. Profiles
@@ -237,18 +236,18 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Stat:** L/100 km / Fuel use, live from air flow
+- **Stat:** 1 request / At a time, so it schedules
 - **Description:**
   > A browser dashboard for live data from my car, read through an ELM327 adapter over
   > Bluetooth or serial. The adapter answers one request at a time, so a schedule decides
   > what to ask for and how often: RPM several times a second, coolant every few seconds. It
   > also works out fuel use while I drive.
 - **Highlights:**
-  - A Roslyn analyzer flags a broken poll schedule before it ever runs
-  - When a value jumps, the PIDs tied to it are polled faster
-  - A slow browser tab gets the newest value, never a backlog
-  - Reflection adds each new PID to the API and the UI
+  - When a value jumps, the readings tied to it are polled faster
   - The simulator runs the real schedule: no car needed to test
+  - A slow browser tab gets the newest value, never a backlog
+  - A Roslyn analyzer flags a broken poll schedule before it ever runs
+  - The link to the adapter reconnects on its own when it drops
 - **Preview:** a scaled replica of the DotNetObd dashboard, with skeleton bars in place of
   labels (the gauges keep their numbers). It plays a simulated drive: idle, pull away
   through four gears, cruise, then brake back to idle. The RPM, speed, coolant, intake,
@@ -275,13 +274,13 @@ label ("Enlarge preview: <project name>").
 Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Heading:** Smaller projects
-- **Intro:** Weekend projects. The code is on GitHub.
+- **Intro:** The code for both is on GitHub.
 - **Items:** each one also shows its latest release tag after the tech (the same GitHub
   release as on the project cards, as text only, since the whole item is a link).
   | Name | Text | Tech | Link |
   | --- | --- | --- | --- |
   | plasma-snow | A snowfall wallpaper for KDE Plasma 6. It draws in one GPU pass and stops when a window covers the desktop. | QML · GLSL | https://github.com/PeterKelemen2/plasma-snow |
-  | Gameplay Time Tracker | A desktop app that tracks time per game. It launches games and backs up their saves to a remote machine. | C# · WPF | https://github.com/PeterKelemen2/GameplayTimeTracker |
+  | Gameplay Time Tracker | My first serious project, from 2024: it tracks play time per game and backs up saves. Over 1,200 downloads. | C# · WPF | https://github.com/PeterKelemen2/GameplayTimeTracker |
 
 ---
 
