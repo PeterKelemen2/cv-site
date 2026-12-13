@@ -1,5 +1,5 @@
 <script setup>
-import { CodeXml, MailSearch } from 'lucide-vue-next'
+import { CodeXml, MailSearch } from '@/icons'
 import GradientBorderButton from './GradientBorderButton.vue'
 import { nav, email } from '@/data/site'
 

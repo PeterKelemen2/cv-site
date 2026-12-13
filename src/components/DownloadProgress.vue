@@ -37,7 +37,7 @@ onMounted(() => {
   function loop(now) {
     if (stopped) return
     const t = (now - cycleStart) % TOTAL
-    if ((now - cycleStart) >= TOTAL) cycleStart = now
+    if (now - cycleStart >= TOTAL) cycleStart = now
 
     if (t < QUEUE_MS) {
       stage.value = 'queued'

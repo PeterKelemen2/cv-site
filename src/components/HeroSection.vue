@@ -3,7 +3,7 @@ import { useTypewriter } from '@/composables/useTypewriter'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import GradientBorderButton from '@/components/GradientBorderButton.vue'
 import MiniGauge from '@/components/MiniGauge.vue'
-import { Mail, MapPin } from 'lucide-vue-next'
+import { Mail, MapPin } from '@/icons'
 import { hero, email, githubUrl } from '@/data/site'
 
 const { text } = useTypewriter(hero.typedPhrases)
@@ -48,8 +48,7 @@ function scrollTo(id) {
 
       <p class="text-xl text-gray-300 font-mono h-7">
         {{ hero.typedPrefix }}
-        <span class="text-gray-100">{{ text }}</span
-        ><span class="caret">▍</span>
+        <span class="text-gray-100">{{ text }}</span><span class="caret">▍</span>
       </p>
 
       <p class="text-gray-400 max-w-xl">{{ hero.intro }}</p>

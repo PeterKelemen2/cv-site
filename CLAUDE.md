@@ -3,6 +3,9 @@
 Personal portfolio site for petidev.hu. Vue 3, Vite and Tailwind CSS 4, one page
 (`src/views/HomeView.vue`). Deployed as a Docker image (see `.github/workflows/deploy.yaml`).
 
+Tailwind runs through `@tailwindcss/vite`. There is no `tailwind.config.js`: theme values
+(fonts) live in the `@theme` block in `src/style.css`.
+
 ## CONTENT.md is the source of truth for text
 
 `CONTENT.md` holds every piece of text on the page: meta tags, navbar, hero, projects,
@@ -56,11 +59,19 @@ The smaller projects (plasma-snow, Excavator, FarmAssist) exist only on GitHub.
 technology without an entry shows an empty tile. When you add a technology, add an icon or
 map it to an existing one.
 
+## Icons and routing
+
+There is no icon or router package. `src/icons/index.js` holds the Lucide icons the site
+uses, copied as small components: to use a new icon, copy its shapes from lucide.dev into
+that file. `src/router/router.js` is a small router modelled on VortexDL's; the routes are in
+`src/router/index.js`.
+
 ## Commands
 
 ```sh
-npm run dev      # dev server
-npm run build    # production build
-npm run lint     # oxlint + eslint
-npm run format   # prettier on src/
+npm run dev           # dev server
+npm run build         # production build
+npm run lint          # oxlint
+npm run format        # oxfmt on src/
+npm run format:check  # oxfmt, report only
 ```

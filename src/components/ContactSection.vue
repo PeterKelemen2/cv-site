@@ -3,7 +3,7 @@ import GradientBorderCard from '@/components/GradientBorderCard.vue'
 import GradientBorderButton from '@/components/GradientBorderButton.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { Mail } from 'lucide-vue-next'
+import { Mail } from '@/icons'
 import { contactSection, email, githubUrl } from '@/data/site'
 
 const { revealEl, revealed } = useScrollReveal()

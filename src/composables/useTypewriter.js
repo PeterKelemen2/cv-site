@@ -3,12 +3,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 // Cycles through `phrases`, typing and erasing each one.
 // Returns the live `text` plus a blinking-cursor flag.
 export function useTypewriter(phrases, options = {}) {
-  const {
-    typeSpeed = 70,
-    eraseSpeed = 40,
-    holdTime = 1600,
-    betweenTime = 400,
-  } = options
+  const { typeSpeed = 70, eraseSpeed = 40, holdTime = 1600, betweenTime = 400 } = options
 
   const text = ref('')
   const phraseIndex = ref(0)

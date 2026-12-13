@@ -41,8 +41,10 @@ npm run dev
 npm run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint and format with [Oxc](https://oxc.rs/)
 
 ```sh
-npm run lint
+npm run lint          # oxlint
+npm run format        # oxfmt
+npm run format:check  # oxfmt, report only
 ```

@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
 :root {
 }
 
@@ -30,7 +35,7 @@ html {
 
 /* Monospace accent helper */
 .mono-kicker {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -48,12 +53,12 @@ html {
 
 @supports not (font-variation-settings: normal) {
   html {
-    font-family: var(--font-inter);
+    font-family: var(--font-sans);
     color: azure;
   }
 }
 
 html {
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
   color: azure;
 }
