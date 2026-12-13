@@ -3,7 +3,7 @@
 // for every string here: change them first, then mirror the change in this file.
 // The card's motion mockup (ProjectMock.vue) is picked by slug.
 
-import { L } from '@/i18n'
+import { L } from '../i18n.js'
 
 export const projects = [
   {

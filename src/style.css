@@ -175,6 +175,50 @@
     color: var(--color-plate);
   }
 
+  /* The page outline (build/outline.js) as a browser without JavaScript shows it: the whole
+     text as one plain column on the board. With JavaScript the app replaces it unseen. */
+  .page-outline {
+    max-width: 72ch;
+    margin-inline: auto;
+    padding: 2rem 1.25rem 4rem;
+    line-height: 1.6;
+  }
+  .page-outline h1 {
+    margin-top: 2rem;
+    font-size: 2.25rem;
+    font-weight: 850;
+    line-height: 1.1;
+  }
+  .page-outline h2 {
+    margin-top: 2.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+  .page-outline h3 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .page-outline :is(h4, dt) {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .page-outline :is(p, ul, dl) {
+    margin-top: 0.5rem;
+  }
+  .page-outline main ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .page-outline nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .page-outline a {
+    text-decoration: underline;
+  }
+
   /* The painted outline a tool hangs in, with two pegs above it. */
   .outline-slot {
     position: relative;
@@ -198,6 +242,35 @@
   }
   .outline-slot::after {
     right: 26%;
+  }
+}
+
+/* A short fade when a link loads another page of the site, such as the language switch.
+   The old page stays fully visible underneath while the new one fades in on top: the default
+   cross-fade adds the two images together, which washes the board out to white halfway.
+   Browsers without cross-document view transitions switch at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-image-pair(root) {
+    isolation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: page-fade-in 180ms var(--ease-out-expo) both;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
   }
 }
 

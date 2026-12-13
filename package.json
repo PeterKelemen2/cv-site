@@ -9,8 +9,8 @@
     "cv": "typst compile cv/cv.typ public/peter-kelemen-cv.pdf && typst compile cv/cv.hu.typ public/kelemen-peter-oneletrajz.pdf",
     "preview": "vite preview",
     "lint": "oxlint . --fix",
-    "format": "oxfmt src/",
-    "format:check": "oxfmt --check src/"
+    "format": "oxfmt src/ build/",
+    "format:check": "oxfmt --check src/ build/"
   },
   "dependencies": {
     "vue": "^3.5.34"

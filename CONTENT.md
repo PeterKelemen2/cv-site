@@ -42,6 +42,11 @@ Writing rules for this site:
   Hungarian page links `/kelemen-peter-oneletrajz.pdf`, built from `cv/cv.hu.typ`. The CVs are
   their own documents and are not mirrored here, but their project facts and numbers must
   match this file. They hold no phone number.
+- **Canonical:** `https://petidev.hu/` (the Hungarian page: `https://petidev.hu/hu/`).
+- **Search:** `/robots.txt` allows everything and points to `/sitemap.xml`, which lists both
+  pages with their `hreflang` alternates. Each HTML file also carries the page's whole text as
+  a plain outline in `<div id="app">`, generated from `src/data/` at build time, for search
+  engines and browsers without JavaScript; the app replaces it.
 - **Languages:** `<link rel="alternate" hreflang>` to `https://petidev.hu/` (en, x-default)
   and `https://petidev.hu/hu/` (hu); `og:locale` en_US with hu_HU as the alternate.
 

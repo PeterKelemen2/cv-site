@@ -2,7 +2,7 @@
 // CONTENT.md (English) and CONTENT.hu.md (Hungarian) are the source of truth:
 // change them first, then mirror the change here.
 
-import { L } from '@/i18n'
+import { L } from '../i18n.js'
 
 export const email = 'peter.kelemen456@gmail.com'
 export const githubUrl = 'https://github.com/PeterKelemen2'

@@ -46,7 +46,10 @@ The site is in English at `/` and in Hungarian at `/hu/`. Each is its own HTML e
 (`index.html`, `hu/index.html`, both in `build.rollupOptions.input` in `vite.config.js`) with
 its own `<html lang>`, title, description and `hreflang` links. Both load the same app;
 `src/i18n.js` reads the language from `<html lang>`, once per page load. The EN | HU switch in
-the navbar loads the other page and keeps the `#section`.
+the navbar loads the other page and keeps the `#section`. So that the reload never flashes,
+each HTML file paints the board colour inline, the app script is render-blocking (a plugin in
+`vite.config.js` adds `blocking="render"`), `src/main.js` scrolls to the `#section` before the
+first paint, and a short view-transition fade covers the swap (`src/style.css`).
 
 - **Every string in `src/data/` is `L(en, hu)`.** A new string gets both languages at once.
   Names, technologies, URLs and labels that are the same in both stay plain strings.
@@ -126,6 +129,20 @@ When the content does not fit, cut or merge highlights and shorten sentences. Do
 the layout or the font size to make the text fit. Before you finish, count the words and
 characters of every part you changed. If you changed a highlight or the description, check
 the line counts in the browser at 1280 px.
+
+## Page outline and search
+
+Each HTML entry ships the whole text in its `<div id="app">`: at build (and in dev) the
+`page-outline` plugin in `vite.config.js` writes `build/outline.js`'s rendering of `src/data/`
+there, in the page's language, as plain semantic HTML (the same `h1`–`h4` levels as the app).
+Search engines and browsers without JavaScript read it; with JavaScript the app replaces it,
+and the inline `.js .page-outline { display: none }` rule hides it until then. It has no text
+of its own, so there is nothing to keep in sync, but a new section or field on the page needs
+a line in `build/outline.js`. Outside a browser `L(en, hu)` returns `{ en, hu }`, which is why
+`src/data/` imports `../i18n.js` by a relative path.
+
+`public/robots.txt` and `public/sitemap.xml` (both pages, with `hreflang`) and a canonical link
+in each HTML entry complete it. A new page means a new `<url>` in the sitemap.
 
 ## Release tags
 

@@ -28,6 +28,21 @@
     />
     <meta name="twitter:image" content="/og-image.png" />
     <meta name="theme-color" content="#c7dccf" />
+    <link rel="canonical" href="https://petidev.hu/" />
+    <!-- The board colour before the stylesheet arrives, so a page load never flashes white.
+         The "js" class hides the page outline (the text the build writes into #app for search
+         engines and browsers without JavaScript) until the app replaces it. -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <style>
+      html {
+        background-color: #c7dccf;
+      }
+      .js .page-outline {
+        display: none;
+      }
+    </style>
     <link rel="alternate" hreflang="en" href="https://petidev.hu/" />
     <link rel="alternate" hreflang="hu" href="https://petidev.hu/hu/" />
     <link rel="alternate" hreflang="x-default" href="https://petidev.hu/" />
@@ -36,6 +51,8 @@
   </head>
   <body>
     <div id="app"></div>
+    <!-- vite.config.js makes this script render-blocking: the first paint waits for the app,
+         so it already shows the page (at its #section) instead of an empty board. -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
