@@ -42,9 +42,9 @@ desktop width and on a phone.
   `src/data/`, never in components.
 - No icon or router package: icons are copied Lucide shapes in `src/icons/index.js`.
 - Section order stays: Hero, Projects, Smaller projects, Skills, Contact, on one page.
-- Each project card keeps the card text framework in `CLAUDE.md` (tagline, exactly five
-  highlights, one description, two to four technologies shown on click) and its line-count
-  limits.
+- Each project card keeps the card text framework in `CLAUDE.md` (tagline, one stat, one
+  description, exactly five highlights, two to four technologies shown on click) and its
+  line-count limits.
 - Each project card keeps its animated UI replica (`src/components/mocks/`), driven by
   `useMockStage.js`. The replicas copy each project's own UI colours, so they stay dark
   inside a frame whatever the page around them looks like. They stop under

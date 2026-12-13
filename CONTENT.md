@@ -28,7 +28,7 @@ Writing rules for this site:
 ## Page meta (`index.html`)
 
 - **Title:** Péter Kelemen | petidev
-- **Description:** Péter Kelemen's projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
+- **Description:** Péter Kelemen, mid-level software developer. Projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
 - **Open Graph / Twitter title:** same as the title
 - **Open Graph / Twitter description:** same as the description
 - **Open Graph image:** `/og-image.png` (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
@@ -48,16 +48,18 @@ Writing rules for this site:
 ## Hero (`#home`)
 
 - **Heading:** Péter Kelemen
-- **Role line:** I build desktop apps, self-hosted tools, web apps, mod tools for old games and
-  car dashboards.
+- **Role line:** Mid-level software developer: desktop apps, backends and web UIs in C#,
+  Python, Go and Vue.
 - **Intro:**
-  > I'm a software developer. Most of what I build starts as a tool I want for myself: a
-  > video converter for my media server, a downloader for my home network, a mod manager for
-  > the racing games I grew up with. I work mostly in C#, Python, Go and Vue.
-- **Location line:** Available remotely
+  > I work as an AI engineer, and I'm looking for a software developer role. Most of what I
+  > build in my own time starts as a tool I want for myself: a video converter for my media
+  > server, a downloader for my home network, a mod manager for the racing games I grew up
+  > with, a dashboard for my car.
+- **Location line:** Remote, from Hungary (CET)
 - **Buttons:**
   - Email me → `mailto:peter.kelemen456@gmail.com`
   - GitHub → `https://github.com/PeterKelemen2`
+  - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
   - See projects (with a down arrow icon) → scrolls to `#projects`
 - **The board:** the four projects hang beside the text as still previews of their UI, each
   with its number and name (01 Reframe, 02 VortexDL, 03 BlackBox Mod Manager, 04 DotNetObd).
@@ -70,7 +72,7 @@ Writing rules for this site:
   play/pause button as the cards) and two buttons:
   - See the project (with a down arrow icon) → closes the dialog and scrolls to `#<slug>`
   - Close (an X icon; Esc and a click outside also close it)
-- **Rail:** "Smaller projects", then the three names (plasma-snow, Excavator, FarmAssist).
+- **Rail:** "Smaller projects", then the two names (plasma-snow, Gameplay Time Tracker).
   Each one links to the smaller projects list (`#smaller`).
 
 ---
@@ -80,11 +82,13 @@ Writing rules for this site:
 - **Title:** Projects
 
 Each project card has the address `#<slug>` and shows, in order: its number (01–04), the
-name, the tagline and a GitHub link. Under them are two columns: an animated mockup of the
-project's UI (two thirds of the width) and, next to it, the highlights (under "Highlights")
-and the technologies (under "Built with"). The mockup is on the left on the 1st and 3rd card
-and on the right on the 2nd and 4th. A click on a technology shows its text (labelled
-"Role in project") under the columns. Under both columns: the description.
+name, the tagline, its stat (a large figure with a short label under it) and a GitHub link.
+Under them is the description, across the full width. Under the description are two columns:
+an animated mockup of the project's UI (two thirds of the width) and, next to it, the
+highlights (under "Highlights") and the technologies (under "Built with", with the hint
+"Click one for details" beside it). The mockup is on the left on the 1st and 3rd card and on
+the right on the 2nd and 4th. A click on a technology shows its text (labelled "Role in
+project") under the columns.
 
 The mockup plays while it is on screen. A button at the right of its title bar pauses and
 plays it (an icon; screen reader label "Pause preview: <project name>" or "Play preview:
@@ -97,17 +101,18 @@ label ("Enlarge preview: <project name>").
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
+- **Stat:** 8,500+ / Python tests
 - **Description:**
-  > A video converter built on HandBrake's workflow and presets, plus the things I kept
-  > missing in HandBrake. Set up one episode and apply it to the whole season, edit track
-  > metadata like in MKVToolNix, and check the crop before you encode. It runs as a desktop
-  > app on Linux and Windows, or as a Docker container on a home server.
+  > I built Reframe to convert whole TV seasons for my media server. Set up one episode and
+  > apply it to the season, check the crop before you encode, and fix track names and
+  > languages in the same place. It uses HandBrake's presets and runs as a desktop app on
+  > Linux and Windows, or in Docker.
 - **Highlights:**
-  - A single scheduler owns the SQLite queue, shared with the CLI
+  - The CLI and UI share one queue, so the encode limit holds
   - Own Matroska header writer, so MKVToolNix is not needed at run time
-  - Every FFmpeg run has a timeout, a cancel and a process-tree kill
-  - About 8,500 Python tests, and a fake FFmpeg that injects faults
-  - 128 decision records: a change of plan is written down first
+  - Hung FFmpeg runs are killed with their process tree, freeing the queue
+  - A fake FFmpeg injects faults, so the error paths are tested too
+  - 128 decision records explain why the code is the way it is
 - **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
   bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
@@ -132,17 +137,18 @@ label ("Enlarge preview: <project name>").
 - **Slug:** vortexdl
 - **Tagline:** Self-hosted front end for yt-dlp
 - **GitHub:** https://github.com/PeterKelemen2/VortexDL
+- **Stat:** 270 → 14 MB / Image, Python to Go
 - **Description:**
-  > A web front end for yt-dlp on my home network. Paste a link, pick a quality, and the file
-  > downloads to your browser or goes into a folder of the media library. I rewrote it from
-  > Python to Go: the image download went from 270 MB to 14 MB, and the idle server uses about
-  > 20 MB of RAM.
+  > A web app for my home network that downloads videos and playlists with yt-dlp. Paste a
+  > link, pick a quality, and the file comes to your browser or goes straight into the media
+  > library. I rewrote it from Python to Go: it now runs as one small binary that uses about
+  > 20 MB of RAM when idle.
 - **Highlights:**
-  - yt-dlp updates pass an OpenPGP signature check in my own verifier
-  - Every yt-dlp run goes through a proxy that blocks private addresses
-  - The SQLite table is the job queue; cancel kills the process group
-  - A test fails if any write endpoint skips the audit log
-  - Its own static ffmpeg, which 47 test cases check during the build
+  - yt-dlp updates are signature-checked, so a tampered build never runs
+  - yt-dlp runs behind a proxy, so links can't reach my home network
+  - A restart loses no jobs: the queue is a SQLite table
+  - Every change is audited; a test fails if an endpoint skips it
+  - Own ffmpeg build with networking removed, checked by 47 tests
 - **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
   skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
   download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
@@ -165,19 +171,20 @@ label ("Enlarge preview: <project name>").
 ### 3. BlackBox Mod Manager
 
 - **Slug:** bmm
-- **Tagline:** Need for Speed mod manager, Black Box era
+- **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
+- **Stat:** 46 → 15 s / Texture save in my fork
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
-  > Undercover. Their mods come in three formats, and no manager handled all of them. A
-  > profile holds the mods, their order and options, and Revert puts the game back to
-  > vanilla. It runs on Windows and under Wine on Linux.
+  > Undercover. Their mods come in three formats, and no manager handled all of them. Profiles
+  > keep the mods and their order, and Revert puts the game back to vanilla. It runs on
+  > Windows and under Wine.
 - **Highlights:**
-  - A hard-linked staging copy is verified, then swapped in by two renames
-  - Vanilla state is an XxHash128 manifest, checked before each deploy
-  - My Nikki fork saves textures in parallel: 46 seconds down to 15
-  - Conflicts are found per field, not per file, and load order decides
-  - All 48 script commands are classified, and unsafe ones are refused
+  - Installs go to a staging copy: a failure never breaks the game
+  - Vanilla is a hash list, checked before each deploy for outside edits
+  - Forks of two community mod tools, ported to current .NET
+  - Conflicts are checked per field, so two mods can share a file
+  - A mod script can't write outside the game; risky commands are refused
 - **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
   skeleton bars in place of words and Most Wanted's colours glowing from the top-left
   corner. A pointer drags a Binary mod up the load order (the row it leaves becomes a
@@ -198,16 +205,17 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
+- **Stat:** 1 package / In the core: System.IO.Ports
 - **Description:**
   > Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and
   > shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET
   > API streams the values, and a Vue app draws the gauges. It also works out fuel use in
   > L/h and L/100 km.
 - **Highlights:**
-  - A Roslyn analyzer flags a broken poll schedule as you type
-  - Triggers move PIDs to the fast poll rate when a value jumps
-  - SSE with a one-slot channel per client, so slow clients never lag
-  - A new PID shows up in the API and UI through reflection
+  - A Roslyn analyzer flags a broken poll schedule before it ever runs
+  - When a value jumps, the PIDs tied to it are polled faster
+  - A slow browser tab gets the newest value, never a backlog
+  - Reflection adds each new PID to the API and the UI
   - The simulator runs the real schedule: no car needed to test
 - **Preview:** a scaled replica of the DotNetObd dashboard, with skeleton bars in place of
   labels (the gauges keep their numbers). It plays a simulated drive: idle, pull away
@@ -240,8 +248,7 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
   | Name | Text | Tech | Link |
   | --- | --- | --- | --- |
   | plasma-snow | A snowfall wallpaper for KDE Plasma 6. It draws in one GPU pass and stops when a window covers the desktop. | QML · GLSL | https://github.com/PeterKelemen2/plasma-snow |
-  | Excavator | A Minecraft server plugin with tools that mine 2×2, 3×3 or 5×5 areas and keep vanilla enchantments. | Java · Paper | https://github.com/PeterKelemen2/ExcavatorPlugin |
-  | FarmAssist | A Minecraft server plugin that replants crops after you harvest them. | Java · Paper | https://github.com/PeterKelemen2/FarmAssistPlugin |
+  | Gameplay Time Tracker | A desktop app that tracks time per game. It launches games and backs up their saves to a remote machine. | C# · WPF | https://github.com/PeterKelemen2/GameplayTimeTracker |
 
 ---
 
@@ -260,9 +267,10 @@ Shown under the project cards, as tags on a rail. Address: `#smaller`.
 
 - **Title:** Get in touch
 - **Text:**
-  > Email is the best way to reach me. All my public code is on GitHub, including the
-  > projects that are not on this page.
+  > Email is the best way to reach me. My work history is on LinkedIn, and all my public
+  > code is on GitHub.
 - **Buttons:**
   - peter.kelemen456@gmail.com → `mailto:peter.kelemen456@gmail.com`
   - github.com/PeterKelemen2 → `https://github.com/PeterKelemen2`
+  - LinkedIn → `https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/`
 - **Footer:** Built with Vue, Vite and Tailwind CSS.

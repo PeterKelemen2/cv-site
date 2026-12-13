@@ -77,17 +77,33 @@ const panelId = computed(() => `${props.project.slug}-tech`)
           </p>
         </div>
       </div>
-      <a
-        :href="project.githubUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="plate-button px-3.5 py-2 text-[0.95rem]"
-      >
-        <GithubMark class="size-4" />
-        <span>{{ labels.github }}</span>
-        <span class="sr-only">: {{ project.name }}</span>
-      </a>
+      <div class="flex flex-wrap items-end gap-x-5 gap-y-4">
+        <!-- the stat mirrors the name and tagline: a stencil figure over a label plate -->
+        <p class="flex flex-col items-start gap-1.5 pb-0.5 sm:items-end">
+          <span class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)] normal-case">{{
+            project.stat.value
+          }}</span>
+          <span class="plate px-2.5 py-1 text-[0.95rem] font-semibold">{{
+            project.stat.label
+          }}</span>
+        </p>
+        <a
+          :href="project.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="plate-button px-3.5 py-2 text-[0.95rem]"
+        >
+          <GithubMark class="size-4" />
+          <span>{{ labels.github }}</span>
+          <span class="sr-only">: {{ project.name }}</span>
+        </a>
+      </div>
     </header>
+
+    <!-- the description, across the full width: what the project is comes first -->
+    <p class="plate mb-8 p-6 leading-relaxed md:px-8 md:text-[1.0625rem] lg:text-base">
+      {{ project.description }}
+    </p>
 
     <!-- visual (2/3) and key points (1/3); the sides swap on alternate cards -->
     <div class="grid gap-x-8 gap-y-10 md:grid-cols-3">
@@ -118,9 +134,12 @@ const panelId = computed(() => `${props.project.slug}-tech`)
         </div>
 
         <div class="mt-auto flex flex-col gap-3 border-t border-plate-rule pt-5">
-          <h4 class="text-[0.8rem] font-extrabold tracking-[0.06em] uppercase">
-            {{ labels.tech }}
-          </h4>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h4 class="text-[0.8rem] font-extrabold tracking-[0.06em] uppercase">
+              {{ labels.tech }}
+            </h4>
+            <span class="text-[0.8rem] text-ink-soft">{{ labels.techHint }}</span>
+          </div>
           <!-- room for two rows of chips, so every card has the same height -->
           <div class="flex flex-wrap content-start gap-2 md:min-h-[4.5rem]">
             <button
@@ -172,11 +191,6 @@ const panelId = computed(() => `${props.project.slug}-tech`)
         </div>
       </Transition>
     </div>
-
-    <!-- the description, under both columns -->
-    <p class="plate mt-6 p-6 leading-relaxed md:px-8 md:text-[1.0625rem] lg:text-base">
-      <span class="block">{{ project.description }}</span>
-    </p>
   </article>
 </template>
 

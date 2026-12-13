@@ -179,9 +179,9 @@ A cool machine-green and black-green pair with paper white, and a single loud sa
 
 Content sits in a centred 1120 px column with 20 px side gutters (40 px from md up). The navbar is a 64 px sticky bar on the board with a 3 px ink bottom rule and its own 1344 px column.
 
-The hero is a two-column board from lg up (0.9fr text, 1.1fr tools, 56 px column gap): the stencilled name, a role plate, the intro plate, then the email tag and GitHub plate on the left; on the right a 2 x 2 board of hung tool thumbnails (16:10, numbered 01–04) and a rail of the smaller projects under it. Below lg the text comes first and the tools follow, still two to a row.
+The hero is a two-column board from lg up (0.9fr text, 1.1fr tools, 56 px column gap): the stencilled name, a role plate, the intro plate, then the email tag and the GitHub and LinkedIn plates on the left; on the right a 2 x 2 board of hung tool thumbnails (16:10, numbered 01–04) and a rail of the smaller projects under it. Below lg the text comes first and the tools follow, still two to a row.
 
-Project cards follow at 96 px apart (128 px from md up); sections are 112 px apart (144 px from md up). Each card has a header rule (3 px ink) with number, name, tagline plate and GitHub plate, then a three-column grid from md up: the replica spans two columns and the highlights plate takes one, and the sides swap on alternate cards. The tech panel and the description plate run under both columns. The smaller projects hang from a 3 px rail in a three-column grid from md up.
+Project cards follow at 96 px apart (128 px from md up); sections are 112 px apart (144 px from md up). Each card has a header rule (3 px ink) with number, name and tagline plate on the left, and on the right the stat (a stencil figure over a label plate, mirroring the name and tagline) and the GitHub plate. The description plate follows across the full width, then a three-column grid from md up: the replica spans two columns and the highlights plate takes one, and the sides swap on alternate cards. The tech panel runs under both columns. The smaller projects hang from a 3 px rail in a two-column grid from md up.
 
 Plates use a 24 px inset (40 px for the contact plate from md up). Breakpoints are Tailwind's sm 640 px, md 768 px and lg 1024 px.
 

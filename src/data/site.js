@@ -3,6 +3,7 @@
 
 export const email = 'peter.kelemen456@gmail.com'
 export const githubUrl = 'https://github.com/PeterKelemen2'
+export const linkedinUrl = 'https://www.linkedin.com/in/p%C3%A9ter-kelemen-b53167266/'
 
 export const nav = {
   wordmark: 'petidev',
@@ -17,12 +18,13 @@ export const nav = {
 
 export const hero = {
   name: 'Péter Kelemen',
-  role: 'I build desktop apps, self-hosted tools, web apps, mod tools for old games and car dashboards.',
+  role: 'Mid-level software developer: desktop apps, backends and web UIs in C#, Python, Go and Vue.',
   intro:
-    "I'm a software developer. Most of what I build starts as a tool I want for myself: a video converter for my media server, a downloader for my home network, a mod manager for the racing games I grew up with. I work mostly in C#, Python, Go and Vue.",
-  location: 'Available remotely',
+    "I work as an AI engineer, and I'm looking for a software developer role. Most of what I build in my own time starts as a tool I want for myself: a video converter for my media server, a downloader for my home network, a mod manager for the racing games I grew up with, a dashboard for my car.",
+  location: 'Remote, from Hungary (CET)',
   emailButton: 'Email me',
   githubButton: 'GitHub',
+  linkedinButton: 'LinkedIn',
   projectsButton: 'See projects',
   railTitle: 'Smaller projects',
 }
@@ -49,6 +51,7 @@ export const projectsSection = {
 export const projectCardLabels = {
   highlights: 'Highlights',
   tech: 'Built with',
+  techHint: 'Click one for details',
   techRole: 'Role in project',
   github: 'GitHub',
 }
@@ -77,7 +80,8 @@ export const skillsSection = {
 
 export const contactSection = {
   title: 'Get in touch',
-  text: 'Email is the best way to reach me. All my public code is on GitHub, including the projects that are not on this page.',
+  text: 'Email is the best way to reach me. My work history is on LinkedIn, and all my public code is on GitHub.',
   githubLabel: 'github.com/PeterKelemen2',
+  linkedinLabel: 'LinkedIn',
   footer: 'Built with Vue, Vite and Tailwind CSS.',
 }

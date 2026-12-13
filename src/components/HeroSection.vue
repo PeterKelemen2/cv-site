@@ -1,8 +1,8 @@
 <script setup>
 import { reactive } from 'vue'
 import ProjectMock from '@/components/ProjectMock.vue'
-import { ArrowDown, GithubMark, Mail, MapPin } from '@/icons'
-import { hero, email, githubUrl } from '@/data/site'
+import { ArrowDown, GithubMark, LinkedinMark, Mail, MapPin } from '@/icons'
+import { hero, email, githubUrl, linkedinUrl } from '@/data/site'
 import { projects, otherProjects } from '@/data/projects'
 
 // The moment of each replica's loop that its thumbnail shows, in seconds.
@@ -40,7 +40,7 @@ const nameLines = hero.name.split(' ')
         </p>
       </div>
 
-      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">
         <a :href="`mailto:${email}`" class="tag py-3 pr-5 pl-9 text-lg">
           <Mail class="size-5" />
           <span>{{ hero.emailButton }}</span>
@@ -49,10 +49,19 @@ const nameLines = hero.name.split(' ')
           :href="githubUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="plate-button px-4 py-3 text-lg"
+          class="plate-button px-3.5 py-3 text-lg"
         >
           <GithubMark class="size-5" />
           <span>{{ hero.githubButton }}</span>
+        </a>
+        <a
+          :href="linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="plate-button px-3.5 py-3 text-lg"
+        >
+          <LinkedinMark class="size-5" />
+          <span>{{ hero.linkedinButton }}</span>
         </a>
         <a
           href="#projects"

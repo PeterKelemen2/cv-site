@@ -40,7 +40,7 @@ const closeViewer = () => (viewing.value = null)
         </p>
 
         <!-- the hook rail the smaller projects hang from -->
-        <ul class="rail mt-8 grid gap-5 border-t-[3px] border-ink pt-7 md:grid-cols-3 md:gap-7">
+        <ul class="rail mt-8 grid gap-5 border-t-[3px] border-ink pt-7 md:grid-cols-2 md:gap-7">
           <li v-for="item in otherProjects" :key="item.name" class="relative">
             <a
               :href="item.githubUrl"

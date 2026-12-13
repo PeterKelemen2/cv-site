@@ -56,7 +56,7 @@ Project sources on this machine:
 | BlackBox Mod Manager | `/home/peti/Programming/blackbox_mod_manager/` |
 | DotNetObd | `/mnt/Data/Programming/DotNetObd/` |
 
-The smaller projects (plasma-snow, Excavator, FarmAssist) exist only on GitHub.
+The smaller projects (plasma-snow, Gameplay Time Tracker) exist only on GitHub.
 
 ## Project card framework
 
@@ -68,6 +68,7 @@ text column), measured in the browser.
 | Part | Count | Length | On screen |
 | --- | --- | --- | --- |
 | Tagline | 1 | 4–8 words, at most 45 characters, no period | 1 line |
+| Stat | 1 | a figure of at most 12 characters, a label of at most 28 | header, beside the name |
 | Highlights | exactly 5 | 8–12 words, 45–70 characters each, no period | 2 lines each |
 | Description | 1 paragraph | 2–4 sentences, 45–60 words, 250–330 characters | 3 rows |
 | Technologies | 2–4 | 30–50 words each, 2–4 sentences | panel on click |
@@ -76,15 +77,23 @@ Why these numbers: the highlights column sets the height of the card, and the mo
 stretches to match it. Five highlights of two lines each give every card the same height
 (the chip area keeps room for two rows of technologies for the same reason). A highlight
 over about 70 characters wraps to a third line, and a sixth highlight makes the card about
-50 px taller than the others.
+50 px taller than the others. The header (number, name, tagline, stat, GitHub) must stay one
+row at 1280 px: BlackBox Mod Manager's long name leaves the least room for the stat.
 
 What each part says:
 
 - **Tagline:** what the project is, as a noun phrase. Example: "Self-hosted front end for yt-dlp".
+- **Stat:** the one real number from the repo that best proves the project, with a short
+  label that says what it measures. Example: "270 → 14 MB" / "Image, Python to Go". The
+  highlights and the description do not repeat it.
+- **Description:** it comes right under the header, before the mockup and the highlights,
+  so a reader who knows none of the tools must understand it. Sentence 1 says what it is and
+  who it is for. The next sentences say why it exists or what makes it different. End with
+  where it runs or one real number.
 - **Highlights:** one feature or fact each, starting with the thing itself, not with "I".
-  Put the most distinctive one first. Do not repeat what the description already says.
-- **Description:** sentence 1 says what it is and who it is for. The next sentences say why
-  it exists or what makes it different. End with where it runs or one real number.
+  Say why it matters in the same line where it fits ("…, so a failure never breaks the
+  game"). Put the most distinctive one first. Do not repeat what the description already
+  says.
 - **Technologies:** what this technology does in this project, with versions and concrete
   parts, not what the technology is in general.
 
