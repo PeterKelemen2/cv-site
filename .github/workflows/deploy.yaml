@@ -1,16 +1,11 @@
 name: Deploy
 
+# Every push to main deploys. A push whose head commit message holds [skip ci] (or
+# [ci skip], [no ci], [skip actions], [actions skip]) does not: GitHub skips the run itself.
 on:
   push:
     branches:
       - main
-    paths:
-      - 'src/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'Dockerfile'
-      - 'compose.yaml'
-      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
