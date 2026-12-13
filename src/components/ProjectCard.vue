@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
 import GradientBorderCard from '@/components/GradientBorderCard.vue'
-import StatBadge from '@/components/StatBadge.vue'
 import ProjectMock from '@/components/ProjectMock.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import pythonIcon from '@/assets/tech/python.svg'
@@ -116,7 +115,7 @@ function getSelectedTech() {
             class="relative aspect-4/3 sm:aspect-16/10 md:col-span-2 md:aspect-auto md:min-h-80"
             :class="{ 'md:order-2': reverse }"
           >
-            <ProjectMock class="absolute inset-0" :variant="project.slug" />
+            <ProjectMock class="absolute inset-0 md:static" :variant="project.slug" />
           </div>
 
           <div class="flex flex-col gap-5">
@@ -218,27 +217,10 @@ function getSelectedTech() {
           </div>
         </Transition>
 
-        <!-- the rest of the description, under both columns -->
-        <div class="relative flex flex-col gap-4 border-t border-gray-800 pt-5">
-          <p class="text-gray-300 leading-relaxed">{{ project.description }}</p>
-
-          <!-- architecture as a terminal command line -->
-          <div
-            class="flex items-center gap-2 rounded-md border border-gray-800 bg-gray-950/60 px-3 py-2 font-mono text-xs"
-          >
-            <span class="text-emerald-500 select-none">$</span>
-            <span class="text-gray-400">{{ project.architecture }}</span>
-          </div>
-
-          <div v-if="project.stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <StatBadge
-              v-for="stat in project.stats"
-              :key="stat.label"
-              :label="stat.label"
-              :value="stat.value"
-            />
-          </div>
-        </div>
+        <!-- the description, under both columns -->
+        <p class="relative border-t border-gray-800 pt-5 text-gray-300 leading-relaxed">
+          {{ project.description }}
+        </p>
       </div>
     </GradientBorderCard>
   </div>

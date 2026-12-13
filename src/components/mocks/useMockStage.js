@@ -17,6 +17,9 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 //   apply        (t, clock, stageEl) => void, writes the state for time t
 //   still        (stageEl) => void, sets the still frame under prefers-reduced-motion
 //   fade         false for a loop that ends where it starts and needs no fade (default true)
+//   minHeight    shortest stage height that shows the whole replica, in design px. From md
+//                up the root is never shorter than that, scaled, and the card grows to fit:
+//                bind `rootStyle` on the root and give it the `md:pt-(--mock-min-h)` class.
 
 const FADE = 0.6
 const CLICK = 0.4
@@ -34,6 +37,7 @@ export function useMockStage(options) {
     apply,
     still,
     fade = true,
+    minHeight,
   } = options
 
   const rootEl = ref(null)
@@ -161,6 +165,12 @@ export function useMockStage(options) {
     visibilityObserver?.disconnect()
   })
 
+  // Padding in % is a share of the root's width, so this keeps the stage at least
+  // minHeight design px tall at any scale.
+  const rootStyle = minHeight
+    ? { '--mock-min-h': `${((minHeight / designWidth) * 100).toFixed(3)}%` }
+    : {}
+
   const stageStyle = computed(() => ({
     position: 'absolute',
     top: 0,
@@ -173,5 +183,5 @@ export function useMockStage(options) {
     transition: 'opacity 0.5s ease',
   }))
 
-  return { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, seek }
+  return { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, start, stop, seek }
 }

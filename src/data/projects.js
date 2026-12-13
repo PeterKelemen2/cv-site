@@ -19,13 +19,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/reframe',
     cardColors: ['#14b8a6', '#3b82f6', '#a855f7'],
-    architecture: 'Vue → FastAPI + WebSocket → Python core → FFmpeg, in Tauri or Docker',
-    stats: [
-      { label: 'version', value: 'v0.10.0' },
-      { label: 'tests', value: '3,400+' },
-      { label: 'runs on', value: 'Desktop · Docker' },
-      { label: 'license', value: 'GPLv3' },
-    ],
     technologies: [
       {
         name: 'Python',
@@ -68,13 +61,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/VortexDL',
     cardColors: ['#3b82f6', '#a855f7', '#ec4899', '#f97316'],
-    architecture: 'Vue (embedded) → Go server → job workers → yt-dlp + ffmpeg, SQLite',
-    stats: [
-      { label: 'image', value: '48 MB' },
-      { label: 'idle RAM', value: '~8 MB' },
-      { label: 'realtime', value: 'SSE' },
-      { label: 'stack', value: 'Go · Vue' },
-    ],
     technologies: [
       {
         name: 'Go',
@@ -111,13 +97,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/BlackBoxModManager',
     cardColors: ['#f59e0b', '#ef4444', '#a855f7'],
-    architecture: 'profile → engines (loose · ASI · Binary) → staging copy → verify → swap',
-    stats: [
-      { label: 'games', value: '6' },
-      { label: 'tests', value: '400+' },
-      { label: 'runtime', value: '.NET 10' },
-      { label: 'license', value: 'MIT' },
-    ],
     technologies: [
       {
         name: '.NET',
@@ -148,13 +127,6 @@ export const projects = [
     ],
     githubUrl: 'https://github.com/PeterKelemen2/DotNetObd',
     cardColors: ['#512bd4', '#7b2fbe', '#1ba1e2'],
-    architecture: 'Vue ↔ ASP.NET API ↔ core library ↔ ELM327 ↔ ECU',
-    stats: [
-      { label: 'core', value: '0 deps' },
-      { label: 'stream', value: 'SSE' },
-      { label: 'analyzer', value: 'Roslyn' },
-      { label: 'stack', value: '.NET · Vue' },
-    ],
     technologies: [
       {
         name: '.NET',

@@ -76,15 +76,13 @@ tagline and a GitHub link. Under them are two columns: an animated mockup of the
 UI (two thirds of the width) and, next to it, the highlights (under "// highlights") and the
 technologies (under "// built with"). The mockup is on the left on the 1st and 3rd card and
 on the right on the 2nd and 4th. A click on a technology shows its text (labelled
-"// role in project") under the columns. Under both columns: the description, the
-architecture line (shown after a `$` prompt) and four stats.
+"// role in project") under the columns. Under both columns: the description.
 
 ### 1. Reframe
 
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
-- **Architecture:** Vue → FastAPI + WebSocket → Python core → FFmpeg, in Tauri or Docker
 - **Description:**
   > A video converter built on HandBrake's workflow and presets, plus the things I kept
   > missing in HandBrake. Set up one episode and apply it to the whole season, edit track
@@ -101,13 +99,6 @@ architecture line (shown after a `$` prompt) and four stats.
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
   the Queue badge counts to 12), then opens the queue and starts it. The programme playhead
   sweeps the coloured lanes the whole time. The loop takes 16 seconds.
-- **Stats:**
-  | Label | Value |
-  | --- | --- |
-  | version | v0.10.0 |
-  | tests | 3,400+ |
-  | runs on | Desktop · Docker |
-  | license | GPLv3 |
 - **Technologies:**
   - **Python:** The core and the server are Python 3.13. The core reads the source files,
     plans each job and builds the FFmpeg command. The server is FastAPI, with a WebSocket for
@@ -127,7 +118,6 @@ architecture line (shown after a `$` prompt) and four stats.
 - **Slug:** vortexdl
 - **Tagline:** Self-hosted front end for yt-dlp
 - **GitHub:** https://github.com/PeterKelemen2/VortexDL
-- **Architecture:** Vue (embedded) → Go server → job workers → yt-dlp + ffmpeg, SQLite
 - **Description:**
   > A web front end for yt-dlp on my home network. Paste a link, pick a quality, and the file
   > downloads to your browser or goes into a folder of the media library. It just got a
@@ -145,13 +135,6 @@ architecture line (shown after a `$` prompt) and four stats.
   and fills up (the wash is lit up to the progress) until it is ready. Then the pointer
   clicks Save file and a toast confirms it. Under it, a playlist keeps downloading, next to
   a job saved to a server folder and a failed one. The loop takes 14.5 seconds.
-- **Stats:**
-  | Label | Value |
-  | --- | --- |
-  | image | 48 MB |
-  | idle RAM | ~8 MB |
-  | realtime | SSE |
-  | stack | Go · Vue |
 - **Technologies:**
   - **Go:** The server is one Go binary: the HTTP API, sessions with argon2id password
     hashes, the job workers that run yt-dlp, and the yt-dlp version manager. It replaced a
@@ -169,7 +152,6 @@ architecture line (shown after a `$` prompt) and four stats.
 - **Slug:** bmm
 - **Tagline:** Need for Speed mod manager, Black Box era
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Architecture:** profile → engines (loose · ASI · Binary) → staging copy → verify → swap
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
   > Undercover. Their mods come in three formats, and no manager handled all of them. bmm
@@ -188,13 +170,6 @@ architecture line (shown after a `$` prompt) and four stats.
   clicks Deploy. While the deploy runs, a Cancel button shows, Deploy spins and the log
   fills; when it ends, the amber "not deployed yet" note goes away. The loop takes 16
   seconds.
-- **Stats:**
-  | Label | Value |
-  | --- | --- |
-  | games | 6 |
-  | tests | 400+ |
-  | runtime | .NET 10 |
-  | license | MIT |
 - **Technologies:**
   - **.NET:** The core is a .NET 10 library: game detection, the vanilla record, the staging
     copy and the three install engines. Binary mods run through Nikki and Endscript, which I
@@ -208,7 +183,6 @@ architecture line (shown after a `$` prompt) and four stats.
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Architecture:** Vue ↔ ASP.NET API ↔ core library ↔ ELM327 ↔ ECU
 - **Description:**
   > Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and
   > shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET
@@ -226,13 +200,6 @@ architecture line (shown after a `$` prompt) and four stats.
   MAF and throttle gauges, the throttle and fuel bars and the data panel follow the drive,
   and the starfield behind them warps with the speed. A neutral pulse emblem fades in on
   the RPM gauge above 4000 rpm. The loop takes 16 seconds.
-- **Stats:**
-  | Label | Value |
-  | --- | --- |
-  | core | 0 deps |
-  | stream | SSE |
-  | analyzer | Roslyn |
-  | stack | .NET · Vue |
 - **Technologies:**
   - **.NET:** The core is a .NET 10 library with no dependencies. It handles the ELM327 serial
     link, typed PIDs (RPM, speed, coolant, MAF, fuel use) and a schedule that groups PIDs by

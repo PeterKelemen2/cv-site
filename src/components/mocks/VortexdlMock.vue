@@ -51,9 +51,11 @@ function apply(t, clock, stage) {
   stage.style.setProperty('--pb', (0.14 + 0.08 * (t / CYCLE)).toFixed(4))
 }
 
-const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, seek } = useMockStage(
-  {
+const { rootEl, stageEl, cursorEl, animated, rootStyle, stageStyle, target, start, stop, seek } =
+  useMockStage({
     designWidth: 960,
+    // the download form ends at 557: keep it and its Download button in view
+    minHeight: 590,
     cycle: CYCLE,
     moves: MOVES,
     clicks: CLICKS,
@@ -69,12 +71,16 @@ const { rootEl, stageEl, cursorEl, animated, stageStyle, target, start, stop, se
       stage?.style.setProperty('--pa', '0.62')
       stage?.style.setProperty('--pb', '0.18')
     },
-  },
-)
+  })
 </script>
 
 <template>
-  <div ref="rootEl" class="relative h-full w-full overflow-hidden" aria-hidden="true">
+  <div
+    ref="rootEl"
+    class="relative h-full w-full overflow-hidden md:pt-(--mock-min-h)"
+    :style="rootStyle"
+    aria-hidden="true"
+  >
     <div ref="stageEl" class="vx" :style="stageStyle">
       <!-- header -->
       <header class="vx-head">
