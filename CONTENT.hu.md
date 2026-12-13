@@ -13,7 +13,8 @@ numbers). Avoid addressing the reader where a neutral form works ("Elég beilles
 
 ## Page meta (`hu/index.html`)
 
-- **Title:** Kelemen Péter | petidev
+- **Title:** Kelemen Péter | Szoftverfejlesztő | petidev
+- **Site name:** petidev
 - **Description:** Kelemen Péter, szoftverfejlesztő. Projektek: Reframe, VortexDL, BlackBox Mod Manager és DotNetObd.
 - **Open Graph / Twitter:** the same title and description; the image is the English one.
 

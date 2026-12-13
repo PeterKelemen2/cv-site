@@ -32,9 +32,10 @@ Writing rules for this site:
 
 ## Page meta (`index.html`)
 
-- **Title:** Péter Kelemen | petidev
+- **Title:** Péter Kelemen | Software developer | petidev
 - **Description:** Péter Kelemen, software developer. Projects: Reframe, VortexDL, BlackBox Mod Manager and DotNetObd.
 - **Open Graph / Twitter title:** same as the title
+- **Site name (`og:site_name`):** petidev (Discord shows it above the title)
 - **Open Graph / Twitter description:** same as the description
 - **Open Graph image:** `https://petidev.hu/og-image.png`, an absolute URL, since chat apps
   and social sites do not resolve a relative one (1200 × 630: PÉTER KELEMEN, a "Software developer" plate and "petidev.hu", beside the four project thumbnails numbered 01–04 with their names)
