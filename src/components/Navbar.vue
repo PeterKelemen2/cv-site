@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { Mail } from '@/icons'
 import { nav, email, languageSwitch } from '@/data/site'
 import { locale, localePaths } from '@/i18n'
@@ -8,10 +9,47 @@ function keepSection(event) {
   const link = event.currentTarget
   link.href = link.getAttribute('href').split('#')[0] + location.hash
 }
+
+// The bar slides away once the visitor scrolls down and comes back as soon as they scroll up,
+// and always near the top of the page. Small moves (under SLACK px) change nothing, so a
+// shaky touch scroll does not make it flicker.
+const NEAR_TOP = 64
+const SLACK = 6
+const hidden = ref(false)
+let lastY = 0
+let frame = 0
+
+function update() {
+  frame = 0
+  const y = window.scrollY
+  if (y < NEAR_TOP) hidden.value = false
+  else if (y > lastY + SLACK) hidden.value = true
+  else if (y < lastY - SLACK) hidden.value = false
+  else return
+  lastY = y
+}
+
+function onScroll() {
+  if (!frame) frame = requestAnimationFrame(update)
+}
+
+onMounted(() => {
+  lastY = window.scrollY
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  cancelAnimationFrame(frame)
+})
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b-[3px] border-ink bg-board">
+  <!-- a keyboard visitor who tabs into the hidden bar brings it back -->
+  <header
+    class="sticky top-0 z-50 border-b-[3px] border-ink bg-board transition-transform duration-200 ease-out motion-reduce:transition-none"
+    :class="{ '-translate-y-[calc(100%+0.5rem)]': hidden }"
+    @focusin="hidden = false"
+  >
     <nav
       class="mx-auto flex h-16 max-w-[1344px] items-center justify-between gap-4 px-5 md:px-10"
       :aria-label="nav.label"

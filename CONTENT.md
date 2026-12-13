@@ -64,6 +64,9 @@ Writing rules for this site:
 - On phones the links are hidden; the wordmark, the language switch and the button stay, and
   the button shows only its envelope icon (its text stays for screen readers). Tablets show the
   links and the icon-only button; from 1024 px the button shows its text again.
+- The bar stays at the top of the window, but slides away once the visitor scrolls down and
+  comes back as soon as they scroll up (and always near the top of the page, or when a
+  keyboard visitor tabs into it).
 
 ---
 
