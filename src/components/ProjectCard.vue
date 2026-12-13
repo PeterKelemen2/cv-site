@@ -68,34 +68,42 @@ const panelId = computed(() => `${props.project.slug}-tech`)
 <template>
   <article :id="project.slug" class="scroll-mt-24">
     <header
-      class="mb-9 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-[3px] border-ink pb-4"
+      class="mb-9 flex flex-wrap items-end justify-between gap-x-6 gap-y-6 border-b-[3px] border-ink pb-4 sm:gap-y-4"
     >
-      <!-- on a phone the name block wraps; the number stays level with the name -->
-      <div class="flex items-start gap-4 sm:items-end md:gap-5">
-        <span class="stencil text-[clamp(2.25rem,4vw,2.875rem)] text-ink-soft" aria-hidden="true">{{
-          numberLabel
-        }}</span>
-        <div class="flex flex-col gap-1.5 pb-0.5">
-          <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)]">{{ project.name }}</h3>
-          <div class="flex flex-wrap items-center gap-2">
-            <p class="plate px-2.5 py-1 text-[1.05rem] font-semibold">
-              {{ project.tagline }}
-            </p>
-            <a
-              v-if="release"
-              :href="release.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="plate-button gap-1.5 px-2.5 py-1 text-[0.95rem] tabular-nums"
-            >
-              <Tag class="size-4" />
-              <span class="sr-only">{{ labels.release }}: </span>
-              <span>{{ release.tag }}</span>
-            </a>
-          </div>
+      <!-- on a phone the number sits beside the name, centred on it, and the tagline runs under
+           both from the same left edge; from sm up the number spans the name and the tagline -->
+      <div
+        class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2.5 sm:gap-y-1.5 md:gap-x-5"
+      >
+        <span
+          class="stencil text-[clamp(2.25rem,4vw,2.875rem)] text-ink-soft max-sm:leading-none sm:row-span-2 sm:self-end"
+          aria-hidden="true"
+          >{{ numberLabel }}</span
+        >
+        <h3 class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)] sm:self-end">{{ project.name }}</h3>
+        <div
+          class="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-1 sm:col-start-2 sm:pb-0.5"
+        >
+          <p class="plate px-2.5 py-1 text-[1.05rem] font-semibold text-balance">
+            {{ project.tagline }}
+          </p>
+          <a
+            v-if="release"
+            :href="release.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="plate-button gap-1.5 px-2.5 py-1 text-[0.95rem] tabular-nums"
+          >
+            <Tag class="size-4" />
+            <span class="sr-only">{{ labels.release }}: </span>
+            <span>{{ release.tag }}</span>
+          </a>
         </div>
       </div>
-      <div class="flex flex-wrap items-end gap-x-5 gap-y-4">
+      <!-- on a phone the stat stays left and GitHub goes to the right edge -->
+      <div
+        class="flex w-full flex-wrap items-end justify-between gap-x-5 gap-y-4 sm:w-auto sm:justify-start"
+      >
         <!-- the stat mirrors the name and tagline: a stencil figure over a label plate -->
         <p class="flex flex-col items-start gap-1.5 pb-0.5 sm:items-end">
           <span class="stencil text-[clamp(1.5rem,2.8vw,2.125rem)] normal-case">{{
