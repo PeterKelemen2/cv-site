@@ -53,6 +53,49 @@ Project sources on this machine:
 
 The smaller projects (plasma-snow, Excavator, FarmAssist) exist only on GitHub.
 
+## Project card framework
+
+Every project card follows the same shape, so the cards look alike and have the same height.
+Use these limits whenever you write or revise a project. Count characters with spaces. The
+line counts are at desktop width (1280 px viewport, 908 px card body, 287 px highlights
+column), measured in the browser.
+
+| Part | Count | Length | On screen |
+| --- | --- | --- | --- |
+| Tagline | 1 | 4–8 words, at most 45 characters, no period | 1 line |
+| Highlights | exactly 5 | 8–12 words, 45–70 characters each, no period | 2 lines each |
+| Description | 1 paragraph | 2–4 sentences, 45–60 words, 250–330 characters | 3 rows |
+| Architecture | 1 | 4–5 stages joined with `→`, at most 72 characters | 1 line |
+| Stats | exactly 4 | label 1–2 lowercase words, value at most 16 characters | 1 row of tiles |
+| Technologies | 2–4 | 30–50 words each, 2–4 sentences | panel on click |
+
+Why these numbers: the highlights column sets the height of the card, and the mockup
+stretches to match it. Five highlights of two lines each give every card the same height.
+A highlight over about 72 characters wraps to a third line, and a sixth highlight makes the
+card about 200 px taller than the others.
+
+What each part says:
+
+- **Tagline:** what the project is, as a noun phrase. Example: "Self-hosted front end for yt-dlp".
+- **Highlights:** one feature or fact each, starting with the thing itself, not with "I".
+  Put the most distinctive one first. Do not repeat what the description or the stats
+  already say.
+- **Description:** sentence 1 says what it is and who it is for. The next sentences say why
+  it exists or what makes it different. End with where it runs or one real number.
+- **Architecture:** the path of data or control from UI to the lowest layer.
+- **Stats:** four facts that can be checked in the repo (version, test count, image size,
+  license, runtime). Use the same label for the same kind of fact on different cards
+  (`tests`, `license`, `stack`).
+- **Technologies:** what this technology does in this project, with versions and concrete
+  parts, not what the technology is in general.
+
+Smaller projects: 1–2 sentences, 10–20 words, and two technologies joined with ` · `.
+
+When the content does not fit, cut or merge highlights and shorten sentences. Do not change
+the layout or the font size to make the text fit. Before you finish, count the words and
+characters of every part you changed. If you changed a highlight or the description, check
+the line counts in the browser at 1280 px.
+
 ## Tech tile icons
 
 `ProjectCard.vue` maps technology names to SVGs in `src/assets/tech/` (`techIcons`). A

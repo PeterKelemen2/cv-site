@@ -91,12 +91,11 @@ architecture line (shown after a `$` prompt) and four stats.
   > metadata like in MKVToolNix, and check the crop before you encode. It runs as a desktop
   > app on Linux and Windows, or as a Docker container on a home server.
 - **Highlights:**
-  - Season mode: set up one episode, then apply it to every matching file with track rules
-  - Track details before you click: codec names like "TrueHD Atmos", bitrates, commentary and SDH roles, HDR and Dolby Vision
-  - Track names and flags as in MKVToolNix, and remux-only jobs that skip the re-encode
-  - Crop preview with an edge magnifier and a check across many frames
-  - x264, x265, SVT-AV1, NVENC, QSV, AMF and VAAPI, with the FFmpeg command always visible
-  - A queue that survives restarts and is shared with the `reframe` command line
+  - Season mode applies one episode's setup to every matching file
+  - Shows codec names, bitrates, HDR and Dolby Vision before you pick
+  - Crop preview with an edge magnifier, checked across many frames
+  - Software and GPU encoders, with the FFmpeg command always visible
+  - A queue that survives restarts and is shared with the command line
 - **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
   bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
@@ -135,11 +134,11 @@ architecture line (shown after a `$` prompt) and four stats.
   > rewrite from Python to Go: the Docker image is about 25 times smaller, and the server uses
   > about 8 MB of RAM when idle.
 - **Highlights:**
-  - One Go binary with the Vue frontend inside it, and one SQLite file
-  - Video or audio, any quality and container, single videos or whole playlists
-  - Live job progress over Server-Sent Events
-  - Installs and updates yt-dlp itself, and checks each release against its signed checksums
-  - Accounts for a small group: the admin adds users, everyone sees their sessions, admins get an audit log
+  - One Go binary with the Vue frontend inside, and one SQLite file
+  - Video or audio in any quality, single videos or whole playlists
+  - Loads no remote images: the server re-encodes every thumbnail
+  - Updates yt-dlp itself and checks each release's signed checksums
+  - Accounts for a small group, with sessions and an admin audit log
 - **Preview:** a scaled replica of the VortexDL download page in its dark theme, with
   skeleton bars in place of words. A pointer pastes a link, picks 1080p and starts the
   download. The new job slides into "Your downloads", gets its thumbnail and colour wash,
@@ -168,7 +167,7 @@ architecture line (shown after a `$` prompt) and four stats.
 ### 3. BlackBox Mod Manager
 
 - **Slug:** bmm
-- **Tagline:** Mod manager for the Black Box era Need for Speed games
+- **Tagline:** Need for Speed mod manager, Black Box era
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
 - **Architecture:** profile → engines (loose · ASI · Binary) → staging copy → verify → swap
 - **Description:**
@@ -178,10 +177,10 @@ architecture line (shown after a `$` prompt) and four stats.
   > place. A failed install never touches the game.
 - **Highlights:**
   - Loose files, ASI plugins and Binary mods in one load order
-  - Profiles hold the mods, the load order and every option, so a deploy asks no questions
-  - Staged deploy with verification, and one click back to the vanilla game
-  - Edits the game files in-process with my forks of the Nikki and Endscript libraries
-  - Windows installer that updates itself, and it runs under Wine on Linux
+  - Profiles hold mods, order and options: a deploy asks no questions
+  - Revert puts the game back to its recorded vanilla state
+  - Edits game files in-process with my forks of Nikki and Endscript
+  - Self-updating Windows installer, and it runs under Wine on Linux
 - **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
   skeleton bars in place of words and Most Wanted's colours glowing from the top-left
   corner. A pointer drags a Binary mod up the load order (the row it leaves becomes a
@@ -211,12 +210,13 @@ architecture line (shown after a `$` prompt) and four stats.
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
 - **Architecture:** Vue ↔ ASP.NET API ↔ core library ↔ ELM327 ↔ ECU
 - **Description:**
-  > Reads live data from my car through an ELM327 adapter and shows it on a dashboard in the
-  > browser. A .NET library talks to the adapter, an ASP.NET API streams the values, and a
-  > Vue app draws the gauges.
+  > Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and
+  > shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET
+  > API streams the values, and a Vue app draws the gauges. It also works out fuel use in
+  > L/h and L/100 km.
 - **Highlights:**
   - Core library for ELM327 PID queries, with no dependencies
-  - Poll groups by interval, and triggers that poll faster when a value jumps
+  - Poll groups by interval, and faster polling when a value jumps
   - A Roslyn analyzer that checks the poll schedule at compile time
   - REST and Server-Sent Events API with a background polling service
   - Simulation mode, so I can work on it without the car
