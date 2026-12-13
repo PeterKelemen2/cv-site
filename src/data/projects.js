@@ -7,7 +7,7 @@ export const projects = [
     name: 'Reframe',
     slug: 'reframe',
     tagline: 'Video converter for TV seasons and films',
-    stat: { value: '8,500+', label: 'Python tests' },
+    stat: { value: '1 setup', label: 'Encodes a whole season' },
     description:
       "I built Reframe to convert whole TV seasons for my media server. Set up one episode and apply it to the season, check the crop before you encode, and fix track names and languages in the same place. It uses HandBrake's presets and runs as a desktop app on Linux and Windows, or in Docker.",
     features: [
@@ -15,7 +15,7 @@ export const projects = [
       'Own Matroska header writer, so MKVToolNix is not needed at run time',
       'Hung FFmpeg runs are killed with their process tree, freeing the queue',
       'A fake FFmpeg injects faults, so the error paths are tested too',
-      '128 decision records explain why the code is the way it is',
+      'A choice of FFmpeg builds lets older NVIDIA cards keep GPU encoding',
     ],
     githubUrl: 'https://github.com/PeterKelemen2/reframe',
     technologies: [
@@ -78,13 +78,13 @@ export const projects = [
     name: 'BlackBox Mod Manager',
     slug: 'bmm',
     tagline: 'Mod manager for six Need for Speed games',
-    stat: { value: '46 → 15 s', label: 'Texture save in my fork' },
+    stat: { value: '3 in 1', label: 'Mod formats in one app' },
     description:
       'A mod manager for the six Need for Speed games that EA Black Box made, from Underground to Undercover. Their mods come in three formats, and no manager handled all of them. Profiles keep the mods and their order, and Revert puts the game back to vanilla. It runs on Windows and under Wine.',
     features: [
       'Installs go to a staging copy: a failure never breaks the game',
       'Vanilla is a hash list, checked before each deploy for outside edits',
-      'Forks of two community mod tools, ported to current .NET',
+      'My fork of the modding library saves textures in 15 s, not 46',
       'Conflicts are checked per field, so two mods can share a file',
       "A mod script can't write outside the game; risky commands are refused",
     ],
@@ -106,7 +106,7 @@ export const projects = [
     name: 'DotNetObd',
     slug: 'dotnetobd',
     tagline: 'Live OBD-II dashboard for my car',
-    stat: { value: '1 package', label: 'In the core: System.IO.Ports' },
+    stat: { value: '.NET package', label: 'The ASP.NET API runs on it' },
     description:
       'Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET API streams the values, and a Vue app draws the gauges. It also works out fuel use in L/h and L/100 km.',
     features: [

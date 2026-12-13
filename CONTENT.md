@@ -101,7 +101,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** reframe
 - **Tagline:** Video converter for TV seasons and films
 - **GitHub:** https://github.com/PeterKelemen2/reframe
-- **Stat:** 8,500+ / Python tests
+- **Stat:** 1 setup / Encodes a whole season
 - **Description:**
   > I built Reframe to convert whole TV seasons for my media server. Set up one episode and
   > apply it to the season, check the crop before you encode, and fix track names and
@@ -112,7 +112,7 @@ label ("Enlarge preview: <project name>").
   - Own Matroska header writer, so MKVToolNix is not needed at run time
   - Hung FFmpeg runs are killed with their process tree, freeing the queue
   - A fake FFmpeg injects faults, so the error paths are tested too
-  - 128 decision records explain why the code is the way it is
+  - A choice of FFmpeg builds lets older NVIDIA cards keep GPU encoding
 - **Preview:** a scaled replica of the Reframe workspace in its dark theme, with skeleton
   bars in place of words. A pointer opens Dimensions and picks automatic crop (the crop lines
   snap to the letterbox), adds the season to the queue (each episode gets a queued mark and
@@ -173,7 +173,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** bmm
 - **Tagline:** Mod manager for six Need for Speed games
 - **GitHub:** https://github.com/PeterKelemen2/BlackBoxModManager
-- **Stat:** 46 → 15 s / Texture save in my fork
+- **Stat:** 3 in 1 / Mod formats in one app
 - **Description:**
   > A mod manager for the six Need for Speed games that EA Black Box made, from Underground to
   > Undercover. Their mods come in three formats, and no manager handled all of them. Profiles
@@ -182,7 +182,7 @@ label ("Enlarge preview: <project name>").
 - **Highlights:**
   - Installs go to a staging copy: a failure never breaks the game
   - Vanilla is a hash list, checked before each deploy for outside edits
-  - Forks of two community mod tools, ported to current .NET
+  - My fork of the modding library saves textures in 15 s, not 46
   - Conflicts are checked per field, so two mods can share a file
   - A mod script can't write outside the game; risky commands are refused
 - **Preview:** a scaled replica of the BlackBox Mod Manager window in its dark theme, with
@@ -205,7 +205,7 @@ label ("Enlarge preview: <project name>").
 - **Slug:** dotnetobd
 - **Tagline:** Live OBD-II dashboard for my car
 - **GitHub:** https://github.com/PeterKelemen2/DotNetObd
-- **Stat:** 1 package / In the core: System.IO.Ports
+- **Stat:** .NET package / The ASP.NET API runs on it
 - **Description:**
   > Reads live data from my car through an ELM327 adapter, over Bluetooth or serial, and
   > shows it on a dashboard in the browser. A .NET library talks to the adapter, an ASP.NET

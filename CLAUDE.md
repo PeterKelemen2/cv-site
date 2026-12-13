@@ -83,9 +83,11 @@ row at 1280 px: BlackBox Mod Manager's long name leaves the least room for the s
 What each part says:
 
 - **Tagline:** what the project is, as a noun phrase. Example: "Self-hosted front end for yt-dlp".
-- **Stat:** the one real number from the repo that best proves the project, with a short
-  label that says what it measures. Example: "270 → 14 MB" / "Image, Python to Go". The
-  highlights and the description do not repeat it.
+- **Stat:** the one fact that shows the problem the project solves or a result that took a
+  deliberate decision, as a short figure with a label. Examples: "1 setup" / "Encodes a whole
+  season", "270 → 14 MB" / "Image, Python to Go". Not a count of tests, files, records or
+  dependencies: those grow on their own and impress no one. The highlights do not repeat
+  it; the description may give its context.
 - **Description:** it comes right under the header, before the mockup and the highlights,
   so a reader who knows none of the tools must understand it. Sentence 1 says what it is and
   who it is for. The next sentences say why it exists or what makes it different. End with
